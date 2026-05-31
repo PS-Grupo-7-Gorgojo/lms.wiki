@@ -17,4 +17,15 @@ Para evaluar objetivamente nuestro LMS, basamos nuestros criterios en el modelo 
 
 ---
 
+## 👥 Equipo y Roles (Roles y Responsabilidades)
 
+Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las responsabilidades de QA. Cada rol es fundamental para cubrir desde la arquitectura inicial hasta la validación manual de cada iteración.
+
+| Rol | Miembro(s) | Descripción / Funciones |
+| :--- | :--- | :--- |
+| **Test Lead** | Huamani Ollachica, David Alfredo | Gestión integral del equipo de pruebas, planificación del cronograma (Test Execution Schedule), monitoreo, control y generación de reportes de estado (Test Summary Reports). *Nota: Función inferida en base a fundamentos de QA.* |
+| **Test Architect** | Huayhua Hillpa, Yourdyy Yossimar <br> Quispe Flores, Marco Ramiro | Definición de la arquitectura de pruebas, diseño de estrategias de testing, selección de herramientas y frameworks, establecimiento de estándares y mejores prácticas, supervisión técnica del proceso. |
+| **Test Design** | Cuno Salazar, Eduardo Joel <br> Quispe Saavedra, Dennis Javier | Diseño detallado de casos de prueba (abstractos y concretos), creación de datos de prueba, desarrollo de scripts de automatización, diseño de ambientes de testing, documentación técnica de pruebas. |
+| **Test Analyst** | Alvarez Choque, Miguel Angel <br> Villafuerte Quispe, Alexander | Análisis de requisitos para pruebas, diseño y ejecución de casos de prueba, reporte y seguimiento de defectos (Debugging/Tracking), pruebas manuales y exploratorias, validación de criterios de aceptación. |
+
+---
