@@ -38,6 +38,6 @@ Explora las siguientes secciones correspondientes al **Hito 1** de nuestro proye
    *Definición del alcance, la estrategia, los objetos de prueba y los criterios de cobertura estructural específicos para los componentes del LMS.*
 2. ⚙️ **[Entorno y Herramientas (Environment & Tools)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Entorno-y-Herramientas)**
    *Guía de configuración del entorno local de Frappe y especificación de los frameworks utilizados para la ejecución de pruebas unitarias.*
-3. 🛠️ **[Diseño de Pruebas a Nivel de Componente (Component Test Design)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Diseno-de-Pruebas-de-Componente)**
-   *Documentación de la aplicación de técnicas de caja blanca y metodologías para probar módulos y funciones de manera aislada antes de la integración.*
+3. 🛠️ **[Módulos del proyecto (Project modules)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Modulos-del-proyecto)**
+   *Documentación de los módulos hallados en la aplicacion.*
 
