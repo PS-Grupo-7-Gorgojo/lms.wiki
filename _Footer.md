@@ -1,1 +1,1 @@
-waos
+*Wiki mantenida por el Grupo 7 - Gorgojo | Proyecto LMS*
