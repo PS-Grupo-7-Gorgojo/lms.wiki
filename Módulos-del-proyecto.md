@@ -1,5 +1,8 @@
 # Estructura de Componentes y Módulos
 
+Este documento desarrolla de manera estructurada y técnica la arquitectura modular de la plataforma Frappe Learning, enfocado específicamente en proporcionar el contexto, reglas de negocio y directrices necesarias para el diseño automatizado de pruebas unitarias y de integración.
+
+
 ## Organización Principal
 
 La aplicación opera mediante **DocTypes** principales. Cada DocType en Frappe posee:
@@ -50,76 +53,44 @@ Runtimes soportados:
 
 ---
 
-# Índice de Análisis Detallado de Módulos
+## 📚 Índice de Documentación (Navegación)
 
-## 4. Análisis Detallado de Cada Módulo
+Explora las siguientes secciones correspondientes al análisis detallado de los módulos funcionales identificados en Frappe LMS:
 
-### 4.1 Motor de Cursos y Contenido (Course Engine)
+1. 📖 **[Motor de Cursos y Contenido](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Motor-de-Cursos-y-Contenido)**
+   *Gestión de cursos, capítulos y lecciones, incluyendo contenido multimedia, control de acceso y organización del material educativo.*
 
-📄 Ver documento:
+2. 🛤️ **[Learning Paths (Programs)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Learning-Paths-(Programs))**
+   *Definición y administración de rutas de aprendizaje compuestas por múltiples cursos relacionados.*
 
-- [04.1-course-engine.md](./04.1-course-engine.md)
+3. 📝 **[Sistema de Evaluaciones](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Sistema-de-Evaluaciones)**
+   *Documentación de cuestionarios, tareas y ejercicios de programación utilizados para validar el aprendizaje de los estudiantes.*
 
+4. 👥 **[Gestión de Cohortes y Clases en Vivo](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Gestion-de-Cohortes-y-Clases-en-Vivo)**
+   *Administración de batches, inscripción de estudiantes, programación académica e integración con plataformas de videoconferencia.*
+
+5. 📈 **[Seguimiento y Cálculo de Progreso](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Seguimiento-y-Calculo-de-Progreso)**
+   *Mecanismos de seguimiento académico, finalización de lecciones y cálculo de progreso de cursos y programas.*
+
+6. 🏅 **[Gamificación (Badges)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Gamificacion-(Badges))**
+   *Sistema de insignias, asignación automática basada en eventos y reconocimiento de logros académicos.*
+
+7. 🎓 **[Certificación](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Certificacion)**
+   *Generación y emisión de certificados utilizando plantillas configurables y formatos de impresión.*
+
+8. 💳 **[Monetización y Pagos](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Monetizacion-y-Pagos)**
+   *Gestión de cursos y cohortes de pago, validación de transacciones e integración con pasarelas de pago.*
+
+9. 🔌 **[Integraciones Externas](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Integraciones-Externas)**
+   *Conexión con servicios de terceros como Zoom, Google Meet, Google Calendar y proveedores de contenido multimedia.*
+
+10. 💻 **[Motor de Código en Vivo (Falcon)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Motor-de-Codigo-en-Vivo-(Falcon))**
+    *Arquitectura de sandboxing, ejecución segura de código y comunicación en tiempo real mediante WebSockets.*
+
+11. 📊 **[Analíticas y Reportes](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Analiticas-y-Reportes)**
+    *Herramientas de visualización, métricas de aprendizaje, dashboards y análisis de actividad de los usuarios.*
+
+12. 💼 **[Gestión de Empleos (Jobs)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Gestion-de-Empleos-(Jobs))**
+    *Publicación y administración de oportunidades laborales relacionadas con la comunidad educativa y profesional.*
 ---
 
-### 4.2 Módulo de Evaluación
-
-📄 Ver documentos:
-
-- [04.2-quizzes.md](./04.2-quizzes.md)
-- [04.2-assignments.md](./04.2-assignments.md)
-- [04.2-programming-exercises.md](./04.2-programming-exercises.md)
-
----
-
-### 4.3 Módulo de Grupos (Batches) y Clases en Vivo
-
-📄 Ver documento:
-
-- [04.3-batches-live-classes.md](./04.3-batches-live-classes.md)
-
----
-
-### 4.4 Cálculo de Progreso (Progress Tracking)
-
-📄 Ver documento:
-
-- [04.4-progress-tracking.md](./04.4-progress-tracking.md)
-
----
-
-### 4.5 Motor de Código en Vivo (Falcon)
-
-📄 Ver documento:
-
-- [04.5-falcon-engine.md](./04.5-falcon-engine.md)
-
----
-
-# Relación entre Módulos
-
-```text
-Program
- └── Courses
-      └── Chapters
-            └── Lessons
-
-Lesson
- ├── Quiz
- ├── Assignment
- └── Programming Exercise
-
-Course
- └── LMS Enrollment
-
-Batch
- ├── Batch Student
- ├── Live Classes
- └── Evaluations
-
-Programming Exercise
- └── Falcon Engine
-
-Course Completion
- └── Badge Assignment
-      └── Certificate
