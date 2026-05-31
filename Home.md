@@ -29,3 +29,15 @@ Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las r
 | **Test Analyst** | Alvarez Choque, Miguel Angel <br> Villafuerte Quispe, Alexander | Análisis de requisitos para pruebas, diseño y ejecución de casos de prueba, reporte y seguimiento de defectos (Debugging/Tracking), pruebas manuales y exploratorias, validación de criterios de aceptación. |
 
 ---
+
+## 📚 Índice de Documentación (Navegación)
+
+Explora las siguientes secciones correspondientes al **Hito 1** de nuestro proyecto, enfocado exclusivamente en el planeamiento, configuración y diseño de las pruebas unitarias del framework:
+
+1. 🗺️ **[Plan de Pruebas Unitarias (Unit Test Plan)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-Unitarias)**
+   *Definición del alcance, la estrategia, los objetos de prueba y los criterios de cobertura estructural específicos para los componentes del LMS.*
+2. ⚙️ **[Entorno y Herramientas (Environment & Tools)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Entorno-y-Herramientas)**
+   *Guía de configuración del entorno local de Frappe y especificación de los frameworks utilizados para la ejecución de pruebas unitarias.*
+3. 🛠️ **[Diseño de Pruebas a Nivel de Componente (Component Test Design)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Diseno-de-Pruebas-de-Componente)**
+   *Documentación de la aplicación de técnicas de caja blanca y metodologías para probar módulos y funciones de manera aislada antes de la integración.*
+
