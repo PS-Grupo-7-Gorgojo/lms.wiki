@@ -4,7 +4,7 @@ Este documento centraliza el conocimiento arquitectónico y funcional de la plat
 
 ---
 
-## 📚 1. Módulos Académicos
+## 1. Módulos Académicos
 
 ### 1.1 Motor de Cursos y Contenido
 Este módulo es el núcleo estructural de la entrega de conocimiento y se organiza jerárquicamente.
@@ -67,7 +67,7 @@ La plataforma automatiza el rastreo del nivel de completitud de cada usuario.
 
 ---
 
-## 👥 2. Gestión de Usuarios y Aprendizaje
+## 2. Gestión de Usuarios y Aprendizaje
 
 ### 2.1 Gestión de Cohortes y Clases en Vivo
 Permite la administración de grupos sincrónicos para entornos institucionales o academias.
@@ -98,7 +98,7 @@ Gestión de diplomas al concluir un Curso o un Programa.
 
 ---
 
-## 💰 3. Comercialización
+## 3. Comercialización
 
 ### 3.1 Monetización y Pagos
 Módulo dedicado a monetizar el contenido estructurado mediante pasarelas transaccionales.
@@ -109,7 +109,7 @@ Módulo dedicado a monetizar el contenido estructurado mediante pasarelas transa
 
 ---
 
-## 🔌 4. Infraestructura e Integraciones
+## 4. Infraestructura e Integraciones
 
 ### 4.1 Integraciones Externas
 Manejo de medios y clases síncronas que no residen en los servidores del LMS.
@@ -129,7 +129,7 @@ Falcon es la arquitectura subyacente que permite ejecutar entornos de desarrollo
 
 ---
 
-## 📊 5. Comunidad y Analítica
+## 5. Comunidad y Analítica
 
 ### 5.1 Analíticas y Reportes
 La plataforma ofrece herramientas visuales para el seguimiento del compromiso (engagement) del estudiante.
