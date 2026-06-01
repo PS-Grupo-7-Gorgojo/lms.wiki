@@ -1,4 +1,4 @@
-# 🏠 Welcome to LMS QA Wiki - Grupo 7 Gorgojo
+# Welcome to LMS QA Wiki - Grupo 7 Gorgojo
 ![Logo del Proyecto](https://via.placeholder.com/800x200.png?text=LMS+Frappe+-+QA+Testing+Grupo+7)
 
 Bienvenido a la Wiki oficial de Pruebas y Aseguramiento de Calidad (QA) para el proyecto **LMS (Learning Management System)**
@@ -17,7 +17,7 @@ Para evaluar objetivamente nuestro LMS, basamos nuestros criterios en el modelo 
 
 ---
 
-## 👥 Equipo y Roles (Roles y Responsabilidades)
+## Equipo y Roles (Roles y Responsabilidades)
 
 Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las responsabilidades de QA. Cada rol es fundamental para cubrir desde la arquitectura inicial hasta la validación manual de cada iteración.
 
@@ -30,14 +30,14 @@ Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las r
 
 ---
 
-## 📚 Índice de Documentación (Navegación)
+## Índice de Documentación (Navegación)
 
 Explora las siguientes secciones correspondientes al **Hito 1** de nuestro proyecto, enfocado exclusivamente en el planeamiento, configuración y diseño de las pruebas unitarias del framework:
 
-1. 🗺️ **[Plan de Pruebas Unitarias (Unit Test Plan)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-Unitarias)**
+1. **[Plan de Pruebas Unitarias (Unit Test Plan)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-Unitarias)**
    *Definición del alcance, la estrategia, los objetos de prueba y los criterios de cobertura estructural específicos para los componentes del LMS.*
-2. ⚙️ **[Entorno y Herramientas (Environment & Tools)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Entorno-y-Herramientas)**
+2. **[Entorno y Herramientas (Environment & Tools)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Entorno-y-Herramientas)**
    *Guía de configuración del entorno local de Frappe y especificación de los frameworks utilizados para la ejecución de pruebas unitarias.*
-3. 🛠️ **[Módulos del proyecto (Project modules)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Modulos-del-proyecto)**
+3. **[Módulos del proyecto (Project modules)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Modulos-del-proyecto)**
    *Documentación de los módulos hallados en la aplicacion.*
 
