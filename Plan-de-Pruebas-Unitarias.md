@@ -83,3 +83,66 @@ A continuación, un ejemplo real de cómo debe verse un caso de prueba llenado e
 | **Resultado Real** | Retornó `True`. El flag de interactividad anuló correctamente el timer de progreso de la lección. |
 | **Estado** | `PASÓ` |
 | **Tiempo (ms)** | 145 ms |
+
+---
+# Índice de Casos de Prueba Unitarios — Frappe LMS
+
+- [Motor de Cursos y Contenido](#motor-de-cursos-y-contenido)
+  - [UT-COURSE-0001](#ut-course-0001)
+
+- [Learning Paths (Programas)](#learning-paths-programas)
+  - [UT-PATH-0001](#ut-path-0001)
+
+- [Sistema de Evaluaciones](#sistema-de-evaluaciones)
+  - [UT-QUIZ-0001](#ut-quiz-0001)
+
+- [Ejercicios de Programación (Programming Exercise)](#ejercicios-de-programación-programming-exercise)
+  - [UT-CODE-0001](#ut-code-0001)
+
+- [Seguimiento y Cálculo de Progreso](#seguimiento-y-cálculo-de-progreso)
+  - [UT-PROG-0001](#ut-prog-0001)
+
+- [Gestión de Cohortes (Batches)](#gestión-de-cohortes-batches)
+  - [UT-BATCH-0001](#ut-batch-0001)
+
+- [Gamificación (Badges)](#gamificación-badges)
+  - [UT-BADGE-0001](#ut-badge-0001)
+
+- [Comercialización y Monetización](#comercialización-y-monetización)
+  - [UT-PAY-0001](#ut-pay-0001)
+
+---
+
+# Motor de Cursos y Contenido
+
+## UT-COURSE-0001
+
+# Learning Paths (Programas)
+
+## UT-PATH-0001
+
+# Sistema de Evaluaciones
+
+## UT-QUIZ-0001
+
+# Ejercicios de Programación (Programming Exercise)
+
+## UT-CODE-0001
+
+# Seguimiento y Cálculo de Progreso
+
+## UT-PROG-0001
+
+# Gestión de Cohortes (Batches)
+
+## UT-BATCH-0001
+
+# Gamificación (Badges)
+
+## UT-BADGE-0001
+
+# Comercialización y Monetización
+
+## UT-PAY-0001
+
+
