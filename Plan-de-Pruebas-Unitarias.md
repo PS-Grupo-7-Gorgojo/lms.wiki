@@ -90,6 +90,9 @@ A continuación, un ejemplo real de cómo debe verse un caso de prueba llenado e
 - [Motor de Cursos y Contenido](#motor-de-cursos-y-contenido)
   - [UT-COURSE-0001](#ut-course-0001)
 
+ 
+
+
 - [Learning Paths (Programas)](#learning-paths-programas)
   - [UT-PATH-0001](#ut-path-0001)
 
@@ -116,6 +119,9 @@ A continuación, un ejemplo real de cómo debe verse un caso de prueba llenado e
 # Motor de Cursos y Contenido
 
 ## UT-COURSE-0001
+
+- [lms/lms/doctype/lms_course/lms_course.py](lms/lms/doctype/lms_course/lms_course.py)
+
 
 # Learning Paths (Programas)
 
