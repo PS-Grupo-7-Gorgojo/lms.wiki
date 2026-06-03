@@ -2,6 +2,7 @@
 
 - [Motor de Cursos y Contenido](#motor-de-cursos-y-contenido)
   - [UT-COURSE-0001](#ut-course-0001)
+  - [UT-COURSE-0002](#ut-course-0002)
 
 - [Learning Paths (Programas)](#learning-paths-programas)
   - [UT-PATH-0001](#ut-path-0001)
@@ -29,7 +30,7 @@
 # Motor de Cursos y Contenido
 
 ## UT-COURSE-0001
-| Campo | Dato Registrado |
+| Campo | Descripción |
 | --- | --- |
 | **ID de Prueba** | **UT-COURSE-0001** |
 | **Fecha de Ejecución** | `PENDIENTE` |
