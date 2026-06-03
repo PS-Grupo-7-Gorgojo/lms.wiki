@@ -102,8 +102,8 @@ Garantizar que todos los involucrados tengan visibilidad en tiempo real sobre el
 ### Roles establecidos
 
 Se tienen los siguientes roles para los integrantes del equipo:
-1. Robert Edison Arisaca Mamani (Docente del curso)
-2. Huayhua Hillpa Yourdyy Yossimar (Test Architect)
+1. Arisaca Mamani, Robert Edison (Docente del curso)
+2. Huayhua Hillpa, Yourdyy Yossimar (Test Architect)
 3.  (PONEN SUS NOMBRES :V)
 
 ### Matriz de Puntos de Comunicación
