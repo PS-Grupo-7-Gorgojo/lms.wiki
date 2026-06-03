@@ -29,8 +29,6 @@
 # Motor de Cursos y Contenido
 
 ## UT-COURSE-0001
-### Tabla 1: Caso de Prueba - Persistencia y Validación de Modelo (`LMS Course`)
-
 | Campo | Dato Registrado |
 | --- | --- |
 | **ID de Prueba** | **UT-COURSE-0001** |
@@ -45,6 +43,20 @@
 | **Tiempo (ms)** | `TBD` *(To Be Determined)* |
 
 
+
+## UT-COURSE-0002
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | UT-COURSE-0002 |
+| **Fecha de Ejecución** | PENDIENTE |
+| **Autor / Tester** | AUT-0001 |
+| **Objeto de Prueba** | Función externa `delete_course()` (Módulo API) y el comportamiento de eliminación en cascada de las entidades dependientes del DocType `LMS Course`. **Código Fuente de la App:** [lms_course.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/lms_course/lms_course.py) |
+| **Precondiciones** | Instanciación del entorno transaccional aislado de pruebas (`frappe.db.begin()`). Ejecución de `super().setUp()` para heredar la configuración inicial. Inyección previa de un usuario instructor autenticado con permisos de edición en el ecosistema LMS. |
+| **Datos de Entrada** | Creación dinámica en tiempo de ejecución de un árbol jerárquico relacional en la base de datos:* Un `LMS Course` (UID vía hash).* Un `Course Chapter` anidado al curso.* Una `Course Lesson` anidada al capítulo.* Un `Chapter Reference` y un `Lesson Reference` (tablas de relación).* Un `User` (rol `["LMS Student"]`) con un registro de inscripción `LMS Enrollment` y un registro de avance `LMS Course Progress` vinculados a la lección y curso creados. |
+| **Resultado Esperado** | Al invocar la función `delete_course(course.name)`, el sistema debe ejecutar una rutina de borrado masivo/cascada. Al evaluarse con los métodos de aserción `self.assertFalse()`, todas las consultas `frappe.db.exists()` para cada uno de los DocTypes inyectados deben retornar un valor booleano falso (`False`), confirmando que no quedan registros huérfanos. Asimismo, la lista en memoria `self.cleanup_items` debe permitir la remoción manual de las tuplas sin lanzar excepciones de tipo `ValueError`, validando que el estado interno del framework quedó sincronizado. |
+| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
+| **Estado** | POR EJECUTAR (Opciones post-test: PASÓ / FALLÓ / BLOQUEADO) |
+| **Tiempo (ms)** | TBD (To Be Determined) |
 
 
 
