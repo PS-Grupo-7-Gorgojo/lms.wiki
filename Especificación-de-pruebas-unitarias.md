@@ -60,6 +60,22 @@
 | **Tiempo (ms)** | TBD (To Be Determined) |
 
 
+## UT-COURSE-0003
+
+| Campo | Descripción / Detalles Técnicos |
+| --- | --- |
+| **ID de Prueba** | UT-COURSE-0001 |
+| **Fecha de Ejecución** | PENDIENTE |
+| **Autor / Tester** | AUT-0001 |
+| **Objeto de Prueba** | Función externa `delete_chapter()` (Módulo API) y su impacto colateral en el reordenamiento del índice (`idx`) dentro de la tabla relacional **`tabChapter Reference`** vinculada al DocType `Course Chapter`. **Código Fuente de la App:** [course_chapter.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_chapter/course_chapter.py) |
+| **Precondiciones** | Instanciación del entorno transaccional aislado de pruebas (`frappe.db.begin()`). Ejecución de `super().setUp()` para heredar la configuración de limpieza. Inyección previa en la tabla **`tabUser`** de un usuario instructor con roles descriptivos `["Moderator", "Course Creator"]`. |
+| **Datos de Entrada** | Creación y persistencia dinámica en el almacenamiento físico de:* Un registro en la tabla **`tabLMS Course`** mediante hashing de longitud truncada (`[:8]`).* Tres registros secuenciales en la tabla **`tabCourse Chapter`** ("Chapter 1", "Chapter 2", "Chapter 3").* Tres registros en la tabla **`tabChapter Reference`** mapeando explícitamente los índices posicionales (`idx`) con los valores enteros `1`, `2` y `3` respectivamente. |
+| **Resultado Esperado** | Al invocar la función `delete_chapter(chapters[1].name)`, el sistema debe eliminar físicamente el segundo capítulo de la secuencia e iniciar una rutina automática de reindexación para los nodos hermanos remanentes del curso. Al ejecutarse las aserciones, el método auxiliar `_get_chapter_index()` (que consulta el campo `idx` en **`tabChapter Reference`**) debe arrojar que el "Chapter 1" mantiene de forma inalterada su índice original (`1`), mientras que el "Chapter 3" debe haber sido desplazado hacia atrás y reenumerado al índice inmediato anterior (`2`) para evitar huecos en la secuencia de la base de datos. |
+| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
+| **Estado** | POR EJECUTAR (Opciones post-test: PASÓ / FALLÓ / BLOQUEADO) |
+| **Tiempo (ms)** | TBD (To Be Determined) |
+
+
 
 
 # Learning Paths (Programas)
