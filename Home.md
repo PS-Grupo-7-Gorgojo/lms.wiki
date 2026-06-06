@@ -42,4 +42,5 @@ Explora las siguientes secciones de nuestro proyecto, enfocado exclusivamente en
    *Guía de configuración del entorno local de Frappe y especificación de los frameworks utilizados para la ejecución de pruebas unitarias.*
 3. **[Módulos del proyecto (Project modules)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Módulos-del-proyecto)**
    *Documentación de los módulos hallados en la aplicacion.*
-
+4. **[Automatización de Pruebas Unitarias con GitHub Actions](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Automatizaci%C3%B3n-de-Pruebas-Unitarias-con-GitHub-Actions)**
+   *Configuración del workflow de CI/CD, flujo de ramas, ejecución automática de pruebas unitarias, reportes de cobertura y criterios de aprobación de Pull Requests.*
