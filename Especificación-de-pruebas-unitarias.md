@@ -41,8 +41,6 @@
 | **Resultado Esperado** | El método constructor del documento (`frappe.get_doc` / `_create_course`) debe mapear correctamente las propiedades en el ORM. Al ejecutar el método de aserción `self.assertEqual()`, el atributo del objeto en memoria `course.title` debe coincidir bit a bit con `course_name`. Asimismo, `frappe.db.exists("LMS Course", course.name)` debe retornar el `name` (UID o slug generado por `autoname()`) apuntando a un estado de persistencia real en las tablas de la base de datos, confirmando que el `INSERT` no fue bloqueado por validaciones del controlador. |
 | **Resultado Real** | `PENDIENTE DE EJECUCIÓN` |
 | **Estado** | `POR EJECUTAR` *(Opciones post-test: PASÓ / FALLÓ / BLOQUEADO)* |
-| **Tiempo (ms)** | `TBD` *(To Be Determined)* |
-
 
 
 ## UT-COURSE-0002
@@ -57,7 +55,6 @@
 | **Resultado Esperado** | Al invocar la función `delete_course(course.name)`, el sistema debe ejecutar una rutina de borrado masivo/cascada. Al evaluarse con los métodos de aserción `self.assertFalse()`, todas las consultas `frappe.db.exists()` para cada uno de los DocTypes inyectados deben retornar un valor booleano falso (`False`), confirmando que no quedan registros huérfanos. Asimismo, la lista en memoria `self.cleanup_items` debe permitir la remoción manual de las tuplas sin lanzar excepciones de tipo `ValueError`, validando que el estado interno del framework quedó sincronizado. |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR (Opciones post-test: PASÓ / FALLÓ / BLOQUEADO) |
-| **Tiempo (ms)** | TBD (To Be Determined) |
 
 
 ## UT-COURSE-0003
@@ -73,7 +70,7 @@
 | **Resultado Esperado** | Al invocar la función `delete_chapter(chapters[1].name)`, el sistema debe eliminar físicamente el segundo capítulo de la secuencia e iniciar una rutina automática de reindexación para los nodos hermanos remanentes del curso. Al ejecutarse las aserciones, el método auxiliar `_get_chapter_index()` (que consulta el campo `idx` en **`tabChapter Reference`**) debe arrojar que el "Chapter 1" mantiene de forma inalterada su índice original (`1`), mientras que el "Chapter 3" debe haber sido desplazado hacia atrás y reenumerado al índice inmediato anterior (`2`) para evitar huecos en la secuencia de la base de datos. |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR (Opciones post-test: PASÓ / FALLÓ / BLOQUEADO) |
-| **Tiempo (ms)** | TBD (To Be Determined) |
+
 
 ## UT-COURSE-0004
 | Campo | Descripción / Detalles Técnicos |
@@ -87,7 +84,6 @@
 | **Resultado Esperado** | Dado que el enforcement está activo para ambos nodos, la función debe comportarse de forma transparente (pass-through). La aserción self.assertEqual() debe validar que las tuplas resultantes son homólogas bit a bit a las de entrada: (True, True), (False, True) y (True, False). |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 ## UT-COURSE-0005
 | Campo | Descripción / Detalles Técnicos |
@@ -101,7 +97,6 @@
 | **Resultado Esperado** | Al ejecutarse, la lógica de bypass interno anulará el estado False del quiz, forzando un retorno afirmativo. Simultáneamente, respetará la restricción del assignment. El método self.assertEqual() debe contrastar y asegurar que la tupla devuelta sea exactamente (True, False). |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 ## UT-COURSE-0006
 | Campo | Descripción / Detalles Técnicos |
@@ -115,7 +110,6 @@
 | **Resultado Esperado** | La operación computacional asíncrona deberá sobreescribir condicionalmente la validación del assignment. Se debe asertar con self.assertEqual() que la mutación lógica devuelta corresponda de manera unívoca a (False, True), bloqueando el quiz pero aprobando la tarea. |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 ## UT-COURSE-0007
 | Campo | Descripción / Detalles Técnicos |
@@ -129,7 +123,6 @@
 | **Resultado Esperado** | El motor de reglas debe forzar un bypass absoluto. El método de validación unitaria self.assertEqual() deberá garantizar que, pese a los datos de entrada nulos/negativos, el estado resultante empaquetado y devuelto sea rigurosamente (True, True). |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 
 ## UT-COURSE-0008
@@ -144,7 +137,6 @@
 | **Resultado Esperado** | Aplicación del patrón Fail-Safe (Seguro a fallos). El algoritmo debe hacer uso de las directivas .get(key, 1) para inferir un valor predeterminado restrictivo (1). La validación estricta a través de self.assertEqual() debe demostrar la propagación directa del fallo emitiendo (False, True). |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 
 ## UT-COURSE-0009
@@ -159,7 +151,6 @@
 | **Resultado Esperado** | Confirmación de interoperabilidad de abstracciones. La función debe procesar la herencia dinámicamente sin arrojar excepciones de tipado (TypeError). La aserción confirmará que el comportamiento funcional de bypass sigue intacto, devolviendo (True, False). |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 
 ## UT-COURSE-0010
@@ -174,7 +165,6 @@
 | **Resultado Esperado** | Dado que en el intérprete Python el condicional (not "0") evalúa una cadena no vacía como True (fenómeno Truthy), el sistema debe tratar los flags como ACTIVADOS (Enforced). La validación assertEqual arrojará el par estricto (False, False). Este test obliga casteos tipo int(value) en llamadas superiores. |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 
 ## UT-COURSE-0011
@@ -189,7 +179,6 @@
 | **Resultado Esperado** | El comportamiento restrictivo se mantiene consistente. Las aserciones deben validar que el sistema propaga los estados sin alteración (modo Enforcer activado), garantizando un retorno riguroso de (True, True) y (False, True) correspondientemente. |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 
 ## UT-COURSE-0012
@@ -204,7 +193,6 @@
 | **Resultado Esperado** | El operador booleano de Python (not None == True) obligará a la función a interpretar el estado nulo como DESACTIVADO (No Enforced). El assert debe capturar la evasión lógica del quiz y el bloqueo persistente de la asignación, con retorno (True, False). |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 
 ## UT-COURSE-0013
@@ -219,7 +207,6 @@
 | **Resultado Esperado** | Al forzarse la anulación numérica (int 0) de las reglas de completitud, el subtest debe validar un bypass 100% efectivo. self.assertEqual debe aprobar el paso hacia (True, True) en los cuatro cuadrantes de la matriz, probando que no existen brechas condicionales. |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 ## UT-COURSE-0014
 | Campo | Descripción / Detalles Técnicos |
@@ -233,7 +220,6 @@
 | **Resultado Esperado** | Las tuplas resultantes deben someterse a una validación cruzada. El aserto self.assertEqual(first, second) deberá pasar afirmativamente demostrando que la función computa un resultado predecible y preserva su naturaleza idempotente ante estímulos repetitivos. |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 ## UT-COURSE-0015
 | Campo | Descripción / Detalles Técnicos |
@@ -247,7 +233,6 @@
 | **Resultado Esperado** | Concluida la operación del método (retorno del stack), se someterá el diccionario original a una comparación rígida contra el snapshot de seguridad (self.assertEqual(settings, snapshot)). El resultado debe confirmar que el objeto no sufrió polución ni operaciones de escritura en caliente. |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 
 ## UT-COURSE-0016
 | Campo | Descripción / Detalles Técnicos |
@@ -261,7 +246,6 @@
 | **Resultado Esperado** | La firma algorítmica de Python procesará correctamente el desorden. Las aserciones deben validar que las permutaciones de posición no rompen la coerción lógica ni invierten las banderas, retornando con exactitud el comportamiento previsto de la tupla (True, False). |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-| **Tiempo (ms)** | TBD |
 # Learning Paths (Programas)
 
 ## UT-PATH-0001
