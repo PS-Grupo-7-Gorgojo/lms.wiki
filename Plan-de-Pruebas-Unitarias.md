@@ -2,6 +2,37 @@
 
 ## Contexto, Organización y Gestión
 
+# Índice
+
+## Contexto, Organización y Gestión
+* [1. Introducción](#1-introducción)
+    * [1.1 Referencias](#11-referencias)
+    * [1.2 Glosario](#12-glosario)
+* [2. Contexto de las Pruebas](#2-contexto-de-las-pruebas)
+    * [2.1 Proyecto / Subprocesos de Prueba](#21-proyecto--subprocesos-de-prueba)
+    * [2.2 Elementos de Prueba](#22-elementos-de-prueba)
+    * [2.3 Alcance de la Prueba](#23-alcance-de-la-prueba)
+    * [2.4 Suposiciones y Restricciones](#24-suposiciones-y-restricciones)
+    * [2.5 Partes Interesadas (Stakeholders)](#25-partes-interesadas-stakeholders)
+* [3. Comunicación de las Pruebas](#3-comunicación-de-las-pruebas)
+* [4. Registro de Riesgos](#4-registro-de-riesgos)
+* [5. Estrategia de Prueba](#5-estrategia-de-prueba)
+    * [5.1 Subprocesos de Prueba](#51-subprocesos-de-prueba-1)
+    * [5.2 Entregables de Prueba](#52-entregables-de-prueba)
+    * [5.3 Técnicas de Diseño de Prueba](#53-técnicas-de-diseño-de-prueba)
+    * [5.4 Criterio de Finalización y Prueba](#54-criterio-de-finalización-y-prueba)
+    * [5.5 Métricas](#55-métricas)
+    * [5.6 Requisitos del Entorno de Pruebas](#56-requisitos-del-entorno-de-pruebas)
+        * [5.6.1 Ambiente de Pruebas](#561-ambiente-de-pruebas)
+        * [5.6.2 Herramientas de Pruebas](#562-herramientas-de-pruebas)
+    * [5.7 Re-testing y Regresión de las Pruebas](#57-re-testing-y-regresión-de-las-pruebas)
+    * [5.8 Criterios de Suspensión y Reanudación](#58-criterios-de-suspensión-y-reanudación)
+        * [5.8.1 Criterios de Suspensión](#581-criterios-de-suspensión)
+        * [5.8.2 Criterio de Reanudación](#582-criterio-de-reanudación)
+* [6. Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)
+
+---
+
 ## 1. Introducción
 
 Frappe LMS es un Sistema de Gestión de Aprendizaje (LMS) moderno y de código abierto, diseñado sobre la arquitectura flexible del _Frappe Framework_. Su ecosistema permite la gestión integral de cursos, evaluaciones interactivas, gamificación mediante insignias y rutas de aprendizaje avanzadas denominada _Learning Paths_. 
