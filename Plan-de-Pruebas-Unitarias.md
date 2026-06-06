@@ -3,8 +3,6 @@
 ## Contexto, Organización y Gestión
 
 # Índice
-
-## Contexto, Organización y Gestión
 * [1. Introducción](#1-introducción)
     * [1.1 Referencias](#11-referencias)
     * [1.2 Glosario](#12-glosario)
