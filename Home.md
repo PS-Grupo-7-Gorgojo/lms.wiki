@@ -1,5 +1,7 @@
 # Welcome to LMS QA Wiki - Grupo 7 Gorgojo
-![Logo del Proyecto](https://avatars.githubusercontent.com/u/288474571?s=400&u=45c6d9120ed53273ddfa021cea44773435874c2f&v=4)
+<p align="center">
+  <img src="https://avatars.githubusercontent.com/u/288474571?s=400&u=45c6d9120ed53273ddfa021cea44773435874c2f&v=4" alt="Logo del Proyecto" />
+</p>
 
 Bienvenido a la Wiki oficial de Pruebas y Aseguramiento de Calidad (QA) para el proyecto **LMS (Learning Management System)**
 
