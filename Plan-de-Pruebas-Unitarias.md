@@ -227,7 +227,7 @@ Se generarán y mantendrán los siguientes artefactos técnicos dentro del proye
 Al tratarse de pruebas unitarias de backend (caja blanca), se utilizarán criterios estructurales enfocados en la lógica interna del código fuente de Python:
 
 * **Análisis de Caminos del Código (Pruebas de Flujo):** Diseño de escenarios dirigidos a forzar la ejecución de cada ramificación lógica (estructuras de control `if/else`, bloques `try/except` y validaciones en controladores) al menos una vez durante el ciclo.
-* **Acondicionamiento de Datos por ORM:** Utilización de las funciones nativas del framework (`frappe.get_doc` e inserciones transaccionales) para preestablecer los estados específicos que se desean probar en las entidades del sistema.
+* **Acondicionamiento de Datos:** Utilización de las funciones nativas del framework (`frappe.get_doc` e inserciones transaccionales) para preestablecer los estados específicos que se desean probar en las entidades del sistema.
 * **Aislamiento mediante Simulación (Mocks):** Empleo de técnicas de interceptación de funciones para aislar el método bajo prueba. Esto permite simular el comportamiento de dependencias complejas o externas (como la verificación de transacciones de la aplicación de pagos o la confirmación de clases de Zoom) sin requerir conexiones reales.
 
 ### 5.4. Criterio de Finalización y Prueba
@@ -269,7 +269,7 @@ El kit de herramientas seleccionado para soportar la automatización de las prue
 | **Cover** | Herramienta analítica que inspecciona el código fuente de los controladores durante las pruebas para calcular los porcentajes de líneas alcanzadas. |
 
 ### 5.7. Re-testing y regresión de las Pruebas
-* **Flujo de Re-testing:** Ante la detección de un fallo lógico y su posterior corrección en el código del backend, el rol de **Test Designer** o **Test Analyst** volverá a ejecutar de manera específica ese módulo de pruebas en la consola de Bench para certificar de forma aislada que el defecto ha sido solucionado.
+* **Flujo de Re-testing:** Ante la detección de un fallo lógico y su posterior corrección en el código del backend, Se volverá a ejecutar de manera específica ese módulo de pruebas en la consola de Bench para certificar de forma aislada que el defecto ha sido solucionado.
 * **Estrategia de Regresión mediante CI/CD:** Para asegurar que las nuevas modificaciones o correcciones no afecten los componentes que ya funcionan, se implementará un flujo automatizado en **GitHub Actions**. Este pipeline se activará ante eventos de *Push* o *Pull Request* en el repositorio fork, compilando el entorno y ejecutando la suite completa de pruebas unitarias de backend. Si una sola prueba falla, el sistema bloqueará la integración del código hasta que sea corregido.
 
 ### 5.8. Criterios de Suspensión y Reanudación
