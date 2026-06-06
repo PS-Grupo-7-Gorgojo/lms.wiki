@@ -619,10 +619,10 @@ Ejemplo:
 Para mantener la rama `main` estable, el equipo debe aplicar estas reglas:
 
 - No hacer merge hacia `main` si el workflow `Server Tests` esta fallando.
-- No aprobar Pull Requests sin evidencia de ejecucion automatizada.
+- No aprobar Pull Requests sin evidencia de ejecución automatizada.
 - No desactivar pruebas para forzar un merge.
 - Si una prueba falla por un defecto real, registrar el defecto en GitHub Issues.
-- Si una prueba falla por error de ambiente, documentar la causa y reintentar despues de corregir la configuracion.
+- Si una prueba falla por error de ambiente, documentar la causa y reintentar después de corregir la configuración.
 - Mantener las pruebas unitarias cerca del modulo que validan.
 - Actualizar la Wiki cuando se agreguen nuevos casos de prueba relevantes.
 
@@ -643,7 +643,5 @@ Configuracion sugerida:
 | Require a pull request before merging | Activado para `main` y `develop`. |
 | Require status checks to pass before merging | Activado. |
 | Required checks | `Server Tests` y `Coverage Wrap Up`. |
-| Require branches to be up to date before merging | Activado si el equipo quiere evitar merges con base desactualizada. |
-| Restrict who can push to matching branches | Activado para `main`. |
 
-Con esta configuracion, GitHub bloquea automaticamente el merge si las pruebas unitarias no pasan.
+Con esta configuración, GitHub bloquea automaticamente el merge si las pruebas unitarias no pasan.
