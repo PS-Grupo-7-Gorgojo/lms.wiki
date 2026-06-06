@@ -242,7 +242,7 @@ El subproceso de pruebas unitarias de backend para el presente hito se considera
 ### 5.5. Métricas
 Para evaluar de manera cuantitativa el avance de las pruebas y la estabilidad del código del backend, se recopilarán y analizarán de forma continua las siguientes métricas:
 
-* **Porcentaje de Cobertura de Líneas (Line Coverage):** Determina la proporción de líneas de código real del backend que fueron ejecutadas y validadas por los scripts de prueba en Pytest. Se rige bajo la siguiente fórmula:
+* **Porcentaje de Cobertura de Líneas (Line Coverage):** Determina la proporción de líneas de código real del backend que fueron ejecutadas y validadas por los scripts de prueba de Frappe Test. Se rige bajo la siguiente fórmula:
 
 $$\text{Cobertura de Líneas \%} = \left( \frac{\text{Líneas de Código Ejecutadas por las Pruebas}}{\text{Total de Líneas de Código del Componente Real}} \right) \times 100$$
 
@@ -263,10 +263,10 @@ El kit de herramientas seleccionado para soportar la automatización de las prue
 
 | Herramienta | Función Técnica en el Proyecto |
 | :--- | :--- |
-| **Bench CLI** | Asistente de comandos de consola encargado de preparar el entorno del framework y ejecutar el test runner. |
-| **Pytest** | Motor de pruebas encargado de estructurar los scripts de test, manejar la lógica de las aserciones (`assert`) y ejecutar los escenarios configurados. |
-| **unittest.mock** | Librería estándar de Python utilizada para interceptar llamadas a servicios externos (como pasarelas de pago o APIs de videoconferencia) inyectando respuestas simuladas controladas. |
-| **Cover** | Herramienta analítica que inspecciona el código fuente de los controladores durante las pruebas para calcular los porcentajes de líneas alcanzadas. |
+| **Frappe Test (Bench Runner)** | Motor de pruebas nativo del framework (`bench run-tests`). Se encarga de inicializar el contexto, instanciar la base de datos temporal y ejecutar los escenarios heredando de `FrappeTestCase`. |
+| **Python Unittest** | Librería estándar de Python sobre la cual se estructuran los scripts de prueba en Frappe, utilizando sus métodos de aserción (`assertEqual`, `assertTrue`) para validar la lógica. |
+| **unittest.mock** | Librería utilizada para interceptar llamadas a servicios externos (como pasarelas de pago o APIs de videoconferencia) inyectando respuestas simuladas controladas. |
+| **Pycobertura (Coverage)** | Herramienta analítica de CLI utilizada para parsear los reportes de cobertura en formato XML, visualizando de forma clara qué líneas de código de los controladores del backend faltan por evaluar. |
 
 ### 5.7. Re-testing y regresión de las Pruebas
 * **Flujo de Re-testing:** Ante la detección de un fallo lógico y su posterior corrección en el código del backend, Se volverá a ejecutar de manera específica ese módulo de pruebas en la consola de Bench para certificar de forma aislada que el defecto ha sido solucionado.
