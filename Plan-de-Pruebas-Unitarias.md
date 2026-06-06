@@ -205,6 +205,88 @@ A continuación, se mapean los riesgos identificados en el proceso de pruebas un
 | **Inestabilidad en el Sandbox de Docker (Falcon)** durante la ejecución en la nube (CI/CD).                                       | 2                      | 5                 | **10 (Media)** | Configurar políticas de reintento (_retries_) automáticos en las acciones de GitHub de los contenedores Falcon.  |
 | **Contaminación de la Base de Datos** entre ejecuciones debido a un fallo en el _rollback_ de Frappe.                             | 1                      | 5                 | **5 (Baja)**   | Asegurar el uso estricto de `frappe.db.begin()` y `super().setUp()` en la base de herencia de todas las pruebas. |
 
+## 5. Estrategia de Prueba
+
+### 5.1. Subprocesos de prueba
+Para organizar el flujo de trabajo y definir el enfoque del testing en el backend, las actividades se segmentarán en cuatro grandes áreas basadas en los componentes identificados en el alcance:
+
+* **Control de Cursos y Contenido:** Validación de que las funciones de Python permitan crear, estructurar y borrar en cascada los registros de `LMS Course`, `Course Chapter` y `Course Lesson`, asegurando el cumplimiento de las restricciones de visibilidad (`Published`/`Upcoming`).
+* **Progreso de Estudiantes e Inscripciones:** Verificación de las funciones del backend encargadas de calcular los porcentajes de avance del alumno en `LMS Enrollment` cuando se marca una lección como completada (ya sea texto, video o evaluaciones).
+* **Cuestionarios y Evaluaciones (Quizzes):** Verificación de que el sistema bloquee el envío de soluciones si el estudiante supera el límite de intentos permitido (`Maximum Attempts`) y de que se asigne correctamente el estado de aprobación en `LMS Quiz Submission`.
+* **Ejercicios de Programación (Motor Falcon):** Validación de los componentes del backend que reciben el código del estudiante, coordinan la ejecución segura dentro del entorno aislado y devuelven el resultado analizado por los casos de prueba.
+
+### 5.2. Entregables de Prueba
+Se generarán y mantendrán los siguientes artefactos técnicos dentro del proyecto:
+
+* **Scripts de Prueba Automatizados:** Archivos de código en Python con nomenclatura estándar `test_*.py` que contienen los casos de prueba unitarios, ubicados dentro de la estructura modular de cada DocType de la aplicación `lms`.
+* **Fixtures de Datos Base:** Módulos de soporte (como `test_helpers.py`) que contienen las clases utilitarias para la inyección limpia de usuarios simulados, cursos base y precondiciones de base de datos.
+* **Reportes Analíticos de Cobertura:** Informes detallados generados automáticamente en formatos HTML o XML que muestran el porcentaje de líneas de código fuente evaluadas por la suite de pruebas.
+* **Registro de Defectos en el Backend:** Documentación de fallos lógicos detectados en el código de producción, administrados de forma abierta a través de la plataforma de *GitHub Issues*.
+
+### 5.3. Técnicas de diseño de Prueba
+Al tratarse de pruebas unitarias de backend (caja blanca), se utilizarán criterios estructurales enfocados en la lógica interna del código fuente de Python:
+
+* **Análisis de Caminos del Código (Pruebas de Flujo):** Diseño de escenarios dirigidos a forzar la ejecución de cada ramificación lógica (estructuras de control `if/else`, bloques `try/except` y validaciones en controladores) al menos una vez durante el ciclo.
+* **Acondicionamiento de Datos por ORM:** Utilización de las funciones nativas del framework (`frappe.get_doc` e inserciones transaccionales) para preestablecer los estados específicos que se desean probar en las entidades del sistema.
+* **Aislamiento mediante Simulación (Mocks):** Empleo de técnicas de interceptación de funciones para aislar el método bajo prueba. Esto permite simular el comportamiento de dependencias complejas o externas (como la verificación de transacciones de la aplicación de pagos o la confirmación de clases de Zoom) sin requerir conexiones reales.
+
+### 5.4. Criterio de Finalización y Prueba
+El subproceso de pruebas unitarias de backend para el presente hito se considerará formalmente concluido cuando se cumplan de manera estricta las siguientes condiciones de calidad:
+
+* **Ejecución Exitosa Completa:** El 100% de la suite de pruebas unitarias automatizadas desarrolladas debe ejecutarse con un estado final de éxito (`PASSED`), sin registrar fallos lógicos ni errores de entorno.
+* **Umbrales Mínimos de Cobertura de Código:** * Se debe alcanzar un mínimo del **90% de cobertura de líneas** en los controladores críticos de reglas de negocio (`lms_quiz.py`, `lms_enrollment.py`, `lms_course.py`).
+    * Se debe registrar un mínimo del **80% de cobertura de líneas** en los módulos compartidos de utilidades (`utils.py`, `api.py`).
+* **Resolución de Defectos Críticos:** No deben existir reportes de fallos abiertos en *GitHub Issues* con prioridad alta o crítica que afecten los cálculos transaccionales o la seguridad básica del backend.
+* **Validación de Integración Continua:** El pipeline de pruebas automatizadas debe pasar con éxito en el servidor de integración, permitiendo la generación limpia de los informes finales de testing.
+
+### 5.5. Métricas
+Para evaluar de manera cuantitativa el avance de las pruebas y la estabilidad del código del backend, se recopilarán y analizarán de forma continua las siguientes métricas:
+
+* **Porcentaje de Cobertura de Líneas (Line Coverage):** Determina la proporción de líneas de código real del backend que fueron ejecutadas y validadas por los scripts de prueba en Pytest. Se rige bajo la siguiente fórmula:
+
+$$\text{Cobertura de Líneas \%} = \left( \frac{\text{Líneas de Código Ejecutadas por las Pruebas}}{\text{Total de Líneas de Código del Componente Real}} \right) \times 100$$
+
+* **Tasa de Éxito de la Suite (Test Pass Rate):** Mide el porcentaje de scripts de prueba automatizados que finalizaron con un estado exitoso frente al total de pruebas ejecutadas en la suite:
+
+$$\text{Tasa de Éxito \%} = \left( \frac{\text{Casos de Prueba con Estado PASSED}}{\text{Total de Casos de Prueba Ejecutados}} \right) \times 100$$
+
+### 5.6. Requisitos del entorno de Pruebas
+
+#### 5.6.1. Ambiente de pruebas
+Las pruebas unitarias del backend se ejecutarán a nivel local en un entorno desacoplado:
+
+* **Consola de Frappe (Bench CLI):** Se utilizará la interfaz de comandos del framework para inicializar el contexto de la aplicación y lanzar los hilos de prueba en Python.
+* **Base de Datos de Prueba con Limpieza Automática (Rollback):** El entorno de pruebas creará una base de datos temporal dedicada exclusivamente a los tests. Al finalizar cada caso de prueba, el framework ejecutará de forma automática una operación de `ROLLBACK`. Esto garantiza que los datos simulados no persistan físicamente ni alteren la base de datos local de desarrollo, manteniendo un punto de inicio limpio para cada ejecución.
+
+#### 5.6.2. Herramientas de Pruebas
+El kit de herramientas seleccionado para soportar la automatización de las pruebas unitarias de backend incluye:
+
+| Herramienta | Función Técnica en el Proyecto |
+| :--- | :--- |
+| **Bench CLI** | Asistente de comandos de consola encargado de preparar el entorno del framework y ejecutar el test runner. |
+| **Pytest** | Motor de pruebas encargado de estructurar los scripts de test, manejar la lógica de las aserciones (`assert`) y ejecutar los escenarios configurados. |
+| **unittest.mock** | Librería estándar de Python utilizada para interceptar llamadas a servicios externos (como pasarelas de pago o APIs de videoconferencia) inyectando respuestas simuladas controladas. |
+| **Cover** | Herramienta analítica que inspecciona el código fuente de los controladores durante las pruebas para calcular los porcentajes de líneas alcanzadas. |
+
+### 5.7. Re-testing y regresión de las Pruebas
+* **Flujo de Re-testing:** Ante la detección de un fallo lógico y su posterior corrección en el código del backend, el rol de **Test Designer** o **Test Analyst** volverá a ejecutar de manera específica ese módulo de pruebas en la consola de Bench para certificar de forma aislada que el defecto ha sido solucionado.
+* **Estrategia de Regresión mediante CI/CD:** Para asegurar que las nuevas modificaciones o correcciones no afecten los componentes que ya funcionan, se implementará un flujo automatizado en **GitHub Actions**. Este pipeline se activará ante eventos de *Push* o *Pull Request* en el repositorio fork, compilando el entorno y ejecutando la suite completa de pruebas unitarias de backend. Si una sola prueba falla, el sistema bloqueará la integración del código hasta que sea corregido.
+
+### 5.8. Criterios de Suspensión y Reanudación
+
+#### 5.8.1. Criterios de suspensión
+El proceso de ejecución de las pruebas unitarias se suspenderá temporalmente si se presenta alguna de las siguientes condiciones de bloqueo:
+* Fallos críticos en la CLI de Bench que impidan inicializar el framework o establecer la conexión básica con el ORM de la base de datos de pruebas.
+* Anomalías en el entorno donde el mecanismo de `rollback` automático falle y los datos simulados de los tests alteren permanentemente los registros de la base de datos de desarrollo.
+* Modificaciones estructurales imprevistas en los esquemas o nombres de los campos de los DocTypes originales que provoquen fallos masivos por incompatibilidad en los scripts de prueba existentes.
+
+#### 5.8.2. Criterio de reanudación
+Las actividades de prueba del backend se reactivarán una vez que se verifique el cumplimiento de las siguientes condiciones:
+* Cuando se restaure la estabilidad y correcta configuración del entorno local del Bench.
+* Se realice una purga y reconstrucción completa de la base de datos temporal utilizando las directivas del sistema.
+* Se actualicen las fixtures y los datos simulados básicos en `test_helpers.py` para alinearlos con los nuevos cambios de los DocTypes.
+* Se valide la sanidad del entorno y apruebe formalmente la continuidad del ciclo de pruebas.
+
 ## 6. Actividades y Estimados de Prueba
 
 Las actividades de diseño y ejecución de pruebas unitarias se encuentran completamente integradas en el ciclo de vida del desarrollo ágil del proyecto, divididas por Sprints:
