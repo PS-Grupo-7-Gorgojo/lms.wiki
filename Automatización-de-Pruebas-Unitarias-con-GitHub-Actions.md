@@ -32,7 +32,6 @@ on:
     branches:
       - main
       - develop
-      - "feature/**"
   pull_request:
     branches:
       - main
@@ -41,7 +40,6 @@ on:
 
 Esta configuracion garantiza lo siguiente:
 
-- Cada avance en `feature/*` ejecuta pruebas sin esperar al Pull Request.
 - Cada `push` a `develop` valida que la integracion siga funcionando.
 - Cada Pull Request hacia `develop` o `main` queda protegido por una ejecucion automatica.
 - Cada merge a `main` vuelve a ejecutar la suite para confirmar la estabilidad final.
