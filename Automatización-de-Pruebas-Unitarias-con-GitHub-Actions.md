@@ -372,15 +372,12 @@ Token generado desde Codecov para el repositorio del equipo
 flowchart TD
     A[Crear rama desde develop] --> B[Escribir o modificar pruebas unitarias]
     B --> C[Push a feature/*]
-    C --> D[GitHub Actions ejecuta Server Tests]
-    D --> E{Pruebas pasan?}
-    E -- No --> F[Corregir codigo o pruebas]
-    F --> C
-    E -- Si --> G[Crear Pull Request hacia develop]
+    C --> G[Crear Pull Request hacia develop]
     G --> H[Revision de codigo]
     H --> I[GitHub Actions valida el PR]
     I --> J{PR aprobado y tests verdes?}
-    J -- No --> F
+    J -- No --> F[Corregir codigo o pruebas]
+    F --> C
     J -- Si --> K[Merge a develop]
     K --> L[Pruebas automaticas en develop]
     L --> M{develop estable?}
