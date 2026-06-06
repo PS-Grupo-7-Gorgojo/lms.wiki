@@ -60,6 +60,83 @@ El plan se divide en los siguientes subprocesos específicos por cada módulo cr
 - **Subproceso H: Comercialización y Monetización**    
     - _Qué se probará:_ Bloqueo preventivo de inscripciones si el DocType transaccional no registra un pago exitoso.
 
+### 2.2 Elementos de Prueba
+
+Los elementos de prueba corresponden a los componentes de backend responsables de implementar las reglas de negocio críticas de Frappe LMS. El enfoque principal se centra en los DocTypes, controladores y funciones auxiliares que participan en la gestión académica, evaluaciones, progreso de estudiantes, gamificación y monetización.
+
+#### DocTypes bajo prueba
+
+Los principales DocTypes considerados dentro del alcance de las pruebas unitarias son:
+
+| Módulo | DocTypes |
+|---------|----------|
+| Cursos y Contenido | LMS Course, Course Chapter, Course Lesson, LMS Category, LMS Course Review |
+| Inscripciones y Progreso | LMS Enrollment, LMS Course Progress |
+| Cohortes y Clases en Vivo | LMS Batch, LMS Batch Enrollment, LMS Live Class, LMS Live Class Participant |
+| Evaluaciones | LMS Quiz, LMS Question, LMS Quiz Submission, LMS Assignment, LMS Assignment Submission, Course Evaluator |
+| Programación | LMS Programming Exercise, LMS Test Case, LMS Programming Exercise Submission |
+| Gamificación y Certificación | LMS Badge, LMS Certificate, LMS Certificate Request |
+
+#### Clases bajo prueba
+
+Las pruebas unitarias se enfocarán principalmente en las clases controladoras de los DocTypes implementadas dentro del directorio `lms/lms/doctype/`. Estas clases heredan del modelo `Document` del Framework Frappe y contienen validaciones, disparadores y reglas de negocio ejecutadas durante la creación, modificación y eliminación de registros.
+
+#### Funciones y componentes críticos
+
+Además de los DocTypes, se consideran elementos críticos las funciones auxiliares y servicios implementados en los módulos compartidos del sistema:
+
+**Módulo API (`api.py`)**
+- Funciones relacionadas con consultas de progreso académico.
+- Servicios expuestos para la obtención de información de cursos y evaluaciones.
+
+**Módulo Utilitario (`utils.py`)**
+- `get_average_rating()`
+- `get_course_details()`
+- `get_chapters()`
+- `get_lessons()`
+- `get_membership()`
+- `is_instructor()`
+
+Asimismo, forman parte de los elementos de prueba las rutinas de cálculo de progreso, validación de intentos de cuestionarios, evaluación de ejercicios de programación, asignación de insignias y emisión de certificados.
+
+### 2.3 Alcance de la Prueba
+
+Las pruebas unitarias tienen como objetivo validar de manera aislada las reglas de negocio implementadas en los componentes de backend de Frappe LMS.
+
+#### Incluye
+
+Las pruebas contemplan la validación de:
+
+- Reglas de publicación y visibilidad de cursos.
+- Restricciones de inscripción y auto-enrolamiento.
+- Cálculo de progreso de cursos y programas.
+- Validación de límites de intentos en cuestionarios.
+- Cálculo de porcentajes mínimos de aprobación.
+- Aleatorización y selección de preguntas en evaluaciones.
+- Procesamiento de resultados en ejercicios de programación.
+- Restricciones de secuencialidad en Learning Paths.
+- Asignación automática de insignias mediante eventos y condiciones.
+- Generación y validación de certificados.
+- Restricciones de aforo y fechas límite en Batches.
+- Validaciones de pago requeridas para cursos o cohortes de pago.
+- Funciones auxiliares implementadas en los módulos `api.py` y `utils.py`.
+
+#### Excluye
+
+Quedan fuera del alcance de este plan:
+
+- Pruebas visuales de interfaz de usuario.
+- Validaciones de diseño responsivo o estilos CSS.
+- Pruebas de experiencia de usuario (UX).
+- Pruebas de integración entre frontend y backend.
+- Pruebas End-to-End (E2E).
+- Integraciones reales con servicios externos como Zoom, Google Meet, Vimeo, YouTube o pasarelas de pago.
+- Pruebas de rendimiento, carga o estrés.
+- Validación de infraestructura de producción.
+- Pruebas de seguridad ofensiva o pentesting.
+
+Todas las dependencias externas serán simuladas mediante mocks o fixtures controlados para garantizar el aislamiento de las pruebas unitarias.
+
 ### 2.4 Suposiciones y Restricciones
 
 - **Suposiciones (Dependencias Necesarias):**
