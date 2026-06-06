@@ -1,7 +1,5 @@
 # Estrategia de Ramificacion y Pull Requests
 
-## Descripcion
-
 Este documento define y documenta formalmente la estrategia de ramificacion que el equipo utilizara en el repositorio para la gestion de versiones, scripts de pruebas automatizadas, workflows de GitHub Actions y documentacion tecnica del proyecto.
 
 La estrategia busca ordenar el trabajo colaborativo, reducir conflictos de integracion y asegurar que cada aporte sea revisado antes de incorporarse a las ramas principales del repositorio.
