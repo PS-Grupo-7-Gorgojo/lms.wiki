@@ -9,7 +9,7 @@ La automatizacion permite validar que cada cambio enviado al repositorio pase po
 
 ## 2. Repositorio objetivo
 
-Ya que el proyecto es un fork, la configuracion de GitHub Actions puede partir del workflow de pruebas de servidor existente, pero debe revisarse para que los eventos de ejecucion y las ramas coincidan con el flujo de trabajo del equipo.
+Ya que el proyecto es un fork, la configuración de GitHub Actions puede partir del workflow de pruebas de servidor existente, pero debe revisarse para que los eventos de ejecución y las ramas coincidan con el flujo de trabajo del equipo.
 
 ## 3. Estrategia de ramas
 
@@ -19,12 +19,12 @@ El pipeline de pruebas unitarias se integra con la siguiente estructura de ramas
 | --- | --- | --- |
 | `main` | Contiene codigo definitivo, estable y listo para entrega. Solo recibe cambios probados. | Si. Se ejecutan pruebas al recibir Pull Requests y despues del merge. |
 | `develop` | Rama de integracion del equipo. Aqui se juntan los avances antes de promoverlos a `main`. | Si. Se ejecutan pruebas en cada `push` y en cada Pull Request hacia esta rama. |
-| `feature/*` | Ramas temporales para desarrollar funcionalidades, correcciones o pruebas. Ejemplo: `feature/course-tests`. | Si. Se ejecutan pruebas en cada `push` para detectar errores temprano. |
+| `feature/*`| Ramas temporales para desarrollar funcionalidades, correcciones o pruebas. Ejemplo: `feature/course-tests`. | No. Los desarrolladores deben ejecutar pruebas localmente. |
 
 
-## 4. Eventos de ejecucion recomendados
+## 4. Eventos de ejecución recomendados
 
-La configuracion del bloque `on` es:
+La configuración del bloque `on` es:
 
 ```yaml
 on:
@@ -57,7 +57,6 @@ on:
     branches:
       - main
       - develop
-      - "feature/**"
   pull_request:
     branches:
       - main
@@ -436,14 +435,11 @@ git add .
 git commit -m "test: add unit tests for course module"
 git push origin feature/course-tests
 ```
-
-El `push` activa automaticamente GitHub Actions porque la rama coincide con:
-
-```yaml
-"feature/**"
-```
+Los desarrolladores deben ejecutar las pruebas unitarias localmente antes de subir cambios.
 
 ### 9.5 Revisar resultados en GitHub
+
+La primera ejecución automática ocurre al abrir un Pull Request hacia develop o main.
 
 Ruta:
 
@@ -618,17 +614,17 @@ Ejemplo:
 
 Para mantener la rama `main` estable, el equipo debe aplicar estas reglas:
 
-- No hacer merge hacia `main` si el workflow `Server Tests` esta fallando.
+- No hacer merge hacia `main` si el workflow `Server Tests` está fallando.
 - No aprobar Pull Requests sin evidencia de ejecución automatizada.
 - No desactivar pruebas para forzar un merge.
 - Si una prueba falla por un defecto real, registrar el defecto en GitHub Issues.
 - Si una prueba falla por error de ambiente, documentar la causa y reintentar después de corregir la configuración.
-- Mantener las pruebas unitarias cerca del modulo que validan.
+- Mantener las pruebas unitarias cerca del módulo que validan.
 - Actualizar la Wiki cuando se agreguen nuevos casos de prueba relevantes.
 
 ## 15. Recomendaciones para proteger ramas
 
-En GitHub se recomienda configurar reglas de proteccion para `main` y `develop`.
+En GitHub se recomienda configurar reglas de protección para `main` y `develop`.
 
 Ruta:
 
@@ -636,9 +632,9 @@ Ruta:
 Settings -> Branches -> Branch protection rules
 ```
 
-Configuracion sugerida:
+Configuración sugerida:
 
-| Opcion | Recomendacion |
+| Opción | Recomendación |
 | --- | --- |
 | Require a pull request before merging | Activado para `main` y `develop`. |
 | Require status checks to pass before merging | Activado. |
