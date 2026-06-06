@@ -34,7 +34,7 @@ Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las r
 
 ## Índice de Documentación (Navegación)
 
-Explora las siguientes secciones correspondientes al **Hito 1** de nuestro proyecto, enfocado exclusivamente en el planeamiento, configuración y diseño de las pruebas unitarias del framework:
+Explora las siguientes secciones de nuestro proyecto, enfocado exclusivamente en el planeamiento, configuración y diseño de las pruebas unitarias del framework:
 
 1. **[Plan de Pruebas Unitarias (Unit Test Plan)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-Unitarias)**
    *Definición del alcance, la estrategia, los objetos de prueba y los criterios de cobertura estructural específicos para los componentes del LMS.*
