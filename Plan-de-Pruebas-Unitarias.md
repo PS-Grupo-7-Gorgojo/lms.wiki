@@ -181,7 +181,7 @@ Garantizar que todos los involucrados tengan visibilidad en tiempo real sobre el
 Se tienen los siguientes roles para los integrantes del equipo:
 1. Arisaca Mamani, Robert Edison (Docente del curso)
 2. Huayhua Hillpa, Yourdyy Yossimar (Test Architect)
-3.  (PONEN SUS NOMBRES :V)
+3. VIllafuerte Quispe, Alexander (Test Analyst)
 
 ### Matriz de Puntos de Comunicación
 
