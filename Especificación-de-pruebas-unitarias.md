@@ -296,34 +296,6 @@
 | **Estado** | `POR EJECUTAR` |
 
 
-## UT-COURSE-0001
-| Campo | Descripción |
-| --- | --- |
-| **ID de Prueba** | **UT-COURSE-0001** |
-| **Fecha de Ejecución** | `PENDIENTE` |
-| **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Método:** `LMSCourse.autoname()` y ciclo de vida de inserción del DocType `LMS Course` **Código Fuente de la App:** [lms_course.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/lms_course/lms_course.py) |
-| **Precondiciones** | Instanciación del entorno transaccional aislado de pruebas (`frappe.db.begin()`). Ejecución de `super().setUp()` para heredar la limpieza de base de datos. Inyección en la base de datos del DocType `User` con el método de utilidad de backend `_create_user`, asignando los roles explícitos `["Moderator", "Course Creator"]`. |
-| **Datos de Entrada** | Inyección del parámetro `course_name` evaluado en tiempo de ejecución mediante la interpolación de una cadena y la función criptográfica del núcleo de Frappe: `f"Test Course {frappe.generate_hash()}"`. |
-| **Resultado Esperado** | El método constructor del documento (`frappe.get_doc` / `_create_course`) debe mapear correctamente las propiedades en el ORM. Al ejecutar el método de aserción `self.assertEqual()`, el atributo del objeto en memoria `course.title` debe coincidir bit a bit con `course_name`. Asimismo, `frappe.db.exists("LMS Course", course.name)` debe retornar el `name` (UID o slug generado por `autoname()`) apuntando a un estado de persistencia real en las tablas de la base de datos, confirmando que el `INSERT` no fue bloqueado por validaciones del controlador. |
-| **Resultado Real** | `PENDIENTE DE EJECUCIÓN` |
-| **Estado** | `POR EJECUTAR` *(Opciones post-test: PASÓ / FALLÓ / BLOQUEADO)* |
-
-
-## UT-COURSE-0002
-| Campo | Descripción |
-| --- | --- |
-| **ID de Prueba** | UT-COURSE-0002 |
-| **Fecha de Ejecución** | PENDIENTE |
-| **Autor / Tester** | AUT-0001 |
-| **Objeto de Prueba** | Función externa `delete_course()` (Módulo API) y el comportamiento de eliminación en cascada de las entidades dependientes del DocType `LMS Course`. **Código Fuente de la App:** [lms_course.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/lms_course/lms_course.py) |
-| **Precondiciones** | Instanciación del entorno transaccional aislado de pruebas (`frappe.db.begin()`). Ejecución de `super().setUp()` para heredar la configuración inicial. Inyección previa de un usuario instructor autenticado con permisos de edición en el ecosistema LMS. |
-| **Datos de Entrada** | Creación dinámica en tiempo de ejecución de un árbol jerárquico relacional en la base de datos:* Un `LMS Course` (UID vía hash).* Un `Course Chapter` anidado al curso.* Una `Course Lesson` anidada al capítulo.* Un `Chapter Reference` y un `Lesson Reference` (tablas de relación).* Un `User` (rol `["LMS Student"]`) con un registro de inscripción `LMS Enrollment` y un registro de avance `LMS Course Progress` vinculados a la lección y curso creados. |
-| **Resultado Esperado** | Al invocar la función `delete_course(course.name)`, el sistema debe ejecutar una rutina de borrado masivo/cascada. Al evaluarse con los métodos de aserción `self.assertFalse()`, todas las consultas `frappe.db.exists()` para cada uno de los DocTypes inyectados deben retornar un valor booleano falso (`False`), confirmando que no quedan registros huérfanos. Asimismo, la lista en memoria `self.cleanup_items` debe permitir la remoción manual de las tuplas sin lanzar excepciones de tipo `ValueError`, validando que el estado interno del framework quedó sincronizado. |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR (Opciones post-test: PASÓ / FALLÓ / BLOQUEADO) |
-
-
 ## UT-COURSE-0003
 
 | Campo | Descripción / Detalles Técnicos |
