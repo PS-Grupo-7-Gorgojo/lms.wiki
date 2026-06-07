@@ -1,8 +1,8 @@
 # Índice de Casos de Prueba Unitarios — Frappe LMS
 
 - [LMS Course](#LMS-Course)
-  - [UT-COURSE-0001](#ut-course-0001)
-  - [UT-COURSE-0002](#ut-course-0002)
+
+- [LMS Badge](#LMS-Badge)
 
 - [Learning Paths (Programas)](#learning-paths-programas)
   - [UT-PATH-0001](#ut-path-0001)
@@ -293,6 +293,316 @@
 | **Datos de Entrada** | Se crea un curso y se invoca `update_course_statistics()`. |
 | **Resultado Esperado** | Los campos `lessons`, `enrollments` y `rating` del curso se actualizan con los valores correctos (mayores a cero según corresponda). |
 | **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+# LMS-Badge
+
+## UT-LMS-BDG-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-001** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadge.on_update()` – Validación de condición JSON para evento `Manual Assignment`. |
+| **Precondiciones** | Entorno aislado con mocks. Se crea un badge mock con `event = "Manual Assignment"`. |
+| **Datos de Entrada** | - Condición válida: `'{"member": "x"}'`<br>- Condición inválida: `"invalid json {"` |
+| **Resultado Esperado** | Con JSON válido no lanza excepción; con JSON inválido lanza `frappe.ValidationError`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-002** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadge.on_update()` – Validación de código Python para eventos distintos de `Manual Assignment`. |
+| **Precondiciones** | Entorno aislado con mocks. Badge mock con evento `"New"` o `"Value Change"`. |
+| **Datos de Entrada** | - Código Python válido: `"doc.status == 'Active'"`<br>- Código inválido: `"def invalid !!!"` |
+| **Resultado Esperado** | Con código válido no lanza excepción; con código inválido lanza `frappe.ValidationError`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-003** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadge.on_update()` – Comportamiento con condición vacía o nula. |
+| **Precondiciones** | Badge mock con evento cualquiera y condición `None` o string vacío. |
+| **Datos de Entrada** | `condition = None`, luego `condition = ""` |
+| **Resultado Esperado** | No se lanza ninguna excepción en ambos casos. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-004** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadge.apply()` – Llamada a `award()` cuando la condición se satisface. |
+| **Precondiciones** | Mock de badge con `user_field = "member"`. Mock de documento que retorna `"user@example.com"`. Se simula `rule_condition_satisfied` retornando `True`. |
+| **Datos de Entrada** | Badge y documento mock. |
+| **Resultado Esperado** | Se llama a `award(badge, "user@example.com")` exactamente una vez. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-005** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadge.rule_condition_satisfied()` – Evento `New` con documento previo existente. |
+| **Precondiciones** | Badge con evento `"New"`. Documento mock con `get_doc_before_save()` que retorna un objeto (no `None`). |
+| **Datos de Entrada** | Badge con cualquier condición. |
+| **Resultado Esperado** | Retorna `False` sin evaluar la condición. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-006
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-006** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadge.rule_condition_satisfied()` – Evento `New` sin documento previo. |
+| **Precondiciones** | Badge con evento `"New"`. Documento mock con `get_doc_before_save()` retorna `None`. |
+| **Datos de Entrada** | Badge con condición válida. |
+| **Resultado Esperado** | Se llama a `eval_condition()` y retorna su valor (`True` en el test). |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-007
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-007** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadge.rule_condition_satisfied()` – Evento distinto de `New`. |
+| **Precondiciones** | Badge con evento `"Value Change"`. Documento mock con `get_doc_before_save()` retorna un objeto. |
+| **Datos de Entrada** | Badge con condición válida. |
+| **Resultado Esperado** | Se llama a `eval_condition()` y retorna su valor (`True` en el test). |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-008
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-008** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadge.rule_condition_satisfied()` – Sin condición definida. |
+| **Precondiciones** | Badge con cualquier evento y `condition = None` o `""`. Documento mock. |
+| **Datos de Entrada** | `condition = None`, luego `condition = ""`. |
+| **Resultado Esperado** | Retorna `False` sin evaluar nada. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-009
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-009** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `award()` – `grant_only_once = True` con asignación ya existente. |
+| **Precondiciones** | Badge mock con `grant_only_once = True` y `name = "Badge"`. Se mockea `frappe.db.exists` retornando `True`. |
+| **Datos de Entrada** | `member = "user@example.com"`. |
+| **Resultado Esperado** | Retorna `None` y no crea nuevo documento de asignación. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-010
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-010** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `award()` – `grant_only_once = True` sin asignación previa. |
+| **Precondiciones** | Badge mock con `grant_only_once = True`. `frappe.db.exists` retorna `False`. Se mockea `frappe.new_doc` y `frappe.utils.now`. |
+| **Datos de Entrada** | `member = "user@example.com"`. |
+| **Resultado Esperado** | Se crea un documento `LMS Badge Assignment`, se actualiza y guarda; retorna el nombre del documento (`"BA-001"`). |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-011
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-011** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `award()` – `grant_only_once = False` siempre crea asignación. |
+| **Precondiciones** | Badge mock con `grant_only_once = False`. Se mockea `frappe.new_doc` y `frappe.utils.now`. |
+| **Datos de Entrada** | `member = "user@example.com"`. |
+| **Resultado Esperado** | No se verifica existencia previa; se crea asignación, se guarda y retorna su nombre. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-012
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-012** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `eval_condition()` – Condición truthy. |
+| **Precondiciones** | Documento mock con `as_dict()` retornando `{"status": "Active"}`. |
+| **Datos de Entrada** | Condición `"doc.status == 'Active'"`. |
+| **Resultado Esperado** | Se llama a `frappe.safe_eval` con la condición y el diccionario del documento; retorna el resultado (`True`). |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-013
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-013** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `eval_condition()` – Condición vacía. |
+| **Precondiciones** | Documento mock. |
+| **Datos de Entrada** | `condition = ""`. |
+| **Resultado Esperado** | Retorna `False` sin llamar a `frappe.safe_eval`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-014
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-014** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `eval_condition()` – Condición `None`. |
+| **Precondiciones** | Documento mock. |
+| **Datos de Entrada** | `condition = None`. |
+| **Resultado Esperado** | Retorna `None` sin llamar a `frappe.safe_eval`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-015
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-015** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `assign_badge()` – Badge no encontrado. |
+| **Precondiciones** | Se mockea `frappe.only_for` (permisos). `frappe.db.get_value` retorna `None`. |
+| **Datos de Entrada** | `badge_name = "MissingBadge"`. |
+| **Resultado Esperado** | Se lanza `frappe.DoesNotExistError`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-016
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-016** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `assign_badge()` – Badge con evento distinto de `Manual Assignment`. |
+| **Precondiciones** | Badge mock con `event = "New"`. |
+| **Datos de Entrada** | `badge_name = "Badge"`. |
+| **Resultado Esperado** | La función retorna `None` sin procesar documentos. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-017
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-017** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `assign_badge()` – Manual Assignment con documentos coincidentes. |
+| **Precondiciones** | Badge con evento `"Manual Assignment"`. `frappe.get_all` retorna una lista con un documento. `award` retorna un nombre de asignación. |
+| **Datos de Entrada** | `badge_name = "Badge"`. |
+| **Resultado Esperado** | Se crea al menos una asignación; retorna `"success"`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-018
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-018** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `assign_badge()` – Manual Assignment sin documentos coincidentes. |
+| **Precondiciones** | Badge con evento `"Manual Assignment"`. `frappe.get_all` retorna lista vacía. |
+| **Datos de Entrada** | `badge_name = "Badge"`. |
+| **Resultado Esperado** | Retorna `"failed"`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-019
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-019** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `assign_badge()` – Manual Assignment con `award` retornando `None`. |
+| **Precondiciones** | Existen documentos pero `award` retorna `None` (asignación ya existente). |
+| **Datos de Entrada** | `badge_name = "Badge"`. |
+| **Resultado Esperado** | No se crean nuevas asignaciones; retorna `"failed"`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-020
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-020** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `process_badges()` – Omisión cuando hay un flag global activo. |
+| **Precondiciones** | Se activa uno de los flags: `in_patch`, `in_install`, `in_migrate`, `in_import`, `in_setup_wizard`. |
+| **Datos de Entrada** | Documento mock. |
+| **Resultado Esperado** | La función retorna sin llamar a `frappe.cache_manager.get_doctype_map` ni a `frappe.get_doc`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-021
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-021** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `process_badges()` – Flujo normal con badges encontrados. |
+| **Precondiciones** | Ningún flag especial activo. `frappe.cache_manager.get_doctype_map` retorna dos badges. |
+| **Datos de Entrada** | Documento con `doctype = "LMS Enrollment"`. |
+| **Resultado Esperado** | Se obtiene cada badge con `frappe.get_doc` y se llama a su método `apply` dos veces. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDG-022
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDG-022** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `process_badges()` – Flujo normal sin badges. |
+| **Precondiciones** | Ningún flag especial activo. `frappe.cache_manager.get_doctype_map` retorna lista vacía. |
+| **Datos de Entrada** | Documento mock. |
+| **Resultado Esperado** | `frappe.get_doc` nunca es llamado; no se ejecuta `apply`. |
+| **Resultado Real** | `PENDIENTE` |
 | **Estado** | `POR EJECUTAR` |
 
 
