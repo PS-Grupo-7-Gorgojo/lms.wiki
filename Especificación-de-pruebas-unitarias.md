@@ -1,6 +1,6 @@
 # Índice de Casos de Prueba Unitarios — Frappe LMS
 
-- [Motor de Cursos y Contenido](#motor-de-cursos-y-contenido)
+- [LMS Course](#LMS-Course)
   - [UT-COURSE-0001](#ut-course-0001)
   - [UT-COURSE-0002](#ut-course-0002)
 
@@ -27,7 +27,310 @@
 
 ---
 
-# Motor de Cursos y Contenido
+# LMS-Course
+
+## UT-LMS-CRS-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-001** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_published()` – Curso con `published=True` y `published_on` vacío asigna la fecha actual. |
+| **Precondiciones** | Entorno transaccional aislado. Usuario instructor creado con rol `Course Creator`. La categoría `Business` existe en la base de datos. |
+| **Datos de Entrada** | Curso creado mediante `_create_course()` con `published=True` (valor por defecto implícito). No se define `published_on`. |
+| **Resultado Esperado** | El campo `published_on` del curso debe ser igual a la fecha actual (`today()`). |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-002** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_published()` – No sobrescribe `published_on` si ya tiene un valor. |
+| **Precondiciones** | Curso ya existente con `published=True` y `published_on` previamente establecido. |
+| **Datos de Entrada** | Se crea un curso, se guarda su `published_on` original. Luego se vuelve a guardar sin modificar `published`. |
+| **Resultado Esperado** | Después del segundo guardado, el valor de `published_on` permanece igual al original (sin actualizarse a la fecha actual). |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-003** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_published()` – Curso con `published=False` no asigna `published_on`. |
+| **Precondiciones** | Categoría `Business` creada. Usuario instructor existente. |
+| **Datos de Entrada** | Crear un documento `LMS Course` con `published=0`, todos los campos obligatorios completos, y sin definir `published_on`. |
+| **Resultado Esperado** | Al guardar, el campo `published_on` permanece `None` (falso). |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-004** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_video_link()` – URL con formato `watch?v=` se transforma a ID del video. |
+| **Precondiciones** | Curso válido creado mediante `_create_course()`. |
+| **Datos de Entrada** | `course.video_link = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"` |
+| **Resultado Esperado** | Después de guardar, `course.video_link` debe ser `"dQw4w9WgXcQ"`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-005** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_video_link()` – URL con formato acortado `youtu.be/` se transforma a ID. |
+| **Precondiciones** | Curso válido. |
+| **Datos de Entrada** | `course.video_link = "https://youtu.be/dQw4w9WgXcQ"` |
+| **Resultado Esperado** | `course.video_link` se convierte en `"dQw4w9WgXcQ"`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-006
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-006** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_video_link()` – Si ya es solo el ID, no se modifica. |
+| **Precondiciones** | Curso válido. |
+| **Datos de Entrada** | `course.video_link = "dQw4w9WgXcQ"` |
+| **Resultado Esperado** | `course.video_link` sigue siendo `"dQw4w9WgXcQ"` después de la validación. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-007
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-007** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_video_link()` – Campo vacío no produce cambios. |
+| **Precondiciones** | Curso válido. |
+| **Datos de Entrada** | `course.video_link = None` |
+| **Resultado Esperado** | `course.video_link` permanece `None`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-008
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-008** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_status()` – `published=True` establece `status='Approved'`. |
+| **Precondiciones** | Curso creado con `published=True`. |
+| **Datos de Entrada** | Curso con `published=True` (por defecto en `_create_course`). |
+| **Resultado Esperado** | El campo `status` del curso es `"Approved"`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-009
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-009** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_status()` – `published=False` no asigna `status='Approved'`. |
+| **Precondiciones** | Categoría `Business` creada. Usuario instructor. |
+| **Datos de Entrada** | Curso con `published=0`. |
+| **Resultado Esperado** | El campo `status` **no** es `"Approved"` (permanece como estaba, normalmente `None` o vacío). |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-010
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-010** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_payments_app()` – Lanza excepción cuando `paid_course=True` y la app `payments` no está instalada. |
+| **Precondiciones** | Simular que `frappe.get_installed_apps()` no incluye `"payments"`. |
+| **Datos de Entrada** | Curso con `paid_course=1`, `course_price=100`, `currency="USD"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-011
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-011** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_payments_app()` – No lanza excepción cuando la app `payments` está instalada. |
+| **Precondiciones** | Simular que `frappe.get_installed_apps()` incluye `"payments"`. |
+| **Datos de Entrada** | Curso con `paid_course=1`, `course_price=100`, `currency="USD"`. |
+| **Resultado Esperado** | El curso se guarda correctamente. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-012
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-012** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_certification()` – Lanza error si se activan ambos tipos de certificación (`enable_certification` y `paid_certificate`). |
+| **Precondiciones** | Ninguna especial. |
+| **Datos de Entrada** | Curso con `enable_certification=1` y `paid_certificate=1`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` con mensaje que indica que no pueden coexistir. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-013
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-013** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_certification()` – Certificado pagado sin evaluador lanza error. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | `paid_certificate=1`, `evaluator=None`, `timezone="America/Lima"`, `course_price=100`, `currency="USD"`. |
+| **Resultado Esperado** | Lanza `ValidationError` indicando que se requiere evaluador. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-014
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-014** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_certification()` – Certificado pagado sin zona horaria lanza error. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | `paid_certificate=1`, `evaluator="frappe@example.com"`, `timezone=None`, `course_price=100`, `currency="USD"`. |
+| **Resultado Esperado** | Lanza `ValidationError` indicando que se requiere zona horaria. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-015
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-015** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_amount_and_currency()` – Curso pagado con precio negativo lanza error. |
+| **Precondiciones** | Simular app `payments` instalada. |
+| **Datos de Entrada** | `paid_course=1`, `course_price=-10`, `currency="USD"`. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-016
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-016** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_amount_and_currency()` – Curso pagado sin moneda lanza error. |
+| **Precondiciones** | App `payments` simulada como instalada. |
+| **Datos de Entrada** | `paid_course=1`, `course_price=100`, `currency=None`. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-017
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-017** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_amount_and_currency()` – Certificado pagado con precio cero lanza error. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | `paid_certificate=1`, `course_price=0`, `currency="USD"`. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-018
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-018** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCourse.validate_amount_and_currency()` – Certificado pagado sin moneda lanza error. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | `paid_certificate=1`, `course_price=100`, `currency=None`. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+---
+
+## UT-LMS-CRS-019
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRS-019** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función:** `update_course_statistics()` – Actualiza campos agregados de todos los cursos. |
+| **Precondiciones** | Existencia de cursos en la base de datos con datos reales de lecciones, inscripciones y calificaciones (o se mockean). |
+| **Datos de Entrada** | Se crea un curso y se invoca `update_course_statistics()`. |
+| **Resultado Esperado** | Los campos `lessons`, `enrollments` y `rating` del curso se actualizan con los valores correctos (mayores a cero según corresponda). |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
 
 ## UT-COURSE-0001
 | Campo | Descripción |
