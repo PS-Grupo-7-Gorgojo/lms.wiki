@@ -43,8 +43,6 @@
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
 
----
-
 ## UT-LMS-CRS-002
 
 | Campo | Descripción |
@@ -58,8 +56,6 @@
 | **Resultado Esperado** | Después del segundo guardado, el valor de `published_on` permanece igual al original (sin actualizarse a la fecha actual). |
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
-
----
 
 ## UT-LMS-CRS-003
 
@@ -75,8 +71,6 @@
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
 
----
-
 ## UT-LMS-CRS-004
 
 | Campo | Descripción |
@@ -90,8 +84,6 @@
 | **Resultado Esperado** | Después de guardar, `course.video_link` debe ser `"dQw4w9WgXcQ"`. |
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
-
----
 
 ## UT-LMS-CRS-005
 
@@ -107,8 +99,6 @@
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
 
----
-
 ## UT-LMS-CRS-006
 
 | Campo | Descripción |
@@ -122,8 +112,6 @@
 | **Resultado Esperado** | `course.video_link` sigue siendo `"dQw4w9WgXcQ"` después de la validación. |
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
-
----
 
 ## UT-LMS-CRS-007
 
@@ -139,8 +127,6 @@
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
 
----
-
 ## UT-LMS-CRS-008
 
 | Campo | Descripción |
@@ -154,8 +140,6 @@
 | **Resultado Esperado** | El campo `status` del curso es `"Approved"`. |
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
-
----
 
 ## UT-LMS-CRS-009
 
@@ -171,8 +155,6 @@
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
 
----
-
 ## UT-LMS-CRS-010
 
 | Campo | Descripción |
@@ -186,8 +168,6 @@
 | **Resultado Esperado** | Se lanza `frappe.ValidationError`. |
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
-
----
 
 ## UT-LMS-CRS-011
 
@@ -203,8 +183,6 @@
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
 
----
-
 ## UT-LMS-CRS-012
 
 | Campo | Descripción |
@@ -218,8 +196,6 @@
 | **Resultado Esperado** | Se lanza `frappe.ValidationError` con mensaje que indica que no pueden coexistir. |
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
-
----
 
 ## UT-LMS-CRS-013
 
@@ -235,8 +211,6 @@
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
 
----
-
 ## UT-LMS-CRS-014
 
 | Campo | Descripción |
@@ -250,8 +224,6 @@
 | **Resultado Esperado** | Lanza `ValidationError` indicando que se requiere zona horaria. |
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
-
----
 
 ## UT-LMS-CRS-015
 
@@ -267,8 +239,6 @@
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
 
----
-
 ## UT-LMS-CRS-016
 
 | Campo | Descripción |
@@ -282,8 +252,6 @@
 | **Resultado Esperado** | Lanza `ValidationError`. |
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
-
----
 
 ## UT-LMS-CRS-017
 
@@ -299,8 +267,6 @@
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
 
----
-
 ## UT-LMS-CRS-018
 
 | Campo | Descripción |
@@ -314,8 +280,6 @@
 | **Resultado Esperado** | Lanza `ValidationError`. |
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
-
----
 
 ## UT-LMS-CRS-019
 
