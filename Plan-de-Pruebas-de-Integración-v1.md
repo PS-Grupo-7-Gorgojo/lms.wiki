@@ -219,7 +219,7 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 | ID | Prioridad | Módulos integrados | Escenario | Precondición | Entrada | Salida esperada |
 |:---|:---|:---|:---|:---|:---|:---|
 | INT-017 | P2 | (13) MariaDB Index + (3) Course | Crear/modificar curso → índice actualizado | Curso existente | Actualizar título del curso | Búsqueda por nuevo título encuentra el curso |
-| INT-018 | P3 | (13) MariaDB Index + Migración | Índice se reconstruye tras migración | Migración ejecutada | Hook `after_migrate` | Índice MariaDB consistente con la BD o Índice de búsqueda actualizado y consistente |
+| INT-018 | P3 | (13) MariaDB Index + Migración | Índice se reconstruye tras migración | Migración ejecutada | Hook `after_migrate` | Índice MariaDB consistente con la BD |
 
 ### 7.10 Eliminación y cascadas (integridad referencial)
 
