@@ -259,6 +259,14 @@ Al tratarse de pruebas unitarias de backend (caja blanca), se utilizarán criter
 * **Acondicionamiento de Datos:** Utilización de las funciones nativas del framework (`frappe.get_doc` e inserciones transaccionales) para preestablecer los estados específicos que se desean probar en las entidades del sistema.
 * **Aislamiento mediante Simulación (Mocks):** Empleo de técnicas de interceptación de funciones para aislar el método bajo prueba. Esto permite simular el comportamiento de dependencias complejas o externas (como la verificación de transacciones de la aplicación de pagos o la confirmación de clases de Zoom) sin requerir conexiones reales.
 
+#### Formato Estándar de Especificación de Casos de Prueba (Plantilla Vacía)
+
+El equipo de Test Design utilizará la siguiente estructura obligatoria para la especificación formal de cada escenario, asegurando la trazabilidad y eliminando la ambigüedad antes de la automatización:
+
+| ID del Caso | Requerimiento / Componente | Precondiciones | Datos de Entrada (Valores de Prueba) | Pasos de Ejecución | Resultado Esperado (Comportamiento) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **UT-[MÓDULO]-[CORRELATIVO]** | Nombre de la función, controlador o regla de negocio a evaluar. | Estado inicial requerido de la BD, roles o configuraciones previas necesarias para ejecutar el escenario. | Variables exactas, payloads JSON o argumentos de funciones con los que se invocará el método. | Secuencia ordenada de acciones lógicas o llamadas a funciones que realiza el script de prueba. | Comportamiento exacto esperado en el backend (ej. excepciones, retornos, cambios de estado en BD). |
+
 ### 5.4. Criterio de Finalización y Prueba
 El subproceso de pruebas unitarias de backend para el presente hito se considerará formalmente concluido cuando se cumplan de manera estricta las siguientes condiciones de calidad:
 
