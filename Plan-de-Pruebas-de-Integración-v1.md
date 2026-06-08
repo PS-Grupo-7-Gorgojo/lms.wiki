@@ -55,7 +55,7 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 | `bench run-tests` | Ejecutor principal de pruebas |
 | `pytest` | Framework de pruebas (vía Frappe) |
 | `unittest.mock.patch` | Mockeo de servicios externos (Google Calendar/Meet) |
-| `coverage.py` + Codecov | Medición y reporte de cobertura |
+| `coverage.py` + pycobertura | Medición y reporte de cobertura |
 | Docker / Docker Compose | Aislamiento de servicios (MariaDB, Redis) |
 | GitHub Actions | CI/CD (ejecución automatizada) |
 
@@ -108,7 +108,7 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 | 10 | Programas | (3, 4) | Mixta |
 | 11 | Badges / Gamificación | (todos) | Final |
 | 12 | Importación/Exportación | (3) | Mixta |
-| 13 | Búsqueda (SQLite Index) | (independiente) | Paralelo |
+| 13 | Búsqueda MariaDB Index (Índice MariaDB) | (independiente) | Paralelo |
 
 **Justificación:** El orden está definido por dependencias reales (ej: no hay matrícula sin curso, no hay certificado sin evaluación completada). Los badges se prueban al final porque reaccionan a cambios en cualquier otro módulo.
 
@@ -218,8 +218,8 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 
 | ID | Prioridad | Módulos integrados | Escenario | Precondición | Entrada | Salida esperada |
 |:---|:---|:---|:---|:---|:---|:---|
-| INT-017 | P2 | (13) SQLite Index + (3) Course | Crear/modificar curso → índice actualizado | Curso existente | Actualizar título del curso | Búsqueda por nuevo título encuentra el curso |
-| INT-018 | P3 | (13) SQLite Index + Migración | Índice se reconstruye tras migración | Migración ejecutada | Hook `after_migrate` | Índice SQLite consistente con DB |
+| INT-017 | P2 | (13) MariaDB Index + (3) Course | Crear/modificar curso → índice actualizado | Curso existente | Actualizar título del curso | Búsqueda por nuevo título encuentra el curso |
+| INT-018 | P3 | (13) MariaDB Index + Migración | Índice se reconstruye tras migración | Migración ejecutada | Hook `after_migrate` | Búsqueda (Índice MariaDB) |
 
 ### 7.10 Eliminación y cascadas (integridad referencial)
 
@@ -259,7 +259,7 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 
 | ID      | Prioridad | Módulos integrados                                           | Escenario                                                                                          | Precondición   | Entrada                                                                                  | Salida esperada                                                                                                                                     |
 | :------ | :-------- | :----------------------------------------------------------- | :------------------------------------------------------------------------------------------------- | :------------- | :--------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
-| INT-028 | P2        | (3) Course + (4) Enrollment + (11) Badge + (13) SQLite Index | Cadena completa: crear curso → matricular usuario → completar lección → badge → índice actualizado | Entorno limpio | 1. Crear curso con 1 lección<br>2. Matricular estudiante<br>3. Marcar lección completada | Verificar secuencialmente:<br>- Enrollment activo<br>- Progreso=100%<br>- Badge asignado (si aplica)<br>- Búsqueda encuentra curso por nuevo título |
+| INT-028 | P2        | (3) Course + (4) Enrollment + (11) Badge + (13) MariaDB Index | Cadena completa: crear curso → matricular usuario → completar lección → badge → índice actualizado | Entorno limpio | 1. Crear curso con 1 lección<br>2. Matricular estudiante<br>3. Marcar lección completada | Verificar secuencialmente:<br>- Enrollment activo<br>- Progreso=100%<br>- Badge asignado (si aplica)<br>- Búsqueda encuentra curso por nuevo título |
 
 ---
 
