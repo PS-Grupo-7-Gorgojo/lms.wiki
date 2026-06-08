@@ -62,23 +62,26 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 ### 3.2 Entorno de pruebas
 
 ```
-┌─────────────────────────────────────────────────────┐
-│  ENTORNO DE PRUEBAS DE INTEGRACIÓN (BACKEND)        │
-├─────────────────────────────────────────────────────┤
-│  Base de datos:  MariaDB 10.3 (Docker real)         │
-│  Cache/Queue:    Redis (3 instancias: cache, queue, socketio) │
-│  Framework:      Frappe Bench completo              │
-│  Runner:         bench run-tests --app lms --coverage │
-│  Site:           frappe.local (instalado con lms + frappe/payments) │
-├─────────────────────────────────────────────────────┤
-│  MOCKEADO:                                          │
-│  - Google Calendar/Meet API (unittest.mock.patch)   │
-│  - HTTP externos (block_endpoints=1)                │
-├─────────────────────────────────────────────────────┤
-│  DESARROLLO LOCAL:                                  │
-│  - docker-compose.yml (MariaDB 10.8 + Redis + frappe/bench) │
-│  - init.sh levanta bench completo                   │
-└─────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────┐
+│  ENTORNO DE PRUEBAS DE INTEGRACIÓN (BACKEND)            │
+├─────────────────────────────────────────────────────────┤
+│  Base de datos:  MariaDB 10.3 (Docker real)             │
+│  Cache/Queue:    Redis (3 instancias:                   |
+|                  cache, queue, socketio)                │
+│  Framework:      Frappe Bench completo                  │
+│  Runner:         bench run-tests --app lms --coverage   │
+│  Site:           frappe.local                           |
+|                  (instalado con lms + frappe/payments)  │
+├─────────────────────────────────────────────────────────┤
+│  MOCKEADO:                                              │
+│  - Google Calendar/Meet API (unittest.mock.patch)       │
+│  - HTTP externos (block_endpoints=1)                    │
+├─────────────────────────────────────────────────────────┤
+│  DESARROLLO LOCAL:                                      │
+│  - docker-compose.yml                                   |
+|    (MariaDB 10.8 + Redis + frappe/bench)                │
+│  - init.sh levanta bench completo                       │
+└─────────────────────────────────────────────────────────┘
 ```
 
 ---
