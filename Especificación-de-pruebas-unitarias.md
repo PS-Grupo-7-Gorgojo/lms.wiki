@@ -8,26 +8,7 @@
 
 - [LMS Assignment Submission](#LMS-Assignment-Submission)
 
-- [Learning Paths (Programas)](#learning-paths-programas)
-  - [UT-PATH-0001](#ut-path-0001)
-
-- [Sistema de Evaluaciones](#sistema-de-evaluaciones)
-  - [UT-QUIZ-0001](#ut-quiz-0001)
-
-- [Ejercicios de Programación (Programming Exercise)](#ejercicios-de-programación-programming-exercise)
-  - [UT-CODE-0001](#ut-code-0001)
-
-- [Seguimiento y Cálculo de Progreso](#seguimiento-y-cálculo-de-progreso)
-  - [UT-PROG-0001](#ut-prog-0001)
-
-- [Gestión de Cohortes (Batches)](#gestión-de-cohortes-batches)
-  - [UT-BATCH-0001](#ut-batch-0001)
-
-- [Gamificación (Badges)](#gamificación-badges)
-  - [UT-BADGE-0001](#ut-badge-0001)
-
-- [Comercialización y Monetización](#comercialización-y-monetización)
-  - [UT-PAY-0001](#ut-pay-0001)
+- [Course Lesson](#Course-Lesson) - falta ejecutar
 
 ---
 
@@ -1033,6 +1014,7 @@
 | **Resultado Real** | `PENDIENTE` |
 | **Estado** | `POR EJECUTAR` |
 
+# Course-Lesson
 
 ## UT-COURSE-0004
 | Campo | Descripción / Detalles Técnicos |
@@ -1208,31 +1190,3 @@
 | **Resultado Esperado** | La firma algorítmica de Python procesará correctamente el desorden. Las aserciones deben validar que las permutaciones de posición no rompen la coerción lógica ni invierten las banderas, retornando con exactitud el comportamiento previsto de la tupla (True, False). |
 | **Resultado Real** | PENDIENTE DE EJECUCIÓN |
 | **Estado** | POR EJECUTAR |
-# Learning Paths (Programas)
-
-## UT-PATH-0001
-
-# Sistema de Evaluaciones
-
-## UT-QUIZ-0001
-
-# Ejercicios de Programación (Programming Exercise)
-
-## UT-CODE-0001
-
-# Seguimiento y Cálculo de Progreso
-
-## UT-PROG-0001
-
-# Gestión de Cohortes (Batches)
-
-## UT-BATCH-0001
-
-# Gamificación (Badges)
-
-## UT-BADGE-0001
-
-# Comercialización y Monetización
-
-## UT-PAY-0001
-
