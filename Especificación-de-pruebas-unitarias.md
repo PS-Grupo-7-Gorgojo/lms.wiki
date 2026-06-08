@@ -6,6 +6,8 @@
 
 - [LMS Badge Assignment](#LMS-Badge-Assignment)
 
+- [LMS Assignment Submission](#LMS-Assignment-Submission)
+
 - [Learning Paths (Programas)](#learning-paths-programas)
   - [UT-PATH-0001](#ut-path-0001)
 
@@ -774,6 +776,260 @@
 | **Precondiciones** | `frappe.get_all` retorna documentos. `eval_condition` retorna `True` para el primer documento. |
 | **Datos de Entrada** | Badge con condición válida. |
 | **Resultado Esperado** | La función retorna sin lanzar excepción. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+# LMS-Assignment-Submission
+
+## UT-LMS-ASSUB-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-001** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate()` – Verifica que el método llama a los tres métodos de validación internos (`validate_duplicates`, `validate_url`, `validate_status`). |
+| **Precondiciones** | Instancia mock de `LMSAssignmentSubmission` con atributos básicos (`assignment`, `member`, `name`, `lesson`, `member_name`). |
+| **Datos de Entrada** | Documento mock sin estado real. |
+| **Resultado Esperado** | Se debe llamar una vez a `validate_duplicates()`, una vez a `validate_url()` y una vez a `validate_status()`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-002** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.on_update()` – Verifica que al actualizar el documento se llama a `validate_private_attachments()`. |
+| **Precondiciones** | Instancia mock de `LMSAssignmentSubmission`. |
+| **Datos de Entrada** | Documento mock. |
+| **Resultado Esperado** | `validate_private_attachments()` debe ser llamado exactamente una vez. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-003** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate_duplicates()` – No existe otra entrega para el mismo assignment y member. |
+| **Precondiciones** | Se mockea `frappe.db.exists` para que retorne `False`. |
+| **Datos de Entrada** | Documento con `assignment`, `member`, `name`. |
+| **Resultado Esperado** | No se lanza ninguna excepción. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-004** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate_duplicates()` – Ya existe una entrega duplicada para el mismo assignment y member. |
+| **Precondiciones** | `frappe.db.exists` retorna `True`. `frappe.db.get_value` retorna el título de la lección. |
+| **Datos de Entrada** | Documento con `assignment`, `member`, `lesson`, `member_name`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` con mensaje indicando que la entrega ya existe. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-005** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate_url()` – El tipo de entrega no es `URL`, por lo que se omite la validación. |
+| **Precondiciones** | `doc.type = "Text"`. |
+| **Datos de Entrada** | Documento con `type` distinto de `URL`. |
+| **Resultado Esperado** | `validate_url` (función auxiliar) no es llamada; no se lanza excepción. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-006
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-006** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate_url()` – Tipo `URL` con dirección válida. |
+| **Precondiciones** | `doc.type = "URL"`, `doc.answer = "https://example.com"`. Se mockea `validate_url` retornando `True`. |
+| **Datos de Entrada** | Documento con URL correcta. |
+| **Resultado Esperado** | No se lanza ninguna excepción. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-007
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-007** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate_url()` – Tipo `URL` con dirección inválida. |
+| **Precondiciones** | `doc.type = "URL"`, `doc.answer = "url-invalido"`. Se mockea `validate_url` retornando `False`. |
+| **Datos de Entrada** | Documento con URL mal formada. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-008
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-008** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate_status()` – El documento es nuevo (`is_new() = True`). |
+| **Precondiciones** | `doc.is_new.return_value = True`. |
+| **Datos de Entrada** | Documento recién creado. |
+| **Resultado Esperado** | No se llama a `trigger_update_notification()`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-009
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-009** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate_status()` – Documento existente donde el campo `status` cambia. |
+| **Precondiciones** | `is_new() = False`. Versión anterior con `status = "Pending"`, versión actual con `status = "Graded"`. `comments` no cambia. |
+| **Datos de Entrada** | Documento mock con `get_doc_before_save` configurado. |
+| **Resultado Esperado** | Se llama a `trigger_update_notification()` una vez. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-010
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-010** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate_status()` – Documento existente sin cambios en `status` ni `comments`. |
+| **Precondiciones** | `is_new() = False`. Versión anterior y actual tienen `status = "Pending"` y `comments = "El mismo comentario"`. |
+| **Datos de Entrada** | Documento mock sin diferencias. |
+| **Resultado Esperado** | `trigger_update_notification()` no es llamado. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-011
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-011** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate_private_attachments()` – El tipo de entrega no es `Text`, por lo que no se analiza el HTML. |
+| **Precondiciones** | `doc.type = "URL"`. |
+| **Datos de Entrada** | Documento con `type` distinto de `Text`. |
+| **Resultado Esperado** | No se llama a `attach_images_to_document()`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-012
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-012** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate_private_attachments()` – Tipo `Text` con contenido HTML que contiene una imagen. |
+| **Precondiciones** | `doc.type = "Text"`, `doc.answer = '<p>Hola</p><img src="/aws/files/test.png">'`. |
+| **Datos de Entrada** | Documento con HTML que incluye una etiqueta `img`. |
+| **Resultado Esperado** | Se llama a `attach_images_to_document()` con una lista de un elemento. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-013
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-013** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.validate_private_attachments()` – Tipo `Text` sin imágenes en el HTML. |
+| **Precondiciones** | `doc.type = "Text"`, `doc.answer = "<p>No hay imagenes</p>"`. |
+| **Datos de Entrada** | Documento con HTML sin etiquetas `img`. |
+| **Resultado Esperado** | Se llama a `attach_images_to_document()` con una lista vacía. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-014
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-014** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.attach_images_to_document()` – Lista de imágenes vacía. |
+| **Precondiciones** | Se pasa una lista vacía como argumento. |
+| **Datos de Entrada** | `images = []`. |
+| **Resultado Esperado** | `frappe.db.get_value` no es llamado. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-015
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-015** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.attach_images_to_document()` – Imagen con `src` que no comienza con `/private/files/`. |
+| **Precondiciones** | Se crea un mock de imagen con `src = "https://aws.com/image.png"`. |
+| **Datos de Entrada** | Lista con una imagen externa. |
+| **Resultado Esperado** | `frappe.db.get_value` no es llamado (no se procesa la imagen). |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-016
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-016** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.attach_images_to_document()` – Imagen privada cuyo archivo existe en el sistema. |
+| **Precondiciones** | `src = "/private/files/test.png"`. `frappe.db.get_value` retorna `"FILE-001"`. |
+| **Datos de Entrada** | Lista con una imagen privada existente. |
+| **Resultado Esperado** | Se llama a `frappe.db.set_value` para actualizar los campos `attached_to_doctype`, `attached_to_name` y `attached_to_field` del archivo. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-017
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-017** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.attach_images_to_document()` – Imagen privada cuyo archivo no se encuentra en la base de datos. |
+| **Precondiciones** | `src = "/private/files/missing.png"`. `frappe.db.get_value` retorna `None`. |
+| **Datos de Entrada** | Lista con una imagen privada inexistente. |
+| **Resultado Esperado** | `frappe.db.set_value` no es llamado. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-ASSUB-018
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ASSUB-018** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSAssignmentSubmission.trigger_update_notification()` – Construcción y envío de notificación al estudiante. |
+| **Precondiciones** | El documento tiene `assignment_title`, `comments`, `doctype`, `name`, `evaluator`, `assignment`, `member`. Se mockean `frappe.bold`, `get_lms_route` y `make_notification_logs`. |
+| **Datos de Entrada** | Documento mock con datos de ejemplo. |
+| **Resultado Esperado** | Se construye un diccionario de notificación con los campos correctos (`type`, `from_user`, `email_content`, etc.) y se llama a `make_notification_logs` con la notificación y la lista de destinatarios (`[self.member]`). |
 | **Resultado Real** | `PENDIENTE` |
 | **Estado** | `POR EJECUTAR` |
 
