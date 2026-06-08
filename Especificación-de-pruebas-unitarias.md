@@ -4,6 +4,8 @@
 
 - [LMS Badge](#LMS-Badge)
 
+- [LMS Badge Assignment](#LMS-Badge-Assignment)
+
 - [Learning Paths (Programas)](#learning-paths-programas)
   - [UT-PATH-0001](#ut-path-0001)
 
@@ -605,7 +607,175 @@
 | **Resultado Real** | `PENDIENTE` |
 | **Estado** | `POR EJECUTAR` |
 
+# LMS-Badge-Assignment
 
+## UT-LMS-BDGASSIGN-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-001** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate()` – Verifica que el método llama a los tres métodos de validación internos. |
+| **Precondiciones** | Instancia mock de `LMSBadgeAssignment` con atributos básicos (`badge`, `member`, `name`). |
+| **Datos de Entrada** | Documento mock sin estado real. |
+| **Resultado Esperado** | Se debe llamar una vez a `validate_duplicate_badge_assignment()`, una vez a `validate_badge_criteria()` y una vez a `validate_owner()`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDGASSIGN-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-002** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate_owner()` – Evento del badge distinto de `Manual Assignment`. |
+| **Precondiciones** | Se mockea `frappe.db.get_value` para que retorne `"New"` (evento no manual). |
+| **Datos de Entrada** | Documento con `badge = "Test Badge"`. |
+| **Resultado Esperado** | `frappe.get_roles` no debe ser invocado; no se lanza excepción. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDGASSIGN-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-003** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate_owner()` – Manual Assignment con rol permitido (Moderator). |
+| **Precondiciones** | Se mockea `frappe.db.get_value` → `"Manual Assignment"`. Se mockea `frappe.get_roles` → `["Moderator"]`. |
+| **Datos de Entrada** | Documento con `badge = "Test Badge"`. |
+| **Resultado Esperado** | No se lanza ninguna excepción. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDGASSIGN-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-004** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate_owner()` – Manual Assignment con rol no permitido (LMS Student). |
+| **Precondiciones** | `frappe.db.get_value` → `"Manual Assignment"`. `frappe.get_roles` → `["LMS Student"]`. |
+| **Datos de Entrada** | Documento con `badge = "Test Badge"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDGASSIGN-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-005** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate_duplicate_badge_assignment()` – `grant_only_once` es `False`. |
+| **Precondiciones** | `frappe.db.get_value` retorna `False` para `grant_only_once`. |
+| **Datos de Entrada** | Documento con `badge`, `member` y `name`. |
+| **Resultado Esperado** | `frappe.db.exists` no es llamado; la función retorna sin lanzar excepción. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDGASSIGN-006
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-006** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate_duplicate_badge_assignment()` – `grant_only_once = True` sin asignación previa. |
+| **Precondiciones** | `frappe.db.get_value` → `True`. `frappe.db.exists` → `False`. |
+| **Datos de Entrada** | Documento con `badge`, `member`, `name`. |
+| **Resultado Esperado** | No se lanza excepción. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDGASSIGN-007
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-007** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate_duplicate_badge_assignment()` – `grant_only_once = True` con asignación ya existente. |
+| **Precondiciones** | `frappe.db.get_value` → `True`. `frappe.db.exists` → `True`. |
+| **Datos de Entrada** | Documento con `badge`, `member`, `name`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDGASSIGN-008
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-008** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate_badge_criteria()` – Badge no encontrado. |
+| **Precondiciones** | `frappe.db.get_value` retorna `None` para los detalles del badge. |
+| **Datos de Entrada** | Documento con `badge = "Test Badge"`. |
+| **Resultado Esperado** | La función retorna sin consultar documentos (`frappe.get_all` no es llamado). |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDGASSIGN-009
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-009** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate_badge_criteria()` – Faltan campos obligatorios en el badge (`reference_doctype`, `user_field` o `condition`). |
+| **Precondiciones** | `frappe.db.get_value` retorna un badge con `reference_doctype = None`. |
+| **Datos de Entrada** | Documento con `badge = "Test Badge"`. |
+| **Resultado Esperado** | La función retorna sin consultar documentos (`frappe.get_all` no es llamado). |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDGASSIGN-010
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-010** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate_badge_criteria()` – Existen campos pero no hay documentos asociados al miembro. |
+| **Precondiciones** | `frappe.db.get_value` retorna badge completo. `frappe.get_all` retorna lista vacía. |
+| **Datos de Entrada** | Documento con `member = "user@example.com"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` porque el miembro no cumple criterios. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDGASSIGN-011
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-011** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate_badge_criteria()` – Existen documentos pero ninguno satisface la condición. |
+| **Precondiciones** | `frappe.get_all` retorna documentos. `eval_condition` retorna `False` para todos. |
+| **Datos de Entrada** | Badge con condición `"doc.status == 'Active'"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError`. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BDGASSIGN-012
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BDGASSIGN-012** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBadgeAssignment.validate_badge_criteria()` – Al menos un documento cumple la condición. |
+| **Precondiciones** | `frappe.get_all` retorna documentos. `eval_condition` retorna `True` para el primer documento. |
+| **Datos de Entrada** | Badge con condición válida. |
+| **Resultado Esperado** | La función retorna sin lanzar excepción. |
+| **Resultado Real** | `PENDIENTE` |
+| **Estado** | `POR EJECUTAR` |
 
 
 ## UT-COURSE-0004
