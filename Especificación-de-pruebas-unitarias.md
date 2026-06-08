@@ -1014,6 +1014,375 @@
 | **Resultado Real** | `PENDIENTE` |
 | **Estado** | `POR EJECUTAR` |
 
+# LMS-WWW
+## UT-LMS-WWW-001
+
+| Campo                  | Descripción                                                                                                                                                                |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-001**                                                                                                                                                         |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                                                                                  |
+| **Autor/Tester**       | AUT-0001                                                                                                                                                                   |
+| **Objeto de Prueba**   | **Método:** `get_boot()` – Verifica que se construya correctamente el objeto boot con versión de Frappe, modo de lectura, token CSRF, sitio, idioma y dirección del texto. |
+| **Precondiciones**     | Mock de `get_lms_path`, `get_user_lang`, `is_rtl` y `get_csrf_token`.                                                                                                      |
+| **Datos de Entrada**   | `read_only=True`, `site="lms.localhost"`, `lang="en"`, `csrf_token="csrf-token"`.                                                                                          |
+| **Resultado Esperado** | Retorna un objeto con los valores configurados de versión, modo lectura, token CSRF, sitio, idioma y dirección LTR.                                                        |
+| **Resultado Real**     |                                                                                                                                                                            |
+| **Estado**             | POR EJECUTAR                                                                                                                                                               |
+
+---
+
+## UT-LMS-WWW-002
+
+| Campo                  | Descripción                                                                                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **ID de Prueba**       | **UT-LMS-WWW-002**                                                                                                                                                             |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                                                                                      |
+| **Autor/Tester**       | AUT-0001                                                                                                                                                                       |
+| **Objeto de Prueba**   | **Método:** `get_context()` – Verifica que se genere correctamente el contexto principal de la aplicación incluyendo boot, metadata, favicon, título y registro de telemetría. |
+| **Precondiciones**     | Mock de `get_boot()`, `get_meta()`, `capture()` y `frappe.db.commit()`.                                                                                                        |
+| **Datos de Entrada**   | `app_path="courses"`, `favicon="favicon.svg"`, `app_name="Learning App"`.                                                                                                      |
+| **Resultado Esperado** | Se genera el contexto con boot, metadata, favicon y título; además se ejecuta commit y captura de telemetría.                                                                  |
+| **Resultado Real**     |                                                                                                                                                                                |
+| **Estado**             | POR EJECUTAR                                                                                                                                                                   |
+
+---
+
+## UT-LMS-WWW-003
+
+| Campo                  | Descripción                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-003**                                                                                                                                |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                                                         |
+| **Autor/Tester**       | AUT-0001                                                                                                                                          |
+| **Objeto de Prueba**   | **Método:** `get_meta()` – Verifica que la metadata específica de una ruta se combine correctamente con la metadata global configurada en el LMS. |
+| **Precondiciones**     | Mock de `get_meta_from_document()`, `frappe.get_all()` y `frappe.db.get_single_value()`.                                                          |
+| **Datos de Entrada**   | Ruta de curso con metadata propia y metadata adicional configurada en Website Meta Tag.                                                           |
+| **Resultado Esperado** | La metadata de la ruta sobrescribe o complementa correctamente la metadata global.                                                                |
+| **Resultado Real**     |                                                                                                                                                   |
+| **Estado**             | POR EJECUTAR                                                                                                                                      |
+
+---
+
+## UT-LMS-WWW-004
+
+| Campo                  | Descripción                                                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-004**                                                                                                    |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                             |
+| **Autor/Tester**       | AUT-0001                                                                                                              |
+| **Objeto de Prueba**   | **Método:** `get_meta()` – Verifica que se utilicen los valores por defecto cuando una ruta no posee metadata propia. |
+| **Precondiciones**     | No existen registros de Website Meta Tag para la ruta evaluada.                                                       |
+| **Datos de Entrada**   | `app_path=None`, `title="Fallback Title"`, `favicon="fallback.png"`.                                                  |
+| **Resultado Esperado** | Se utilizan los valores globales configurados en LMS Settings y Website Settings.                                     |
+| **Resultado Real**     |                                                                                                                       |
+| **Estado**             | POR EJECUTAR                                                                                                          |
+
+---
+
+## UT-LMS-WWW-005
+
+| Campo                  | Descripción                                                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-005**                                                                                               |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                        |
+| **Autor/Tester**       | AUT-0001                                                                                                         |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para la página de listado de cursos. |
+| **Precondiciones**     | Mock de `get_lms_route()`.                                                                                       |
+| **Datos de Entrada**   | `app_path="courses"`.                                                                                            |
+| **Resultado Esperado** | Retorna metadata con título "Course List", palabras clave de cursos y enlace correspondiente.                    |
+| **Resultado Real**     |                                                                                                                  |
+| **Estado**             | POR EJECUTAR                                                                                                     |
+
+---
+
+## UT-LMS-WWW-006
+
+| Campo                  | Descripción                                                                                                       |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-006**                                                                                                |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                         |
+| **Autor/Tester**       | AUT-0001                                                                                                          |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para la creación o edición de cursos. |
+| **Precondiciones**     | Mock de `get_lms_route()` y `frappe.db.get_single_value()`.                                                       |
+| **Datos de Entrada**   | `app_path="courses/new/edit"`.                                                                                    |
+| **Resultado Esperado** | Retorna metadata con título "New Course", imagen banner y enlace correspondiente.                                 |
+| **Resultado Real**     |                                                                                                                   |
+| **Estado**             | POR EJECUTAR                                                                                                      |
+
+---
+
+## UT-LMS-WWW-007
+
+| Campo                  | Descripción                                                                                                       |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-007**                                                                                                |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                         |
+| **Autor/Tester**       | AUT-0001                                                                                                          |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para la página de listado de batches. |
+| **Precondiciones**     | Mock de `get_lms_route()`.                                                                                        |
+| **Datos de Entrada**   | `app_path="batches"`.                                                                                             |
+| **Resultado Esperado** | Retorna metadata con título "Batches", palabras clave y enlace correspondiente.                                   |
+| **Resultado Real**     |                                                                                                                   |
+| **Estado**             | POR EJECUTAR                                                                                                      |
+
+---
+
+## UT-LMS-WWW-008
+
+| Campo                  | Descripción                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **ID de Prueba**       | **UT-LMS-WWW-008**                                                                                                 |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                          |
+| **Autor/Tester**       | AUT-0001                                                                                                           |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para la creación o edición de batches. |
+| **Precondiciones**     | Mock de `get_lms_route()`.                                                                                         |
+| **Datos de Entrada**   | `app_path="batches/new/edit"`.                                                                                     |
+| **Resultado Esperado** | Retorna metadata con título "New Batch" y enlace correspondiente.                                                  |
+| **Resultado Real**     |                                                                                                                    |
+| **Estado**             | POR EJECUTAR                                                                                                       |
+
+---
+
+## UT-LMS-WWW-009
+
+| Campo                  | Descripción                                                                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-009**                                                                                                      |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                               |
+| **Autor/Tester**       | AUT-0001                                                                                                                |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para el listado de oportunidades laborales. |
+| **Precondiciones**     | Mock de `get_lms_route()`.                                                                                              |
+| **Datos de Entrada**   | `app_path="job-openings"`.                                                                                              |
+| **Resultado Esperado** | Retorna metadata de Job Openings.                                                                                       |
+| **Resultado Real**     |                                                                                                                         |
+| **Estado**             | POR EJECUTAR                                                                                                            |
+
+---
+
+## UT-LMS-WWW-010
+
+| Campo                  | Descripción                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-010**                                                                                                  |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                           |
+| **Autor/Tester**       | AUT-0001                                                                                                            |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para la página de estadísticas del LMS. |
+| **Precondiciones**     | Mock de `get_lms_route()`.                                                                                          |
+| **Datos de Entrada**   | `app_path="statistics"`.                                                                                            |
+| **Resultado Esperado** | Retorna metadata de estadísticas.                                                                                   |
+| **Resultado Real**     |                                                                                                                     |
+| **Estado**             | POR EJECUTAR                                                                                                        |
+
+---
+
+## UT-LMS-WWW-011
+
+| Campo                  | Descripción                                                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-011**                                                                                      |
+| **Fecha de Ejecución** | PENDIENTE                                                                                               |
+| **Autor/Tester**       | AUT-0001                                                                                                |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para el listado de quizzes. |
+| **Precondiciones**     | Mock de `get_lms_route()`.                                                                              |
+| **Datos de Entrada**   | `app_path="quizzes"`.                                                                                   |
+| **Resultado Esperado** | Retorna metadata de quizzes.                                                                            |
+| **Resultado Real**     |                                                                                                         |
+| **Estado**             | POR EJECUTAR                                                                                            |
+
+---
+
+## UT-LMS-WWW-012
+
+| Campo                  | Descripción                                                                                                 |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-012**                                                                                          |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                   |
+| **Autor/Tester**       | AUT-0001                                                                                                    |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para el listado de assignments. |
+| **Precondiciones**     | Mock de `get_lms_route()`.                                                                                  |
+| **Datos de Entrada**   | `app_path="assignments"`.                                                                                   |
+| **Resultado Esperado** | Retorna metadata de assignments.                                                                            |
+| **Resultado Real**     |                                                                                                             |
+| **Estado**             | POR EJECUTAR                                                                                                |
+
+---
+
+## UT-LMS-WWW-013
+
+| Campo                  | Descripción                                                                                              |
+| ---------------------- | -------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-013**                                                                                       |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                |
+| **Autor/Tester**       | AUT-0001                                                                                                 |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para la página de programas. |
+| **Precondiciones**     | Mock de `get_lms_route()`.                                                                               |
+| **Datos de Entrada**   | `app_path="programs"`.                                                                                   |
+| **Resultado Esperado** | Retorna metadata de programas.                                                                           |
+| **Resultado Real**     |                                                                                                          |
+| **Estado**             | POR EJECUTAR                                                                                             |
+
+---
+
+## UT-LMS-WWW-014
+
+| Campo                  | Descripción                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-014**                                                                                                        |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                                 |
+| **Autor/Tester**       | AUT-0001                                                                                                                  |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para la página de participantes certificados. |
+| **Precondiciones**     | Mock de `get_lms_route()`.                                                                                                |
+| **Datos de Entrada**   | `app_path="certified-participants"`.                                                                                      |
+| **Resultado Esperado** | Retorna metadata de participantes certificados.                                                                           |
+| **Resultado Real**     |                                                                                                                           |
+| **Estado**             | POR EJECUTAR                                                                                                              |
+
+---
+
+## UT-LMS-WWW-015
+
+| Campo                  | Descripción                                                                                                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-015**                                                                                                                                               |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                                                                        |
+| **Autor/Tester**       | AUT-0001                                                                                                                                                         |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para un curso específico incluyendo la limpieza de etiquetas HTML en la descripción. |
+| **Precondiciones**     | Mock de `frappe.db.get_value()`.                                                                                                                                 |
+| **Datos de Entrada**   | `app_path="courses/course-1"`, descripción HTML y tags configurados.                                                                                             |
+| **Resultado Esperado** | Retorna metadata del curso con descripción saneada y keywords correctos.                                                                                         |
+| **Resultado Real**     |                                                                                                                                                                  |
+| **Estado**             | POR EJECUTAR                                                                                                                                                     |
+
+---
+
+## UT-LMS-WWW-016
+
+| Campo                  | Descripción                                                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **ID de Prueba**       | **UT-LMS-WWW-016**                                                                                                                               |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                                                        |
+| **Autor/Tester**       | AUT-0001                                                                                                                                         |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para el detalle de un batch eliminando etiquetas HTML del contenido. |
+| **Precondiciones**     | Mock de `frappe.db.get_value()`.                                                                                                                 |
+| **Datos de Entrada**   | `app_path="batches/details/batch-1"`, detalles HTML, categoría y modalidad.                                                                      |
+| **Resultado Esperado** | Retorna metadata del batch con descripción limpia y keywords construidos correctamente.                                                          |
+| **Resultado Real**     |                                                                                                                                                  |
+| **Estado**             | POR EJECUTAR                                                                                                                                     |
+
+---
+
+## UT-LMS-WWW-017
+
+| Campo                  | Descripción                                                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-017**                                                                                                                          |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                                                   |
+| **Autor/Tester**       | AUT-0001                                                                                                                                    |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para un batch estándar eliminando etiquetas HTML del contenido. |
+| **Precondiciones**     | Mock de `frappe.db.get_value()`.                                                                                                            |
+| **Datos de Entrada**   | `app_path="batches/batch-1"`, detalles HTML, categoría y modalidad.                                                                         |
+| **Resultado Esperado** | Retorna metadata del batch con descripción limpia y keywords correctos.                                                                     |
+| **Resultado Real**     |                                                                                                                                             |
+| **Estado**             | POR EJECUTAR                                                                                                                                |
+
+---
+
+## UT-LMS-WWW-018
+
+| Campo                  | Descripción                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-018**                                                                                                                                    |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                                                             |
+| **Autor/Tester**       | AUT-0001                                                                                                                                              |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para una oportunidad laboral eliminando etiquetas HTML de la descripción. |
+| **Precondiciones**     | Mock de `frappe.db.get_value()`.                                                                                                                      |
+| **Datos de Entrada**   | `app_path="job-openings/job-1"`, descripción HTML y logo configurados.                                                                                |
+| **Resultado Esperado** | Retorna metadata de la vacante con descripción saneada.                                                                                               |
+| **Resultado Real**     |                                                                                                                                                       |
+| **Estado**             | POR EJECUTAR                                                                                                                                          |
+
+---
+
+## UT-LMS-WWW-019
+
+| Campo                  | Descripción                                                                                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-019**                                                                                                                              |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                                                       |
+| **Autor/Tester**       | AUT-0001                                                                                                                                        |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para perfiles de usuario eliminando etiquetas HTML de la biografía. |
+| **Precondiciones**     | Mock de `frappe.db.get_value()`.                                                                                                                |
+| **Datos de Entrada**   | `app_path="user/jane"`, biografía HTML y fotografía configuradas.                                                                               |
+| **Resultado Esperado** | Retorna metadata del usuario con biografía saneada y keywords correctos.                                                                        |
+| **Resultado Real**     |                                                                                                                                                 |
+| **Estado**             | POR EJECUTAR                                                                                                                                    |
+
+---
+
+## UT-LMS-WWW-020
+
+| Campo                  | Descripción                                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **ID de Prueba**       | **UT-LMS-WWW-020**                                                                                                       |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                                |
+| **Autor/Tester**       | AUT-0001                                                                                                                 |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para badges públicos asociados a un usuario. |
+| **Precondiciones**     | Mock de `frappe.db.get_value()`.                                                                                         |
+| **Datos de Entrada**   | `app_path="badges/badge-1/jane@example.com"`.                                                                            |
+| **Resultado Esperado** | Retorna metadata completa del badge incluyendo título, imagen, descripción y enlace.                                     |
+| **Resultado Real**     |                                                                                                                          |
+| **Estado**             | POR EJECUTAR                                                                                                             |
+
+---
+
+## UT-LMS-WWW-021
+
+| Campo                  | Descripción                                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| **ID de Prueba**       | **UT-LMS-WWW-021**                                                                                     |
+| **Fecha de Ejecución** | PENDIENTE                                                                                              |
+| **Autor/Tester**       | AUT-0001                                                                                               |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para quizzes individuales. |
+| **Precondiciones**     | Mock de `frappe.db.get_value()`.                                                                       |
+| **Datos de Entrada**   | `app_path="quizzes/quiz-1"`.                                                                           |
+| **Resultado Esperado** | Retorna metadata con título y keywords derivados del quiz.                                             |
+| **Resultado Real**     |                                                                                                        |
+| **Estado**             | POR EJECUTAR                                                                                           |
+
+---
+
+## UT-LMS-WWW-022
+
+| Campo                  | Descripción                                                                                                |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-022**                                                                                         |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                  |
+| **Autor/Tester**       | AUT-0001                                                                                                   |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica la generación de metadata para assignments individuales. |
+| **Precondiciones**     | Mock de `frappe.db.get_value()`.                                                                           |
+| **Datos de Entrada**   | `app_path="assignments/assignment-1"`.                                                                     |
+| **Resultado Esperado** | Retorna metadata con título y keywords derivados del assignment.                                           |
+| **Resultado Real**     |                                                                                                            |
+| **Estado**             | POR EJECUTAR                                                                                               |
+
+---
+
+## UT-LMS-WWW-023
+
+| Campo                  | Descripción                                                                                                                                                       |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ID de Prueba**       | **UT-LMS-WWW-023**                                                                                                                                                |
+| **Fecha de Ejecución** | PENDIENTE                                                                                                                                                         |
+| **Autor/Tester**       | AUT-0001                                                                                                                                                          |
+| **Objeto de Prueba**   | **Método:** `get_meta_from_document()` – Verifica que una ruta no reconocida retorne un diccionario vacío sin realizar consultas innecesarias a la base de datos. |
+| **Precondiciones**     | Ninguna.                                                                                                                                                          |
+| **Datos de Entrada**   | `app_path="unknown/path"`.                                                                                                                                        |
+| **Resultado Esperado** | Retorna `{}` y no ejecuta consultas mediante `frappe.db.get_value()`.                                                                                             |
+| **Resultado Real**     |                                                                                                                                                                   |
+| **Estado**             | POR EJECUTAR                                                                                                                                                      |
+
+
+
 # Course-Lesson
 
 ## UT-COURSE-0004
