@@ -43,7 +43,7 @@ El propósito de este **Plan de Pruebas Unitarias** es definir la estrategia, el
 
 Para la elaboración y ejecución de este plan, se toman como base los siguientes documentos y recursos técnicos:
 
-- **Código Fuente del Proyecto:** Repositorio oficial en desarrollo (Especialmente módulos de [[lms_course.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/lms_course/lms_course.py)](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/lms_course/lms_course.py)).
+- **Código Fuente del Proyecto:** Repositorio oficial en desarrollo (Especialmente módulos de [[lms_course.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/lms_course/lms_course.py)].
 - **Documentación de Frappe Framework:** Guías oficiales de pruebas unitarias y manejo del ORM (`frappe.tests`).
 - **Estándar de Pruebas Pytest:** Documentación oficial del framework de pruebas para Python.
 - **Especificaciones del Motor Falcon:** Documentación del entorno de aislamiento (_sandboxing_) para la ejecución segura de código de terceros.
