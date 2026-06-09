@@ -1382,8 +1382,8 @@
 | **Estado**             | POR EJECUTAR                                                                                                                                                      |
 
 
-# LMS - Batch
-## UT-LMS-BATCH-0001
+# LMS - Quiz
+## UT-LMS-QUIZ-0001
 
 
 
