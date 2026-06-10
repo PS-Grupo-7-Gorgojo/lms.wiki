@@ -14,3 +14,14 @@ Definir, clasificar y documentar exhaustivamente el catálogo completo de requis
 * **Separar semánticamente las capacidades del sistema:** Garantizar que las interacciones directas del usuario queden catalogadas como requisitos funcionales (RF), mientras que las restricciones del backend, contenedores Docker y configuraciones del motor Falcon se aíslen correctamente como requisitos no funcionales (RNF).
 * **Desarrollar el modelado de interacción:** Diseñar diagramas de casos de uso estructurados por roles (Instructor, Estudiante y Administrador) que mapeen de forma fidedigna y directa el catálogo de requerimientos funcionales identificados.
 * **Establecer las bases para el Testware:** Proveer la materia prima técnica necesaria para estructurar el plan de pruebas unitarias, de integración y la matriz de trazabilidad del Sprint correspondiente.
+
+# 3. Requisitos funcionales.
+Módulo I: Editor de Lecciones y Bloques de Contenido.
+| Campo | Detalle Operacional |
+| --- | --- |
+| **Código** | RF-CUR-001 |
+| **Nombre** | Creación de lección con Texto Enriquecido |
+| **Descripción** | El usuario instructor puede redactar, modificar y aplicar formatos de texto avanzados (como negrita, cursiva, listas ordenadas/desordenadas e hipervínculos) al bloque de texto principal por defecto de una lección académica. |
+| **Prioridad** | Alta |
+| **Criterios de Aceptación** | 1. Al pasar el cursor (hover) sobre el área del editor de texto enriquecido, el sistema debe mostrar un icono de adición `(+)` a la izquierda de la línea para desplegar el menú contextual de bloques.<br>2. El sistema debe obligar a completar el campo "Title" (Título) y bloquear el guardado si este se encuentra vacío, arrojando una alerta visual en el navegador.<br>3. Al guardar la lección, el contenido textual debe persistir con el formato exacto seleccionado por el docente. |
+| **Requisitos Asociados** | RF-CUR-002, RF-CUR-008 |
