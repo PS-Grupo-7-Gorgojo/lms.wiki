@@ -8,7 +8,7 @@
 
 - [LMS Assignment Submission](#LMS-Assignment-Submission)
 
-- [Course Lesson](#Course-Lesson) - falta ejecutar
+- [Utils](#Utils)
 
 ---
 
@@ -1593,182 +1593,3283 @@
 | Resultado Real | PENDIENTE |
 | Estado | POR EJECUTAR |
 
+### Utils
 
+## UT-UTILS-001
 
-
-# Course-Lesson
-
-## UT-COURSE-0004
-| Campo | Descripción / Detalles Técnicos |
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-0004** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-001** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags() (Módulo API). **Comportamiento a validar:** Verificar que cuando el curso exige estrictamente la completitud tanto de quizzes como de tareas (enforce = 1), la función actúe como un canal transparente que NO apruebe automáticamente nada, retornando exactamente el progreso real (aprobado o reprobado) que el estudiante haya alcanzado. **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py) |
-| **Precondiciones** | Instanciación del entorno de pruebas unitarias (unittest.TestCase). Aislamiento de la función pura, sin requerir mocking de base de datos. Inyección de un diccionario de configuración de entorno (settings) definiendo el estado explícito {"enforce_quiz_completion": 1, "enforce_assignment_completion": 1}, simulando la validación restrictiva del LMS. |
-| **Datos de Entrada** | Invocación secuencial del método testeado inyectando tres matrices de estado posicionales (tuplas (quiz_done, assignment_done)): 1. (True, True), 2. (False, True), y 3. (True, False) junto con el objeto settings de las precondiciones. |
-| **Resultado Esperado** | Dado que el enforcement está activo para ambos nodos, la función debe comportarse de forma transparente (pass-through). La aserción self.assertEqual() debe validar que las tuplas resultantes son homólogas bit a bit a las de entrada: (True, True), (False, True) y (True, False). |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `get_lms_route()` |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Sin parámetros.|
+| **Resultado Esperado** | Retorna `"/lms"` como cadena. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
 
-## UT-COURSE-0005
-| Campo | Descripción / Detalles Técnicos |
+## UT-UTILS-002
+
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-0005** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-002** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Comprobar que si la configuración desactiva la obligatoriedad de aprobar los cuestionarios (quiz enforce apagado = 0), el algoritmo debe inyectar un bypass automático y marcar el quiz como True ignorando si el alumno reprobó, pero manteniendo intacta la regla restrictiva sobre la tarea (assignment). **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py)|
-| **Precondiciones** | Configuración de los parámetros en el diccionario settings que simulan el estado en BBDD donde un administrador de curso desactiva la compuerta de aprobación de quizzes: {"enforce_quiz_completion": 0, "enforce_assignment_completion": 1}. |
-| **Datos de Entrada** | Inyección de estado fallido absoluto: los argumentos evaluados en la sesión de progreso determinan un valor lógico negativo para ambas evaluaciones (quiz_done=False, assignment_done=False). |
-| **Resultado Esperado** | Al ejecutarse, la lógica de bypass interno anulará el estado False del quiz, forzando un retorno afirmativo. Simultáneamente, respetará la restricción del assignment. El método self.assertEqual() debe contrastar y asegurar que la tupla devuelta sea exactamente (True, False). |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `extend_bootinfo()` |
+| **Precondiciones** | Variable de entrada inicializada. |
+| **Datos de Entrada** | Diccionario vacío `bootinf = {}`.|
+| **Resultado Esperado** | `bootinf` contiene la clave `"lms_path"` asociada a una cadena. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
 
-## UT-COURSE-0006
-| Campo | Descripción / Detalles Técnicos |
+## UT-UTILS-003
+
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-0006** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-003** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Comprobar de forma inversa al test anterior que, al anularse la exigencia de entrega de tareas (assignment enforce apagado = 0), el sistema sobrescriba las fallas del alumno en dicha tarea con un aprobado (True), pero evalúe con rigor si el quiz fue completado. **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py)|
-| **Precondiciones** | Simulación de la entidad LMS Settings en memoria, alterando el vector de estado para permitir el avance condicional sin entrega de tareas (Assignments apagados): {"enforce_quiz_completion": 1, "enforce_assignment_completion": 0}. |
-| **Datos de Entrada** | Inyección simulada de progreso fallido para las banderas booleanas de comprobación de la lección: quiz_done=False, assignment_done=False. |
-| **Resultado Esperado** | La operación computacional asíncrona deberá sobreescribir condicionalmente la validación del assignment. Se debe asertar con self.assertEqual() que la mutación lógica devuelta corresponda de manera unívoca a (False, True), bloqueando el quiz pero aprobando la tarea. |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `create_user()` sin roles |
+| **Precondiciones** | Correo especificado disponible en DB. |
+| **Datos de Entrada** | `email="alex@example.com"`, `first_name="Alexander"`, `last_name="Villa"`.|
+| **Resultado Esperado** | Crea el usuario, construye el `full_name` correcto y le asigna el rol `"LMS Student"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
 
-## UT-COURSE-0007
-| Campo | Descripción / Detalles Técnicos |
+## UT-UTILS-004
+
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-0004** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-004** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Verificar el escenario de "Curso Flexible". Si las banderas restrictivas de ambas entidades (quiz y tareas) están desactivadas (0), el sistema debe conceder el progreso automáticamente devolviendo (True, True) sin importar el pobre desempeño del alumno. **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py) |
-| **Precondiciones** | Desacoplamiento total de restricciones en la configuración. El objeto inyectado settings debe reflejar un apagado binario global en los evaluadores: {"enforce_quiz_completion": 0, "enforce_assignment_completion": 0}. |
-| **Datos de Entrada** | Simulación del peor caso (Worst-case scenario) desde la perspectiva del alumno: quiz_done=False, assignment_done=False. |
-| **Resultado Esperado** | El motor de reglas debe forzar un bypass absoluto. El método de validación unitaria self.assertEqual() deberá garantizar que, pese a los datos de entrada nulos/negativos, el estado resultante empaquetado y devuelto sea rigurosamente (True, True). |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `create_user()` con usuario existente |
+| **Precondiciones** | Existe un usuario en el sistema con correo `"alex@example.com"`. |
+| **Datos de Entrada** | Intento de creación con `email="alex@example.com"`, pero distintos nombres (`"Juanito Maza"`).|
+| **Resultado Esperado** | Retorna la entidad del usuario original `"Alexander Villa"` sin crear duplicados ni sobrescribir información. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
 
+## UT-UTILS-005
 
-## UT-COURSE-0008
-| Campo | Descripción / Detalles Técnicos |
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-0008** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-005** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Comprobar la resiliencia del código ante datos ausentes (Retrocompatibilidad). Se valida que, si al consultar configuraciones pre-migración el diccionario viene vacío, el sistema no se rompa y asuma por defecto la postura más segura: que TODO es obligatorio (enforce = 1). **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py) |
-| **Precondiciones** | Recreación del estado de una migración de esquema en caliente, donde el registro en BBDD (o el caché frappe.get_cached_value) carece de las nuevas columnas de configuración, retornando una estructura vacía. |
-| **Datos de Entrada** | Inyección de objeto anémico (settings={}). Parámetros de validación inyectados con fallo parcial: quiz_done=False, assignment_done=True. |
-| **Resultado Esperado** | Aplicación del patrón Fail-Safe (Seguro a fallos). El algoritmo debe hacer uso de las directivas .get(key, 1) para inferir un valor predeterminado restrictivo (1). La validación estricta a través de self.assertEqual() debe demostrar la propagación directa del fallo emitiendo (False, True). |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `get_chapters()` sin nombre de curso |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | `course_name=""`.|
+| **Resultado Esperado** | Retorna una lista vacía `[]`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
 
+## UT-UTILS-006
 
-## UT-COURSE-0009
-| Campo | Descripción / Detalles Técnicos |
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-0009** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-006** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Garantizar la compatibilidad estructural de Python (Duck-Typing). El test asegura que la función puede interpretar un objeto frappe._dict (que usa Frappe como resultado de DB) como si fuera un diccionario normal, extrayendo las banderas sin arrojar errores de tipado. **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py) |
-| **Precondiciones** | Definición e instanciación de una clase contenedora _Dict(dict) que imita arquitectónicamente a frappe._dict (estructura dot-notation iterativa que el framework utiliza tras consultas SQL). |
-| **Datos de Entrada** | Inyección de la subclase instanciada: settings = _Dict({"enforce_quiz_completion": 0, "enforce_assignment_completion": 1}). Entrada de evaluación simulada: False, False. |
-| **Resultado Esperado** | Confirmación de interoperabilidad de abstracciones. La función debe procesar la herencia dinámicamente sin arrojar excepciones de tipado (TypeError). La aserción confirmará que el comportamiento funcional de bypass sigue intacto, devolviendo (True, False). |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `get_lessons()` por curso y capítulo |
+| **Precondiciones** | Existencia de curso con al menos un capítulo en la base de datos. |
+| **Datos de Entrada** | `course=self.course.name` y un objeto `chapter` válido.|
+| **Resultado Esperado** | Retorna una lista no vacía de lecciones vinculadas al capítulo indicado. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
 
+## UT-UTILS-007
 
-## UT-COURSE-0010
-| Campo | Descripción / Detalles Técnicos |
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-0010** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-007** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Test de Edge-Case (Caso límite). Evaluar cómo reacciona la función cuando la Base de Datos devuelve el número 0 serializado como cadena de texto ("0"). La prueba valida que Python evalúa una cadena no vacía como "Verdadero", manteniendo activas las restricciones de forma inesperada pero documentada. **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py) |
-| **Precondiciones** | Simulación de la respuesta en crudo de un driver MariaDB donde un valor tinyint(1) que actúa como booleano en Frappe, es devuelto como un String serializado. |
-| **Datos de Entrada** | Inyección de un diccionario con valores de tipo cadena: {"enforce_quiz_completion": "0", "enforce_assignment_completion": "0"}. Contexto de evaluación: False, False. |
-| **Resultado Esperado** | Dado que en el intérprete Python el condicional (not "0") evalúa una cadena no vacía como True (fenómeno Truthy), el sistema debe tratar los flags como ACTIVADOS (Enforced). La validación assertEqual arrojará el par estricto (False, False). Este test obliga casteos tipo int(value) en llamadas superiores. |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `get_lessons()` con parámetro de progreso |
+| **Precondiciones** | Existencia de curso y capítulo en la base de datos. |
+| **Datos de Entrada** | `course=self.course.name`, objeto `chapter`, `progress=True`.|
+| **Resultado Esperado** | Retorna lista de lecciones donde cada una posee el atributo `"is_complete"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
 
+## UT-UTILS-008
 
-## UT-COURSE-0011
-| Campo | Descripción / Detalles Técnicos |
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-0011** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-008** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Validar complementariamente al test anterior que cuando la Base de Datos retorna un flag de habilitación en formato texto ("1"), el motor lógico de Python lo interprete correctamente como activo, protegiendo las reglas de progreso. **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py) |
-| **Precondiciones** | Replicación complementaria de los efectos truthy generados por valores String originados en consultas raw, evaluando el string "1" (esperado positivo). |
-| **Datos de Entrada** | Inyección del vector serializado: settings = {"enforce_quiz_completion": "1", "enforce_assignment_completion": "1"}. Iteración contra pares lógicos (True, True) y (False, True). |
-| **Resultado Esperado** | El comportamiento restrictivo se mantiene consistente. Las aserciones deben validar que el sistema propaga los estados sin alteración (modo Enforcer activado), garantizando un retorno riguroso de (True, True) y (False, True) correspondientemente. |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `get_lesson_icon()` desde subida de archivo |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | String JSON con un bloque `type: "upload"` y `file_type: "mp4"`.|
+| **Resultado Esperado** | Retorna `"icon-youtube"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
 
+## UT-UTILS-009
 
-## UT-COURSE-0012
-| Campo | Descripción / Detalles Técnicos |
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-0012** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-009** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Probar la respuesta algorítmica frente a la inyección de tipos de datos nulos (None/NULL). Se corrobora que, a nivel condicional, pasar un estado Nulo desactiva la compuerta (not None = True), permitiendo que el estudiante apruebe el módulo. **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py) |
-| **Precondiciones** | Simulación del estado NULL originado desde la persistencia MariaDB o el ORM antes de que se defina explícitamente un valor por defecto en los metadatos del doctype de Frappe. |
-| **Datos de Entrada** | Inyección de diccionario con objeto NoneType: settings = {"enforce_quiz_completion": None, "enforce_assignment_completion": 1}. Fallo simulado (False, False). |
-| **Resultado Esperado** | El operador booleano de Python (not None == True) obligará a la función a interpretar el estado nulo como DESACTIVADO (No Enforced). El assert debe capturar la evasión lógica del quiz y el bloqueo persistente de la asignación, con retorno (True, False). |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `get_lesson_icon()` desde embed |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | String JSON con un bloque `type: "embed"` y `service: "youtube"`.|
+| **Resultado Esperado** | Retorna `"icon-youtube"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
 
+## UT-UTILS-010
 
-## UT-COURSE-0013
-| Campo | Descripción / Detalles Técnicos |
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-0013** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-010** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Validar la exhaustividad de la matriz de decisión (Cobertura 100%). Asegurar que bajo CUALQUIER combinación de aciertos o fracasos por parte del estudiante (T/T, T/F, F/T, F/F), si las restricciones están apagadas numéricamente (0), el retorno final está garantizado como Aprobado Absoluto. **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py) |
-| **Precondiciones** | Instanciación dinámica del contexto de ejecución mediante un bucle anidado (subTest de la suite unittest), enfocado en testear todas las permutaciones booleanas posibles. |
-| **Datos de Entrada** | Bucle inyectando settings={"enforce_quiz": 0, "enforce_assignment": 0} iterativamente frente a los 4 vectores de notas posibles: (True, True), (True, False), (False, True), (False, False). |
-| **Resultado Esperado** | Al forzarse la anulación numérica (int 0) de las reglas de completitud, el subtest debe validar un bypass 100% efectivo. self.assertEqual debe aprobar el paso hacia (True, True) en los cuatro cuadrantes de la matriz, probando que no existen brechas condicionales. |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `get_lesson_icon()` desde macro de YouTube |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Cadena `body="{{ YouTubeVideo(abc123) }}"`.|
+| **Resultado Esperado** | Retorna `"icon-youtube"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
 
-## UT-COURSE-0014
-| Campo | Descripción / Detalles Técnicos |
-| --- | --- |
-| **ID de Prueba** | **UT-COURSE-0014** |
-| **Fecha de Ejecución** | PENDIENTE |
-| **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Verificar la pureza matemática de la función (Idempotencia). El objetivo es corroborar que ejecutar la misma regla múltiples veces con los mismos datos arrojará exactamente el mismo estado, comprobando que no existen variables de caché ni efectos colaterales. **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py) |
-| **Precondiciones** | Requerimiento estricto de control de estado. Eliminación de variables globales. Aislamiento sincrónico para garantizar que el motor de evaluación no presente fugas o side-effects ocultos. |
-| **Datos de Entrada** | Ejecución iterativa dual sincrónica (first = fn(...), second = fn(...)) usando vectores invariables inyectados: settings={"enforce_quiz": 1, "enforce_assignment": 1} y variables lógicas True/False. |
-| **Resultado Esperado** | Las tuplas resultantes deben someterse a una validación cruzada. El aserto self.assertEqual(first, second) deberá pasar afirmativamente demostrando que la función computa un resultado predecible y preserva su naturaleza idempotente ante estímulos repetitivos. |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+## UT-UTILS-011
 
-## UT-COURSE-0015
-| Campo | Descripción / Detalles Técnicos |
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-0015** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-011** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Probar la inmutabilidad de los recursos de memoria. El test se encarga de asegurar que el código fuente inspecciona y procesa el diccionario settings (pasado por referencia) sin sobreescribirlo o destruirlo de manera accidental. **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py) |
-| **Precondiciones** | Creación de un Snapshot exacto desvinculando la referencia en memoria del diccionario original inyectado (settings), empleando el constructor de clonación nativo dict(). |
-| **Datos de Entrada** | Inyección del puntero en memoria del dict original: settings = {"enforce_quiz_completion": 1, "enforce_assignment_completion": 0} durante el ciclo de procesamiento y evaluación de reglas. |
-| **Resultado Esperado** | Concluida la operación del método (retorno del stack), se someterá el diccionario original a una comparación rígida contra el snapshot de seguridad (self.assertEqual(settings, snapshot)). El resultado debe confirmar que el objeto no sufrió polución ni operaciones de escritura en caliente. |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `get_lesson_icon()` desde macro de Quiz |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Cadena `body="{{ Quiz(quiz_id) }}"`.|
+| **Resultado Esperado** | Retorna `"icon-quiz"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
 
-## UT-COURSE-0016
-| Campo | Descripción / Detalles Técnicos |
+## UT-UTILS-012
+
+| Campo | Descripción |
 | --- | --- |
-| **ID de Prueba** | **UT-COURSE-00016** |
-| **Fecha de Ejecución** | PENDIENTE |
+| **ID de Prueba** | **UT-UTILS-012** |
+| **Fecha de Ejecución** | `PENDIENTE` |
 | **Autor/Tester** | AUT-0001 |
-| **Objeto de Prueba** | **Función:** apply_enforcement_flags(). **Comportamiento a validar:** Comprobar la flexibilidad de la firma de la función (Interoperabilidad posicional). Validar que si otras piezas del software (como save_progress) le inyectan los argumentos en orden aleatorio mediante sus nombres (kwargs), la lógica de negocio resista y no evalúe las tareas como quizzes o viceversa. **Código Fuente de la App:** [course_lesson.py](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/fe0f973121d81de0f5a18b749f6c470c9060b501/lms/lms/doctype/course_lesson/course_lesson.py) |
-| **Precondiciones** | Análisis del contexto de invocación del controlador padre save_progress() que despacha el pase de parámetros apoyándose forzosamente en el empaquetado de diccionario o declaración por nombre (keyword arguments). |
-| **Datos de Entrada** | Simulacro de invocación asimétrica alterando intencionalmente el orden en el intérprete: 1) enviando settings en primer lugar, y 2) enviando assignment_done antes de quiz_done inyectando settings al final de la llamada. |
-| **Resultado Esperado** | La firma algorítmica de Python procesará correctamente el desorden. Las aserciones deben validar que las permutaciones de posición no rompen la coerción lógica ni invierten las banderas, retornando con exactitud el comportamiento previsto de la tupla (True, False). |
-| **Resultado Real** | PENDIENTE DE EJECUCIÓN |
-| **Estado** | POR EJECUTAR |
+| **Objeto de Prueba** | **Método:** `get_lesson_icon()` (Fallback a lista) |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Cadena macro genérica `body="{{ Exercise(two-circles) }}"`.|
+| **Resultado Esperado** | Retorna `"icon-list"` como ícono por defecto. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-013
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-013** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson_index()` (Sin referencia de lección) |
+| **Precondiciones** | `frappe.db.get_value` mockeado para retornar `None`. |
+| **Datos de Entrada** | `lesson="lesson_inexistente"`.|
+| **Resultado Esperado** | Retorna índice predeterminado `"1-1"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-014
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-014** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson_index()` (Sin referencia de capítulo) |
+| **Precondiciones** | `frappe.db.get_value` mockeado retorna datos en la primera llamada y `None` en la segunda (sin padre). |
+| **Datos de Entrada** | `lesson="lesson_sin_capitulo"`.|
+| **Resultado Esperado** | Retorna índice predeterminado `"1-1"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-015
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-015** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson_url()` con número nulo |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Curso de prueba y `lesson_number=None`.|
+| **Resultado Esperado** | Retorna `None`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-016
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-016** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_progress()` resolviendo usuario de sesión |
+| **Precondiciones** | `frappe.session.user` configurado; `frappe.db.exists` retorna `True`. |
+| **Datos de Entrada** | `course="curso python"`, `lesson="leccion 1"`.|
+| **Resultado Esperado** | Utiliza al usuario en sesión para evaluar en base de datos y retorna `True`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-017
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-017** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_progress()` especificando usuario por parámetro |
+| **Precondiciones** | `frappe.db.exists` retorna `None`. |
+| **Datos de Entrada** | `course="curso python"`, `lesson="leccion 1"`, `member="otro_usuario"`.|
+| **Resultado Esperado** | Consulta el progreso usando el parámetro `member` y retorna `None`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-018
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-018** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_progress()` para curso vacío |
+| **Precondiciones** | `get_lesson_count` mockeado devuelve `0`. |
+| **Datos de Entrada** | `course="curso java"`, `member="student@example.com"`.|
+| **Resultado Esperado** | El progreso retorna `0` de inmediato. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-019
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-019** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_courses_under_review()` |
+| **Precondiciones** | `frappe.get_all` mockeado con una lista estructurada de diccionarios que simulan cursos. |
+| **Datos de Entrada** | Sin parámetros.|
+| **Resultado Esperado** | Retorna íntegramente la lista mockeada con estado `"Under Review"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-020
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-020** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_image()` para rutas privadas |
+| **Precondiciones** | `frappe.db.set_value` mockeado. |
+| **Datos de Entrada** | `path="/files/private/test.png"`.|
+| **Resultado Esperado** | Retorna la ruta ajustada (`"/files/test.png"`) y actualiza el estado de privacidad en base de datos (`is_private` a `0`). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-021
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-021** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `handle_notifications()` validando rechazo de doctype |
+| **Precondiciones** | Funciones de notificación y obtención de datos de BD mockeadas. |
+| **Datos de Entrada** | Objeto documento con tópico cuyo doctype de referencia es `"Otro Doctype"`.|
+| **Resultado Esperado** | Finaliza tempranamente regresando `None` sin llamar a los disparadores de notificación. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-022
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-022** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `handle_notifications()` validando ejecución correcta de doctype |
+| **Precondiciones** | Funciones de notificación mockeadas. |
+| **Datos de Entrada** | Objeto documento con doctype de referencia válido (`"Course Lesson"`).|
+| **Resultado Esperado** | Se invocan exitosamente `create_notification_log`, `notify_mentions_on_portal` y `notify_mentions_via_email`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-023
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-023** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_details_for_notification()` |
+| **Precondiciones** | Accesos a BD mockeados devolviendo títulos, instructores e índices de curso simulados. |
+| **Datos de Entrada** | Diccionario `topic` con el título, owner y nombre del documento de referencia de la lección.|
+| **Resultado Esperado** | Retorna el asunto concatenado correctamente, la ruta URL a la lección de aprendizaje, y compila a los usuarios de destino (owner e instructores). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-024
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-024** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_details_for_notification()` |
+| **Precondiciones** | Base de datos mockeada para retornar títulos de batch y miembros (instructores y estudiantes). |
+| **Datos de Entrada** | Tópico de referencia a un batch (`"LMS Batch"`).|
+| **Resultado Esperado** | Compone y retorna el asunto, la ruta hacia la vista de discusiones y un listado unificado de instructores y estudiantes del batch. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-025
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-025** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `create_notification_log()` para lección, validando limpieza de remitente. |
+| **Precondiciones** | El proveedor de detalles del curso retorna destinatarios que incluyen al owner (`"owner@example.com"`). |
+| **Datos de Entrada** | Doc de respuesta y objeto topic de lección de curso. |
+| **Resultado Esperado** | Instancia el log en BD removiendo dinámicamente el owner de la lista de usuarios destinatarios para evitar una notificación hacia sí mismo. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-026
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-026** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `create_notification_log()` para Batch sin owner pre-existente. |
+| **Precondiciones** | El método constructor del batch retorna una lista de destinatarios que ya excluye al owner. |
+| **Datos de Entrada** | Doc de respuesta y topic asociado al Doctype de Batch. |
+| **Resultado Esperado** | Crea el log garantizando que los destinatarios (los cuales no incluyen al owner) se inserten limpiamente como argumento del notificador base. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-027
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-027** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `notify_mentions_on_portal()` sin menciones". |
+| **Precondiciones** | `extract_mentions` simulado retorna una lista vacía. |
+| **Datos de Entrada** | `doc` con valor "sin @menciones". |
+| **Resultado Esperado** | Retorna `None` y restringe la llamada a `make_notification_logs`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-028
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-028** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `notify_mentions_on_portal()` bajo doctype "Course Lesson". |
+| **Precondiciones** | Extracción exitosa simulada hacia un correo referenciado, base de datos simulada entregando título y ruteros. |
+| **Datos de Entrada** | `doc` con "@user1 Hola!" y `topic` con "Course Lesson". |
+| **Resultado Esperado** | Llama a `make_notification_logs` con la propiedad `document_type` equivalente a "Course Lesson" y `type` como "Mention". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-029
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-029** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `notify_mentions_on_portal()` operando en un doctype de lote. |
+| **Precondiciones** | Menciones, rutas de LMS y la extracción del título desde la base de datos están interceptadas e inyectadas artificialmente. |
+| **Datos de Entrada** | `doc` referenciando "@user2" y doctype "LMS Batch". |
+| **Resultado Esperado** | `make_notification_logs` invocado registrando el origen desde "LMS Batch" junto a su enlace particular al foro. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-030
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-030** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `notify_mentions_via_email()` evadiendo cuentas ausentes. |
+| **Precondiciones** | El caché indica un servicio de salida válido, pero el escáner de menciones regresa arreglo nulo. |
+| **Datos de Entrada** | `doc` simulando un reply sin etiquetas operativas. |
+| **Resultado Esperado** | Culmina el proceso devolviendo `None` y descarta invocar `frappe.sendmail`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-031
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-031** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `notify_mentions_via_email()` con cuenta de salida errante o desconfigurada. |
+| **Precondiciones** | La búsqueda mediante `get_cached_value` arroja `None`. |
+| **Datos de Entrada** | Componentes base (`doc` y `topic`). |
+| **Resultado Esperado** | Aborta tempranamente y anula invocaciones a la API de envío de correos. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-032
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-032** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `notify_mentions_via_email()` gestionando alerta originaria de una lección de curso LMS. |
+| **Precondiciones** | Hay cuenta de envío provista en caché, se obtiene al menos un usuario válido y la DB simula las resoluciones de URL y correo nativo. |
+| **Datos de Entrada** | El reply indica "@user" y documenta un contexto "Course Lesson". |
+| **Resultado Esperado** | Activa `sendmail` inyectándole el destinatario "user1@example.com" y usando los templates prefijados de alerta de mención. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-033
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-033** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `notify_mentions_via_email()` para alertar a participantes del Batch. |
+| **Precondiciones** | Servicio de mensajería interceptado; valores estructurales, incluido un batch extraído con éxito, preparados con mocks. |
+| **Datos de Entrada** | Referencia de doctype dictando "LMS Batch". |
+| **Resultado Esperado** | Detona la salida del email apuntando directo al foro de discusión del lote específico e impactando a "user2". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-034
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-034** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson_count()` sobre programa educacional desprovisto de secciones. |
+| **Precondiciones** | La API frappe expulsa un array vacío al buscar el contenido del esquema. |
+| **Datos de Entrada** | String de nombre "curso sin capitulos". |
+| **Resultado Esperado** | Retorna el integral 0 de modo perentorio sin someter a la base de datos a sentencias de recuento. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-035
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-035** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_chart_data()` conteniendo métricas y transacciones. |
+| **Precondiciones** | La matriz de registros de detalles regresa una lista poblada con duplicidad en datos brutos. |
+| **Datos de Entrada** | Chart ID nominal "chart_demo". |
+| **Resultado Esperado** | Modela y empaqueta un arreglo de listas indexadas como diccionarios compuestos por `date` y `count`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-036
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-036** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_chart_data()` sufriendo un resultado subyacente yermo. |
+| **Precondiciones** | Rango mockeado a plenitud, pero `get_result` arroja la matriz de conteos vacía. |
+| **Datos de Entrada** | Instancia invocada por "chart_demo". |
+| **Resultado Esperado** | Traspasa la sequía retornando la variable de empaquetamiento final vacía `[]`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-037
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-037** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_chart_date_range()` asumiendo rango de fallback. |
+| **Precondiciones** | Módulo fechador de Frappe manipulado para establecer de forma congelada la cota 2024-02-01. |
+| **Datos de Entrada** | Argumentos nulos en `from` y `to`. |
+| **Resultado Esperado** | Traza desde "2024-01-01" hasta el mes subsecuente en formato datetime. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-038
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-038** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_chart_date_range()` consumiendo parámetros directos. |
+| **Precondiciones** | El transmutador estático simula la ingestión de la cadena para reconvertirla a datetime. |
+| **Datos de Entrada** | Lapsos temporales inyectados "2024-03-01" hasta "2024-03-31". |
+| **Resultado Esperado** | Conserva el parámetro inicial como string inalterado e introduce el de finalización estructurado en bloque datetime. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-039
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-039** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_chart_filters()` con engranaje adaptado a versión Frappe 15. |
+| **Precondiciones** | Versionador devuelve "15.0.0". |
+| **Datos de Entrada** | Array filtrador, dict de atributos y límites cronológicos. |
+| **Resultado Esperado** | Los conjuntos restrictivos resultantes apéndizan un flag lógico falso `False` como requerimiento estructural. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-040
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-040** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_chart_filters()` comportándose ante núcleo inferior (e.g. v13). |
+| **Precondiciones** | Inserción en mock decreta operar en "13.0.0". |
+| **Datos de Entrada** | Condiciones SQL y fechas base para invoice de prueba. |
+| **Resultado Esperado** | Emite listas de restricciones cuaternarias, omitiendo el boolean apéndice de clausula estricta en su indexado final. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-041
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-041** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_chart_details()` mapeando consultas en la versión V15. |
+| **Precondiciones** | Contexto configurado en V15. La DB promete devolver conjunto precalculado de `100` totalidades. |
+| **Datos de Entrada** | Gráfico Lineal de "Sales Invoice", parámetros `grand_total`. |
+| **Resultado Esperado** | La función consolidadora compila la instrucción solicitando sintaxis plana y aliasing `SUM(grand_total)` en un string crudo. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-042
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-042** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_chart_details()` reaccionando ante núcleo de Frappe desfasado. |
+| **Precondiciones** | Se manipula versión nativa para enmascarar entorno "13.0.0". |
+| **Datos de Entrada** | Diccionario equivalente de Chart dictado a Invoice. |
+| **Resultado Esperado** | Alimenta la DB con queries inyectadas mediante diccionarios compuestos tipo `{"SUM": "grand_total"}`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-043
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-043** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_completion_data()`. |
+| **Precondiciones** | Contadores intervenidos devuelven bloque estático de `10` matriculados totales frente a `4` marcados al cien. |
+| **Datos de Entrada** | Sin dependencias dinámicas. |
+| **Resultado Esperado** | Separa lógicamente 4 "Completed" y calcula el saldo remanente 6 asignándolo a "In Progress". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-044
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-044** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_evaluator()` delegando la resolución en fallbacks. |
+| **Precondiciones** | Se obvia el batch temporal y la DB devuelve el examinador global adherido al curso base. |
+| **Datos de Entrada** | "curso_demo" operado directamente en query. |
+| **Resultado Esperado** | Falla seguro hacia la lectura del campo `evaluator` nativo dictado en el Documento Curso. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-045
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-045** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `check_multicurrency()` interceptando país excluido. |
+| **Precondiciones** | Array `exception_country` dentro de configuraciones es poblado estáticamente con el código "PE". |
+| **Datos de Entrada** | Monto `100` "PEN" con procedencia "PE". |
+| **Resultado Esperado** | Detiene los recálculos cambiarios devolviendo íntegros y planos los datos entrados. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-046
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-046** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `check_multicurrency()` ante flags deshabilitados o base equitativa preexistente. |
+| **Precondiciones** | En un primer set the settings deniega usar `show_usd_equivalent`. El subsecuente prueba la inserción en directo de USD. |
+| **Datos de Entrada** | Dos fases: "EUR" y "FR" y un ulterior bloque de "USD" y "US". |
+| **Resultado Esperado** | Las dos instancias abortan operaciones aritméticas, expulsando las duplas sin mutación externa. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-047
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-047** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `check_multicurrency()` forzado por inyección literal de monto USD. |
+| **Precondiciones** | Argumentos estipulan sobreescritura `amount_usd=50`. |
+| **Datos de Entrada** | Tratar `200` PEN sin embargo imponiendo equivalente paramétrico paralelo. |
+| **Resultado Esperado** | Ignora toda consulta y multiplicador arrojando puramente el bloque dictado `50` en "USD". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-048
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-048** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `check_multicurrency()` con redondeos desactivados. |
+| **Precondiciones** | Factor de canje simulado al `0.5`, y `apply_rounding` no participa. |
+| **Datos de Entrada** | Totalización con 100 de fondo sobre moneda europea. |
+| **Resultado Esperado** | Concluye arrojando cincuenta de forma pura al multiplicar. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-049
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-049** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `check_multicurrency()` sujeto al flag reescalador general. |
+| **Precondiciones** | `apply_rounding` impera en `True`. Factor cambiario estipulado en `1.23`. |
+| **Datos de Entrada** | Operar sobre "EUR" a valor tasado de 80. |
+| **Resultado Esperado** | Intermedia en 98.4 pero el subsuelo de la función forzará techo escalar a la centena "100". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-050
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-050** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `check_multicurrency()` con orfandad paramétrica auxiliado por DB. |
+| **Precondiciones** | País nulo dictado, pero el query expulsa que perfil posee residencia "BR". |
+| **Datos de Entrada** | Param `country=None`. |
+| **Resultado Esperado** | Logra determinar ruta procesadora y expide un tuple conteniendo la devaluación requerida en formato destino o defecto de fallback. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-051
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-051** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `check_multicurrency()` solventando país ausente vía API de código de país. |
+| **Precondiciones** | DB del usuario colapsada. El auxilio recae en `get_country_code` arrojando IP base "AR". |
+| **Datos de Entrada** | Lote ciego con parámetro `country=None`. |
+| **Resultado Esperado** | Supera la asimetría resolviendo la localización y devuelve los totales adaptados. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-052
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-052** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `apply_gst()` censurado vía panel maestro de control. |
+| **Precondiciones** | La variable única de base para "LMS Settings" interrumpe el permiso GST. |
+| **Datos de Entrada** | Se proveen factores válidos de impacto sobre locación "India" por valor de 100. |
+| **Resultado Esperado** | Rechaza anexar cargas adicionales, escupiendo los recuentos intactos con nulidad tributaria. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-053
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-053** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `apply_gst()` impactando cargas efectivas en territorio India. |
+| **Precondiciones** | Concesión global permitida. |
+| **Datos de Entrada** | Ingresos brutos tasados a "200" originarios en "India". |
+| **Resultado Esperado** | Descuenta la fracción tributaria del dieciocho por ciento retornando acumulado 236 y métrica impositiva 36. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-054
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-054** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `apply_gst()` filtrado condicionalmente por frontera divergente. |
+| **Precondiciones** | Panel tributario autorizado a escala local. |
+| **Datos de Entrada** | Base impuesta a 150 fluyendo sobre geografía estricta de "USA". |
+| **Resultado Esperado** | Restringe la imposición territorial finalizando con factor retenido idéntico de 150 y remanente GST igual a 0. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-055
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-055** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `apply_gst()` resolviendo ambigüedades espaciales a través de la identidad sesión. |
+| **Precondiciones** | La variable directa geográfica falla. La sesión posee un mock que devuelve "India" atado al mail del owner. |
+| **Datos de Entrada** | Entrada de variable `country` sin definición explícita. |
+| **Resultado Esperado** | Ancla la región dinámicamente y expulsa montos incrementados por las reglas vigentes en India. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-056
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-056** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_current_exchange_rate()` consumiendo API predeterminada target "USD". |
+| **Precondiciones** | Biblioteca request simulada con payload de respuesta dictando un salto de 1.25 a la alza. |
+| **Datos de Entrada** | Requerimiento partiendo desde cota europea. |
+| **Resultado Esperado** | Recupera tasa y asevera la URL correcta golpeada con los endpoints de cambio estándar. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-057
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-057** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_current_exchange_rate()` alterando su punto de extracción hacia divisa exótica. |
+| **Precondiciones** | Engaño de respuesta API entregando ratios contra GBP en valor 0.85. |
+| **Datos de Entrada** | Divisa inicial "USD" persiguiendo como fin "GBP". |
+| **Resultado Esperado** | Reintegra coeficiente simulado validando la mutabilidad de los strings de los endpoints remotos. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-058
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-058** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `guest_access_allowed()` – Validación con configuración deshabilitada. |
+| **Precondiciones** | La sesión pertenece a "Guest" y `frappe.get_cached_value` retorna `False`. |
+| **Datos de Entrada** | Sin parámetros. |
+| **Resultado Esperado** | El método retorna `False`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-059
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-059** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_courses()` – Restricción de acceso para invitados. |
+| **Precondiciones** | El método `guest_access_allowed` está simulado para retornar `False`. |
+| **Datos de Entrada** | Sin parámetros. |
+| **Resultado Esperado** | Retorna una lista vacía `[]`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-060
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-060** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_courses()` – Flujo normal con acceso permitido. |
+| **Precondiciones** | Acceso de invitado permitido, filtros actualizados y base de datos simulada para devolver `curso1` y `curso2`. |
+| **Datos de Entrada** | Sin parámetros explícitos (valores por defecto). |
+| **Resultado Esperado** | Retorna la lista con los cursos falsos proporcionados por el mock de la DB. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-061
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-061** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_courses()` – Ordenación con cursos destacados. |
+| **Precondiciones** | Mocks configurados para devolver un curso destacado y un curso normal. Filtros indicando mostrar destacados. |
+| **Datos de Entrada** | Parámetro `start=0`. |
+| **Resultado Esperado** | La lista retornada ubica al curso "destacado" en el índice 0 y "curso1" en el índice 1. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-062
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-062** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_card_details()` – Con curso gratuito/no publicado. |
+| **Precondiciones** | Mocks configurados para devolver un instructor de prueba. |
+| **Datos de Entrada** | Un curso con `paid_course: False` y `published: 0`. |
+| **Resultado Esperado** | Retorna el curso asignando el instructor pero manteniendo la propiedad `price` como `None`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-063
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-063** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_card_details()` – Con curso de pago y publicado. |
+| **Precondiciones** | Configuración de divisa simulando conversión a 120 USD y formateador devolviendo `$120`. |
+| **Datos de Entrada** | Un curso con `paid_course: True`, `course_price: 100`, `currency: "EUR"`. |
+| **Resultado Esperado** | El detalle del curso incluye `amount=120`, `currency="USD"` y `price="$120"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-064
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-064** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_or_filters()` – Validación con búsqueda por título. |
+| **Precondiciones** | Ninguna explícita. |
+| **Datos de Entrada** | Diccionario `filters={"title": "Python desde Cero"}`. |
+| **Resultado Esperado** | Retorna un diccionario replicando el valor de búsqueda en título, introducción, descripción y tags. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-065
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-065** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `update_course_filters()` – Extracción de título. |
+| **Precondiciones** | `get_course_or_filters` se simula devolviendo `{"title": "Python"}`. |
+| **Datos de Entrada** | Diccionario `filters={"title": "Python"}`. |
+| **Resultado Esperado** | Elimina "title" de `new_filters`, agrega el diccionario a `or_filters` y `show_featured` es `False`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-066
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-066** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `update_course_filters()` – Condición de inscritos (enrolled). |
+| **Precondiciones** | La consulta de base de datos simula devolver dos cursos para el usuario de sesión. |
+| **Datos de Entrada** | Diccionario `filters={"enrolled": True}`. |
+| **Resultado Esperado** | Remueve "enrolled", agrega la condición `["in", ["curso1", "curso2"]]` a "name" en `new_filters`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-067
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-067** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `update_course_filters()` – Condición de creados (created). |
+| **Precondiciones** | Consulta simulada devuelve cursos A y B para el creador actual en sesión. |
+| **Datos de Entrada** | Diccionario `filters={"created": True}`. |
+| **Resultado Esperado** | Elimina la llave "created" y aplica la restricción a `new_filters["name"]` con los valores de cursos. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-068
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-068** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `update_course_filters()` – Condición en vivo (live). |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Diccionario `filters={"live": True}`. |
+| **Resultado Esperado** | "live" es borrado, se añade `"featured": 0` y la bandera `show_featured` resulta `True`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-069
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-069** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `update_course_filters()` – Condición de certificación. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Diccionario `filters={"certification": True}`. |
+| **Resultado Esperado** | Remueve "certification" y añade requisitos en `or_filters` habilitando y pagando certificados. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-070
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-070** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_enrollment_details()` – Con usuario inscrito en el curso. |
+| **Precondiciones** | Base de datos mockeada indica que el registro de membresía existe y retorna los datos de la inscripción. |
+| **Datos de Entrada** | Lista con un curso de nombre "curso1". |
+| **Resultado Esperado** | El diccionario del curso incluye la clave `membership` apuntando correctamente a "curso1". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-071
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-071** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_enrollment_details()` – Sin membresía existente. |
+| **Precondiciones** | `frappe.db.exists` retorna `False` para la membresía del usuario. |
+| **Datos de Entrada** | Lista con un curso de nombre "curso2". |
+| **Resultado Esperado** | El diccionario retornado no posee la llave `membership` o evalúa a `None`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-072
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-072** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_featured_courses()` – Validación de anexo de banderas y listados. |
+| **Precondiciones** | La API de DB devuelve la lista falsa declarada en el entorno de prueba. |
+| **Datos de Entrada** | Parámetros estándar para categoría, or_filters y fields de búsqueda. |
+| **Resultado Esperado** | Añade la bandera de destacado (`featured=1`) al objeto de filtros originales y devuelve los cursos obtenidos. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-073
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-073** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_content_stats()` – Lecciones sin contenido. |
+| **Precondiciones** | El parseo del contenido desde `frappe.db.get_value` devuelve `None`. |
+| **Datos de Entrada** | Cadena `"curso_demo"`. |
+| **Resultado Esperado** | El conteo de cuestionarios ("quiz_count") devuelve explícitamente 0 sin excepciones. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-074
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-074** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_content_stats()` – Con contenido en formato JSON erróneo/inválido. |
+| **Precondiciones** | La base de datos simulada entrega la cadena malformada "no-es-json". |
+| **Datos de Entrada** | Cadena `"curso_demo"`. |
+| **Resultado Esperado** | Tolerancia a fallos en el parseo, capturando la excepción y devolviendo "quiz_count" como 0. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-075
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-075** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_details()` – Negativa de acceso por roles. |
+| **Precondiciones** | Validador de invitados mockeado en `False`. |
+| **Datos de Entrada** | Cadena `"curso1"`. |
+| **Resultado Esperado** | Devuelve instantáneamente un diccionario vacío `{}` descartando el procesamiento del detalle. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-076
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-076** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_details()` – Rechazo al consultar curso privado y sin matrícula activa. |
+| **Precondiciones** | DB confirma estatus despublicado (0), validadores de rol y membresía rechazan el permiso de ver. |
+| **Datos de Entrada** | Cadena `"curso2"`. |
+| **Resultado Esperado** | Finaliza devolviendo diccionario vacío `{}`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-077
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-077** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_details()` – Flujo exitoso para curso comercial activo. |
+| **Precondiciones** | El usuario tiene sesión, curso listado y múltiples métricas (rating, quizzes, instructores, divisas) enmascaradas con valores simulados en los mocks. |
+| **Datos de Entrada** | Cadena `"curso3"`. |
+| **Resultado Esperado** | Retorna el objeto unificado garantizando la interpolación de "$100", la asignación del maestro y los contadores. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-078
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-078** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_details()` – Usuario sin credenciales (Guest). |
+| **Precondiciones** | La variable `frappe.session.user` vale "Guest" con acceso genérico habilitado. |
+| **Datos de Entrada** | Cadena `"curso4"`. |
+| **Resultado Esperado** | Se fuerza lógicamente la bandera `is_instructor` a `False` dentro de la salida para el visitante. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-079
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-079** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_details()` – Inclusión de tracking o marcadores. |
+| **Precondiciones** | Las librerías de membresía arrojan diccionario con punto de retomo en "lesson1", convertido a index "1-1". |
+| **Datos de Entrada** | Cadena `"curso5"`. |
+| **Resultado Esperado** | Adjunta la variable "current_lesson" con el valor de reanudación procesado ("1-1"). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-080
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-080** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_categorized_courses()` – Separación del catálogo en revisión. |
+| **Precondiciones** | Un diccionario base conteniendo el status coincidente. |
+| **Datos de Entrada** | Curso con `status: "Under Review"`. |
+| **Resultado Esperado** | El objeto final organiza a "c1" específicamente en el nodo array `"under_review"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-081
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-081** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_categorized_courses()` – Aislamiento de cursos a futuro. |
+| **Precondiciones** | Indicadores de curso activo y publicado marcados pero poseyendo la marca booleana virtual "upcoming". |
+| **Datos de Entrada** | Lista con un curso falso "c2" señalizado próximo a lanzarse. |
+| **Resultado Esperado** | Pese a las otras banderas, se prioriza y ubica en la sección de `"upcoming"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-082
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-082** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_categorized_courses()` – Detección de antigüedad para etiqueta de nuevo (new). |
+| **Precondiciones** | Se intervienen las utilidades de tiempo asegurando que el rango entre publicación y el momento medido es inferior a 3 meses. |
+| **Datos de Entrada** | Objeto "c4" con fecha de creación inserta dentro de tolerancia simulada en los mocks. |
+| **Resultado Esperado** | Clasifica el programa correctamente insertándolo en la llave "new". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-083
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-083** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_categorized_courses()` – Identificación de progreso del alumno. |
+| **Precondiciones** | Estructura interna de datos confirma "membership" como verdadero/activo. |
+| **Datos de Entrada** | Curso "c5". |
+| **Resultado Esperado** | Dispone este curso dictado en el repositorio virtual listado por la llave "enrolled". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-084
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-084** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_categorized_courses()` – Asignación al perfil del educador. |
+| **Precondiciones** | Bandera bool `is_instructor` fijada a verdadero sin un registro asociado para estudio (membership `None`). |
+| **Datos de Entrada** | Curso "c6". |
+| **Resultado Esperado** | Alimenta la ramificación `"created"` de la salida JSON clasificadora. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-085
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-085** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_outline()` – Aborto seguro de renderizado ante anonimato. |
+| **Precondiciones** | La variable proxy de autenticación devuelve falso de inmediato. |
+| **Datos de Entrada** | Solicitar el mapeo estructural de "curso1". |
+| **Resultado Esperado** | Se rechaza la obtención en cascada regresando lista muerta `[]`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-086
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-086** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_outline()` – Escenario de curso despoblado. |
+| **Precondiciones** | Permisos aprobados pero la matriz proveedora de secciones del temario en BD se halla vacía. |
+| **Datos de Entrada** | Solicitar "curso2". |
+| **Resultado Esperado** | Cortocircuita los engranajes sin evaluar subniveles, retornando array en blanco. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-087
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-087** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_outline()` – Agrupación estándar de nodos educacionales. |
+| **Precondiciones** | La cascada de dependencias funciona emitiendo en orden sus falsos capítulos, lecciones, e hilos SCORM. |
+| **Datos de Entrada** | "curso3" y bandera limitante de tracking en `False`. |
+| **Resultado Esperado** | Entrega una copia fidedigna sin indicadores booleanos de terminación para la clase impartida. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-088
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-088** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_outline()` – Agrupación integral incluyendo analítica de lectura. |
+| **Precondiciones** | Todos los estadios base activados sumando un parche que devuelve el set contenedor del avance "l2". |
+| **Datos de Entrada** | "curso4", parámetro dinámico `progress=True`. |
+| **Resultado Esperado** | Exporta la jerarquía empaquetando adecuadamente los índices que ya han sido superados en la variable completed. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-089
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-089** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_outline_chapter()` – Validación de constructor QBuilder nativo. |
+| **Precondiciones** | Capa QBuilder frappe interceptada emulando una instrucción validada con cadena de joins, where, run. |
+| **Datos de Entrada** | El identificador string de "curso1". |
+| **Resultado Esperado** | Termina regresando íntegramente el proxy listado configurado del capítulo mockeado "ch1". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-090
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-090** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_outline_lessons()` – Validación del despachador de recursos de clase. |
+| **Precondiciones** | Mock integral del Query Builder respondiendo al iterador sin consultar a disco. |
+| **Datos de Entrada** | Matriz conteniendo una serie de punteros a capítulo `["ch1"]`. |
+| **Resultado Esperado** | Objeto estructurado que incluye la data del cuerpo, título e idx de las lecciones del programa. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-091
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-091** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_scorm_files()` – Detección de esquemas vacíos o híbridos sin material atado. |
+| **Precondiciones** | Una lista con la configuración de flags SCORM, pero cuyos punteros referenciales son `None`. |
+| **Datos de Entrada** | Array de capítulos falsos con llaves híbridas para variables de SCORM. |
+| **Resultado Esperado** | Evade la iteración contra la DB entregando inmediatamente el dict nulo `{}`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-092
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-092** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_scorm_files()` – Despliegue mapeado por empaquetados pesados. |
+| **Precondiciones** | Se envían referencias sólidas y la capa de base de datos simula arrojar los hashes y metadatos (tamaños, enlaces absolutos). |
+| **Datos de Entrada** | Array de 2 diccionarios declarando tenencia del paquete externo. |
+| **Resultado Esperado** | Cruza e indexa la matriz bajo el formato `{ "file1" : {...}, "file2" : {...}}` garantizando exactitud en variables anidadas. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-093
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-093** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_completed_lessons()` – Regla estricta ante el perfil invitado de plataforma. |
+| **Precondiciones** | Estado temporal de la petición alojada bajo la designación "Guest". |
+| **Datos de Entrada** | ID del Curso y matriz estructural inútil para la evaluación de progreso. |
+| **Resultado Esperado** | Impide el check en backend devolviendo explícitamente el set `set()` carente de completitud. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-094
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-094** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_completed_lessons()` – Ejecución sobre índice de clases despoblado. |
+| **Precondiciones** | Perfil de usuario normalizado como activo en registro. |
+| **Datos de Entrada** | Arreglo de filas dictando lecciones de clase completamente vacío. |
+| **Resultado Esperado** | Interrumpe su accionar regresando instantáneamente el set desprovisto de clases terminadas `set()`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-095
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-095** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_completed_lessons()` – Rastreo positivo de iteraciones curriculares. |
+| **Precondiciones** | Se emula la capa SQL arrojando un hit exitoso validando la superación curricular de un registro de clase. |
+| **Datos de Entrada** | Array poblado con referencias ("l1", "l2") al igual que un curso existente ("curso3"). |
+| **Resultado Esperado** | Interseca de forma transparente y emite el conjunto Python validando el flag consumado para la iteración `{"l1"}`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-096
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-096** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `build_outline()` – Aplicador de avance asíncrono para frontend. |
+| **Precondiciones** | Utilidad visual mockeada para proveer siempre PNG válido, flag temporal solicitando checkeo de estatus en ON. |
+| **Datos de Entrada** | Matriz general, lista de iteraciones base, y el hash especial de consumo de set conteniendo "l1" como checkeado. |
+| **Resultado Esperado** | Estructura en un objeto anidado en donde el primer objeto interno evalúa `is_complete` a True (verdadero) validando el progreso. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-097
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-097** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `build_outline()` – Integrador del archivo SCORM a estructura madre. |
+| **Precondiciones** | El bloque SCORM cuenta con punteros sólidos al interior del registro de diccionario emulado de Frappe. |
+| **Datos de Entrada** | Capítulo falso y el glosario de diccionarios relacionando a `"file1"` con su ruta digital. |
+| **Resultado Esperado** | Substituye o asienta los metadatos garantizando que el punto en memoria expulse el url absoluto `/files/file1.zip`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-098
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-098** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `build_outline()` – Resolución SCORM fallida con omisión graciosa. |
+| **Precondiciones** | Desincronización en donde el tag dictado en la BD del módulo SCORM ("fileX") no coexiste dentro del diccionario resuelto del sistema. |
+| **Datos de Entrada** | Glosario de resoluciones ciego a dicha llave. |
+| **Resultado Esperado** | Declina la sobreescritura con dict y en cambio preserva la cadena alfanumérica simple `fileX` intacta sin colapso fatal. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-099
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-099** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson()` – Restricción para invitados no permitidos. |
+| **Precondiciones** | La función `guest_access_allowed` retorna `False`. |
+| **Datos de Entrada** | Argumentos: `"curso1", 1, 1`. |
+| **Resultado Esperado** | Retorna un diccionario vacío `{}`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-100
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-100** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson()` – Capítulo inexistente. |
+| **Precondiciones** | Acceso concedido, pero `frappe.qb` simula devolver una lista vacía `[]`. |
+| **Datos de Entrada** | Argumentos: `"curso1", 1, 1`. |
+| **Resultado Esperado** | Retorna un diccionario vacío `{}` al no resolver la consulta inicial. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-101
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-101** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson()` – Documento de lección no encontrado. |
+| **Precondiciones** | Consulta previa arroja información del capítulo, pero la subsiguiente llamada a `frappe.db.get_value` retorna `None`. |
+| **Datos de Entrada** | Argumentos: `"curso1", 1, 1`. |
+| **Resultado Esperado** | Retorna un diccionario vacío `{}`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-102
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-102** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson()` – Falla obteniendo atributos anidados. |
+| **Precondiciones** | `frappe.db.get_value` devuelve el nombre, pero un `None` estructurado para los metadatos requeridos subsecuentes. |
+| **Datos de Entrada** | Argumentos: `"curso1", 1, 1`. |
+| **Resultado Esperado** | Aborta la creación del objeto dict de salida retornando `{}`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-103
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-103** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson()` – Mapeo efectivo del tag SCORM. |
+| **Precondiciones** | DB simulada devuelve `{"is_scorm_package": True}` para la lección requerida. |
+| **Datos de Entrada** | Argumentos: `"curso1", 1, 1`. |
+| **Resultado Esperado** | El diccionario retornado incluye la llave booleana `"is_scorm_package"` evaluada a `True`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-104
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-104** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson()` – Marcado seguro frente a contenido sin "preview". |
+| **Precondiciones** | La lección arroja `"include_in_preview": 0`, y el usuario no cuenta ni con permisos globales ni membresía de estudio. |
+| **Datos de Entrada** | Argumentos: `"curso1", 1, 1`. |
+| **Resultado Esperado** | Bloquea visualización agregando una etiqueta `"no_preview"` asignada con el valor numérico 1 al cuerpo de respuesta. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-105
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-105** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson()` – Neutralización de avances por ser "Guest". |
+| **Precondiciones** | Autenticado como usuario "Guest" en sesión. Todos los parámetros colaterales responden exitosamente. |
+| **Datos de Entrada** | Argumentos: `"curso1", 1, 1`. |
+| **Resultado Esperado** | Genera y carga la clase pero detiene el cálculo analítico fijando su atributo `progress` estático en 0. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-106
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-106** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson()` – Extracción de puntaje del progreso. |
+| **Precondiciones** | Se encuentra activo bajo la sesión "user1" y `get_progress` reporta un avance intermedio. |
+| **Datos de Entrada** | Argumentos: `"curso1", 1, 1`. |
+| **Resultado Esperado** | Anexa al cuerpo lógico final un porcentaje equivalente exacto a "50" en la llave dictada `progress`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-107
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-107** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_video_details()` – Recuperación de historial visual en BD. |
+| **Precondiciones** | Simulación del motor ORM recuperando el dict de tiempo (`watch_time: 10`) en LMS Video Watch Duration. |
+| **Datos de Entrada** | Cadena alfanumérica `"lesson1"`. |
+| **Resultado Esperado** | El listado empareja los puntos de guardado validando el entero `10` en su posición cero. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-108
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-108** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_neighbour_lesson()` – Empaquetador de ruteo bidireccional. |
+| **Precondiciones** | Lista secuencial de nodos dictada (1.1, 1.2, 2.1) pre-programada en retorno query. |
+| **Datos de Entrada** | Parámetros que representan el esquema para iteraciones en índice ("curso1" bajo capítulos e índices variables). |
+| **Resultado Esperado** | Navega la matriz y retorna los adyacentes lógicos. Para 1.2 es (1.1, 2.1). Para 3.1 es (None, None). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-109
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-109** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_details()` – Restricción severa hacia anónimos. |
+| **Precondiciones** | Configuración de invitados del core bloquea paso lógico de peticiones de Batch. |
+| **Datos de Entrada** | Nombre nominal `"batch1"`. |
+| **Resultado Esperado** | Respuesta inmediata nula/vacía `{}` sin gatillar procesos subyacentes. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-110
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-110** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_details()` – Filtrado en caso de usuario inscrito ajeno u operaciones de lectura bloqueadas. |
+| **Precondiciones** | Estudiante conectado ("student2") no coincide con el array de "student1" adscrito al lote, flag `can_modify` revocado. |
+| **Datos de Entrada** | Nombre nominal `"batch1"`. |
+| **Resultado Esperado** | Resulta en exclusión devolviendo objeto sin variables atadas `{}`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-111
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-111** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_details()` – Obtención positiva y formatação general. |
+| **Precondiciones** | Matrícula válida, bloque multicurrency simula "100" tasado en "USD", sistema arroja un total de 10 sillas y una consumida. |
+| **Datos de Entrada** | Nombre nominal `"batch1"`. |
+| **Resultado Esperado** | Habilita `"accept_enrollments"`, deduce los cupos remanentes a `9`, consolida "student1@..." y mapea divisa a `"$100"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-112
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-112** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_details()` – Rechazo preventivo de capacidad nula. |
+| **Precondiciones** | Usuario root conectado. DB indica cupos a 0. `paid_batch` apagado. |
+| **Datos de Entrada** | Nombre nominal `"batch1"`. |
+| **Resultado Esperado** | A pesar de credenciales, el boolean `"accept_enrollments"` devuelve forzosamente el parámetro `False`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-113
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-113** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `categorize_batches()` – Etiquetado temporal/publicado para listas. |
+| **Precondiciones** | Fecha artificial base (2023-01-01), peticiones de lote intercaladas mediante status booleanos (published 0 vs 1) y calendarios erráticos. |
+| **Datos de Entrada** | Array contentivo de diccionarios de nombre ("b1", "b2", "b3", "b4"). |
+| **Resultado Esperado** | Discrimina con agudeza b1 (privado por no-publicado), b2/b3 (archivados), b4 (upcoming). Invitados observan listas sin matriculaciones. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-114
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-114** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_country_code()` – Georeferenciación mediante microservicio y resiliencia de código. |
+| **Precondiciones** | Respuesta HTTP interceptada simula payload success ("US") seguido por fallas mecánicas de JSON e interrupciones fatales (Exception). |
+| **Datos de Entrada** | Operación en vacío consumiendo variables de socket. |
+| **Resultado Esperado** | Consigue y traslada "US" al string "United States". Resiste picos de falla resolviendo en un retorno blando `None`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-115
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-115** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_quiz_with_questions()` – Inviolabilidad transaccional sin rol acreditado. |
+| **Precondiciones** | Falsificación del método de pertenencia `has_lms_role` fijándolo en `False`. |
+| **Datos de Entrada** | Cadena de caracteres del documento `"quiz1"`. |
+| **Resultado Esperado** | Detiene ejecución lanzando la traba nativa de acceso denegado (ValidationError). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-116
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-116** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_quiz_with_questions()` – Renderización limpia de objetos vacíos. |
+| **Precondiciones** | Frappe DOC de quiz interceptado, listado nativo dictado con matriz `questions: []`. |
+| **Datos de Entrada** | Identificador `"quiz1"`. |
+| **Resultado Esperado** | Ensambla el documento macro y provee una rama de `questions_by_name` que valúa a un diccionario limpio sin indexado. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-117
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-117** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_quiz_with_questions()` – Ensamblado indexado de nodos relacionales. |
+| **Precondiciones** | `frappe.get_all` mockeado transfiere pregunta base ligada a "q1". |
+| **Datos de Entrada** | Identificador `"quiz1"`. |
+| **Resultado Esperado** | El JSON de salida crea una ramificación que sub-indexa y nombra el atributo `["q1"]["question"]` revelando los contenidos. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-118
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-118** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_courses()` – Validación de restricción genérica a lotes en modo visitante. |
+| **Precondiciones** | Verificador de invitados forzado a respuesta negativa. |
+| **Datos de Entrada** | Cadena `"batch1"`. |
+| **Resultado Esperado** | Retorna la lista inicializada en blanco `[]`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-119
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-119** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_courses()` – Discriminación de matrices secundarias. |
+| **Precondiciones** | Se envían múltiples nodos (bc1, bc2), pero uno falla estrepitosamente emulando un diccionario fantasma en el bloque final. |
+| **Datos de Entrada** | Cadena `"batch1"`. |
+| **Resultado Esperado** | Depura e ignora la entidad dañada, devolviendo un array cuya longitud final (len=1) encapsula únicamente la información viable de "bc1". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-120
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-120** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_assessments()` – Parada forzada ante vulneración a listados. |
+| **Precondiciones** | Intercepción decreta que el batch o no existe, o el solicitante actual está exento de permisos manipulativos de alto nivel. |
+| **Datos de Entrada** | Cadena `"batch1"`. |
+| **Resultado Esperado** | Lanza `frappe.exceptions.ValidationError` explícito. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-121
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-121** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_assessments()` – Recuento tripartito con consolidación. |
+| **Precondiciones** | Existen registros activos para una tarea general (Assignment), un test (Quiz) y un ejercicio (Programming). |
+| **Datos de Entrada** | Cadena `"batch1"`. |
+| **Resultado Esperado** | Fusiona y acopla los tres documentos despachándolos agrupados dentro de la variable en lista y devolviendo su longitud como 3. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-122
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-122** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_assignment_details()` – Clasificación ante ausencia de interacciones. |
+| **Precondiciones** | Retorno del evaluador de BD estipula que el documento submission no se originó (`exists=False`). |
+| **Datos de Entrada** | Documento base `{"assessment_name": "ass1"}` con clave "user1". |
+| **Resultado Esperado** | Adjunta en forma nativa estado 'Not Attempted', valor nulo en completed e integra strings informativos. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-123
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-123** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_assignment_details()` – Extracción de notas desde el submenú subido. |
+| **Precondiciones** | La verificación cruza, logrando localizar una entidad subida tipificada bajo "status" de Pass. |
+| **Datos de Entrada** | Documento `{"assessment_name": "ass1"}` con clave "user1". |
+| **Resultado Esperado** | Modifica `completed` a True y empareja la variable paramétrica status al veredicto afirmativo dictado. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-124
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-124** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_quiz_details()` – Confirmación de puntuaciones de prueba. |
+| **Precondiciones** | Entorno preconfigurado para evaluar la métrica 80 superando el requerimiento del 50. |
+| **Datos de Entrada** | Assessment `"quiz1"` emparejado con "user1". |
+| **Resultado Esperado** | Muta y asume a completado, sobrescribe internamente la respuesta hacia el valor flotante 80, nombrando el documento como "sub1". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-125
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-125** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_quiz_details()` – Validación sobre test de cuestionarios huérfanos. |
+| **Precondiciones** | DB entrega información estructural del quiz pero la lista general atada a rendimientos individuales se halla blanca `[]`. |
+| **Datos de Entrada** | Assessment `"quiz1"` atado a id personal "user1". |
+| **Resultado Esperado** | Devuelve evaluación negativa (`False` de terminado), indicando un veredicto de "Not Attempted". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-126
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-126** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_exercise_details()` – Tratamiento de código a la espera sin interacciones de repositorio. |
+| **Precondiciones** | La variable `frappe.db.exists` retorna falsa inhabilitando validadores subsecuentes. |
+| **Datos de Entrada** | Diccionario de assessment apuntando al ejercicio "ex1" y a "user1". |
+| **Resultado Esperado** | Incrusta estado de omisión a variables primarias e ignora asignación de notas. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-127
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-127** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_exercise_details()` – Traspaso de calificación tras evaluación correcta (Pass) en ejercicios lógicos. |
+| **Precondiciones** | Existe un documento submission en el backend (alias "sub1") y las lecturas de los campos garantizan valor positivo de estado. |
+| **Datos de Entrada** | Diccionario ex1 más clave "user1". |
+| **Resultado Esperado** | Sobre-escribe in-place el diccionario `assessment` alterando flag a terminado. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-128
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-128** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_student_progress()` – Prohibición de auditoría a perfiles ajenos o desautorizados. |
+| **Precondiciones** | Se desvía `can_modify_batch` devolviendo un estado nulo de revisión. |
+| **Datos de Entrada** | Combinación de requerimiento "user1" evaluando métricas "batch1". |
+| **Resultado Esperado** | Desemboca en el ValidationError del bloque primario en base a la negativa. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-129
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-129** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_student_progress()` – Transmisor asíncrono sobre calculadora de porcentaje integral. |
+| **Precondiciones** | La ruta de verificación cede el control a `calculate_student_progress` inyectándole variables validadas. |
+| **Datos de Entrada** | "user1" y un lote "batch1". |
+| **Resultado Esperado** | Consigue consolidar a "user1@example.com" operando al calculador matriz con la variable de lote dictada para acoplar porcentajes totales. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-130
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-130** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_course_completion_stats()` – Conversión agrupada y renderizada por query. |
+| **Precondiciones** | Base SQL emulada entrega lista computada estipulando 5 hitos alcanzados para un título genérico. |
+| **Datos de Entrada** | "batch1". |
+| **Resultado Esperado** | Renombra las variables para uso en interfaz (`task`, `value`) estructurándolas en array final. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-131
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-131** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_assignment_pass_stats()` – Transposición del conteo final en tareas y documentos enviados. |
+| **Precondiciones** | Puntos de reunión de datos mockeados simulando agrupar a "3" sumisiones superadas nominalmente como Ass 1. |
+| **Datos de Entrada** | "batch1". |
+| **Resultado Esperado** | Formatea las lecturas en JSON simple posibilitando inyección en panel central. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-132
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-132** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_quiz_pass_stats()` – Transposición de conteo sobre pruebas masivas y puntajes. |
+| **Precondiciones** | Estructura enmascara query devolviendo un dict interno listando "passed: 2". |
+| **Datos de Entrada** | Lote "batch1". |
+| **Resultado Esperado** | Compone la lista de salida conteniendo el mapeo a task ("Quiz 1") frente al volumen de éxitos (2). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-133
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-133** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_chart_data()` – Oposición a compilador de gráficos sin llaves. |
+| **Precondiciones** | Regla booleana interna revoca potestad de consulta gráfica general en lotes. |
+| **Datos de Entrada** | Identificador "batch1". |
+| **Resultado Esperado** | Error imperativo (ValidationError). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-134
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-134** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_chart_data()` – Error ante invocación a lotes huérfanos/desconocidos. |
+| **Precondiciones** | `frappe.db.exists` devuelve falso al evaluar el documento maestro. |
+| **Datos de Entrada** | Solicitud estéril para lote nulo "batch1". |
+| **Resultado Esperado** | Frappe explota la inconsistencia interrumpiendo bajo flag validatorio. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-135
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-135** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_chart_data()` – Sincronización y agregado total de listados tabuladores. |
+| **Precondiciones** | Lote validado, permisos dados y funciones de compilación parcial (quizzes, cursos, tareas) proveyendo una variable simulada para cada estrato. |
+| **Datos de Entrada** | Identificador "batch1". |
+| **Resultado Esperado** | Acumula en el retorno final todos los módulos de listados para devolver un compendio integral cuya longitud valora estrictamente en `3`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-136
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-136** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `calculate_course_progress()` – Provisión de promedio algorítmico simple en memoria de sesión. |
+| **Precondiciones** | La búsqueda extrae para ambas ramas de iteración cursos con un peso fijado a 50%. |
+| **Datos de Entrada** | Arreglo conteniendo diccionarios de cursos simulados frente a un dict contenedor referenciado (`details`). |
+| **Resultado Esperado** | Modifica dinámicamente el dict de base adjuntando `average_course_progress` escalado en el ratio 50.0. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-137
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-137** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `calculate_assessment_progress()` – Asignación porcentual de tareas con respuesta afirmativa. |
+| **Precondiciones** | Criterio de submisión evalúa a `Pass` superando los hitos estipulados de validación en la redención de documentos LMS. |
+| **Datos de Entrada** | Array `assessments` apuntando a las tareas y puntero del estudiante en detalles ("user1"). |
+| **Resultado Esperado** | Otorga en variable `average_assessments_progress` de los detalles el índice flotante del cien por ciento (100.0). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-138
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-138** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `calculate_assessment_progress()` – Cálculo plano negativo ante suspensión de validaciones y entregables. |
+| **Precondiciones** | Función auxiliar `has_submitted_assessment` capta el fallo rotundo del dict interno (`result: "Fail"`). |
+| **Datos de Entrada** | Diccionarios inyectados de modo gemelo al anterior entorno positivo pero chocando contra el estatus Fallado. |
+| **Resultado Esperado** | Detiene el conteo sumatorio resultando en que la variable promediadora dictamine cero global (0.0). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-139
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-139** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_assessment_meta()` – Diccionario o traductor base de strings LMS a Doctype nativos de sumisiones. |
+| **Precondiciones** | Ninguna requerida por el entorno mock de la función base. |
+| **Datos de Entrada** | Diversas llamadas secuenciales (Assignment, Quiz, Ejercicio de Programación). |
+| **Resultado Esperado** | Asegura correlación léxica de "LMS Assignment Submission", "LMS Quiz Submission" y "LMS Programming Exercise Submission". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-140
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-140** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `has_submitted_assessment()` – Validación de evaluación no intentada. |
+| **Precondiciones** | El método `exists` de la base de datos retorna `False`. El usuario está en sesión como `user1`. |
+| **Datos de Entrada** | Argumentos `"a1", "LMS Assignment"`. |
+| **Resultado Esperado** | El resultado tiene `status` en `"Not Attempted"` y `result` en `"Failed"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-141
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-141** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `has_submitted_assessment()` – Validación de evaluación con intento previo. |
+| **Precondiciones** | La BD indica que existe la entrega (`"sub1"`) y el detalle de intento devuelve `"Pass"`. |
+| **Datos de Entrada** | Argumentos `"a1", "LMS Assignment"`. |
+| **Resultado Esperado** | El objeto final devuelto mantiene el `status` validado como `"Pass"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-142
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-142** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_assessment_attempt_details()` – Aprobación de cuestionario (Quiz). |
+| **Precondiciones** | El porcentaje obtenido (`80`) es superior o igual al porcentaje requerido (`50`). |
+| **Datos de Entrada** | Tipo `"LMS Quiz Submission"`, campos `["percentage"]`, nombre `"quiz1"`. |
+| **Resultado Esperado** | Retorna el atributo `result` como `"Pass"` y copia la calificación de `80` en `status`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-143
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-143** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_assessment_attempt_details()` – Falla en cuestionario (Quiz). |
+| **Precondiciones** | El porcentaje extraído (`30`) es menor que el baremo mínimo simulado (`50`). |
+| **Datos de Entrada** | Tipo `"LMS Quiz Submission"`, campos `["percentage"]`, nombre `"quiz1"`. |
+| **Resultado Esperado** | Fija el `result` como `"Failed"` y transparenta el estado como `30`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-144
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-144** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_assessment_attempt_details()` – Evaluaciones genéricas ajenas a Quiz. |
+| **Precondiciones** | BD arroja valores que no empatan con las reglas estáticas exclusivas del modelo LMS Quiz. |
+| **Datos de Entrada** | Argumento tipo `"No es Quiz"`, nombre `"no_quiz1"`. |
+| **Resultado Esperado** | Retorna inalterado el contenido base dictado, fallando en ambas asignaciones (`"Failed"`). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-145
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-145** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `can_access_topic()` – Denegación de foros en lecciones de curso. |
+| **Precondiciones** | El curso está referenciado pero `can_modify_course` devuelve `False` junto con falta de membresía. |
+| **Datos de Entrada** | Argumentos de validación `"Course Lesson", "lesson1"`. |
+| **Resultado Esperado** | Arroja evaluación booleana estricta a `False`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-146
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-146** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `can_access_topic()` – Permiso de foros mediante inscripción en curso. |
+| **Precondiciones** | Base de datos valida existencia afirmativa de relación de membresía del usuario. |
+| **Datos de Entrada** | Argumentos `"Course Lesson", "lesson1"`. |
+| **Resultado Esperado** | Resulta lógicamente en un acceso permitido evaluado a `True`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-147
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-147** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `can_access_topic()` – Negativa de acceso a discusiones de Lote (Batch). |
+| **Precondiciones** | Privilegios nulos, membresía en batch no existe. |
+| **Datos de Entrada** | Doctype referencial `"LMS Batch"`, documento `"batch1"`. |
+| **Resultado Esperado** | Retorno verificado es `False`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-148
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-148** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_discussion_topics()` – Prevención de extracción de hilos sin permiso. |
+| **Precondiciones** | Función proxy `can_access_topic` rinde `False` sistemáticamente. |
+| **Datos de Entrada** | Consulta apuntando a `"Course Lesson", "lesson1"`. |
+| **Resultado Esperado** | Lanza barrera nativa `frappe.exceptions.ValidationError`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-149
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-149** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_discussion_topics()` – Creación instantánea bajo single_thread. |
+| **Precondiciones** | Se accede válidamente, no existe tema (exists=False) lo que detona la generación virtual `create_discussion_topic`. |
+| **Datos de Entrada** | Bandera estricta `single_thread=True`. |
+| **Resultado Esperado** | La consulta devuelve explícitamente el hilo base `"topic1"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-150
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-150** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_discussion_topics()` – Multi-hilo inyectando usuarios en contexto. |
+| **Precondiciones** | Retorno multi-resultados en mock `frappe.get_all` y resolución de autores con `frappe.db.get_value`. |
+| **Datos de Entrada** | Modalidad comunitaria con `single_thread=False`. |
+| **Resultado Esperado** | Listado validando la matriz y emitiendo `user="User Name"` al primer elemento. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-151
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-151** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_discussion_topics()` – Redirección rápida a hilo único existente. |
+| **Precondiciones** | Búsqueda exitosa que evita creación al obtener un verdadero en `frappe.db.exists`. |
+| **Datos de Entrada** | Condicional activado de `single_thread=True`. |
+| **Resultado Esperado** | Entrega exactamente el diccionario interceptado `{'name': 'Topic 1'}` pre-alojado. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-152
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-152** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_discussion_replies()` – Poblado masivo de respuestas. |
+| **Precondiciones** | DB emula tanto el anclaje de un topic dictando su matriz, y anexa una rama simulada referenciando a `full_name: "User"`. |
+| **Datos de Entrada** | Cadena de tema a buscar `"topic1"`. |
+| **Resultado Esperado** | Anida correctamente los meta-detalles de cuenta dejando expuesto `.user.full_name` con valor "User". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-153
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-153** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_order_summary()` – Compilación final de facturación. |
+| **Precondiciones** | Rutinas de precios, divisas e impuestos rinden valores unitarios base estipulados a un precio nominal de 100 y divisa atada a USD. |
+| **Datos de Entrada** | Producto clasificado bajo `"LMS Course"`, en entidad `"course1"`. |
+| **Resultado Esperado** | Acumula y asegura el traspaso paramétrico exponiendo un monto original de 100 y `total_amount_formatted` como "$100". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-154
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-154** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_paid_course_details()` – Blindaje al operar sobre ítems gratis. |
+| **Precondiciones** | BD confiesa campo nativo `paid_course: 0` al auditar un objeto transaccional. |
+| **Datos de Entrada** | Referencia curso `"course1"`. |
+| **Resultado Esperado** | Frena abruptamente arrojando `ValidationError` al ser un evento financiero erróneo. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-155
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-155** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_paid_course_details()` – Recuperación de precios confirmados. |
+| **Precondiciones** | Valor afirmativo en flag `paid_course` y atribución del campo `amount` configurada con el numeral 100. |
+| **Datos de Entrada** | Referencia de registro `"course1"`. |
+| **Resultado Esperado** | Devuelve un objeto transable poseyendo el dict explícito de tarifa `amount` igual a 100. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-156
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-156** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `apply_coupon()` – Restricción para cupones no emitidos o fantasmas. |
+| **Precondiciones** | El rastreador interno `frappe.db.exists` no divisa el parámetro ingresado devolviendo falso absoluto. |
+| **Datos de Entrada** | Uso de `"CODE10"` bajo cobro base de 100. |
+| **Resultado Esperado** | Detiene flujo arrojando fallo `ValidationError`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-157
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-157** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `apply_coupon()` – Ajuste matemático real en vales válidos. |
+| **Precondiciones** | Cupón dictaminado como "Percentage" activo sin expiración y tope residual de 10%. |
+| **Datos de Entrada** | Parámetro string `"CODE10"` en curso tasado a numeral `100`. |
+| **Resultado Esperado** | Otorga 10 de margen, subtotalizando en 90 y referenciando finalmente la variable de identidad nominal a `"coupon1"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-158
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-158** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_roles()` – Compilación universal de capacidades (roles). |
+| **Precondiciones** | Variables sueltas simuladas indican pertenencias afirmativas para moderación y estudiante, denegando el resto de directivas. |
+| **Datos de Entrada** | `"user1"`. |
+| **Resultado Esperado** | Reúne las confirmaciones en un dict unificado afirmando atributos `moderator`, `lms_student` pero descartando `course_creator`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-159
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-159** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `is_demo_course()` – Determinador afirmativo de nombre base (Hardcoded Demo). |
+| **Precondiciones** | Mockeo dictando exactamente la cadena "A guide to Frappe Learning". |
+| **Datos de Entrada** | `"course1"`. |
+| **Resultado Esperado** | Empata logrando confirmar ser un curso estático de demostración (`True`). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-160
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-160** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `is_demo_course()` – Rechazo al validar cursos custom. |
+| **Precondiciones** | Extracción DB arroja un valor divergente como "Other". |
+| **Datos de Entrada** | `"course1"`. |
+| **Resultado Esperado** | La función determina de inmediato la asimetría devolviendo lógico `False`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-161
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-161** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_course_access()` – Prevención por escasez de recursos solicitados. |
+| **Precondiciones** | La rutina de búsqueda nativa dictamina insubsistencia (`exists=False`) de la parte requerida. |
+| **Datos de Entrada** | Apunta ciegamente a `"lesson1"`. |
+| **Resultado Esperado** | Excepción `ValidationError` atajando la brecha. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-162
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-162** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_course_access()` – Cierre global a perfiles desconectados sin permisos especiales. |
+| **Precondiciones** | El curso está vivo, pero el estudiante ni es parte ni detenta poderes administrativos ocultos (roles apagados). |
+| **Datos de Entrada** | Documento `"lesson1"`. |
+| **Resultado Esperado** | Barrera estricta que aborta con `ValidationError`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-163
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-163** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_course_access()` – Acceso irrestricto derivado de estado matriculado. |
+| **Precondiciones** | La búsqueda paralela confirma el registro (exists=True en fase 2) emparejando sesión del alumno. |
+| **Datos de Entrada** | Documento `"lesson1"`. |
+| **Resultado Esperado** | Silencio funcional, evaluando sin arrojar alarmas (retorna `None`). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-164
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-164** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_course_access()` – Pase maestro condicionado al perfil Moderador. |
+| **Precondiciones** | Excepción a la regla basada puramente en el `has_moderator_role` aupado a valor afirmativo. |
+| **Datos de Entrada** | `"lesson1"`. |
+| **Resultado Esperado** | Flujo validatorio despejado, rindiendo la aserción hacia valor `None`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-165
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-165** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_course_access()` – Pase docente atado a perfil creador/instructor. |
+| **Precondiciones** | Validación cede paso debido a `has_course_instructor_role` tasado en True. |
+| **Datos de Entrada** | `"lesson1"`. |
+| **Resultado Esperado** | Finaliza evaluación concediendo pase (`None`). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-166
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-166** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `has_lms_role()` – Incompatibilidad de roles base VS lista reservada del LMS. |
+| **Precondiciones** | Array en sesión ("Some Role") no colisiona afirmativamente con la constante LMS_ROLES ("System Manager", "Student"). |
+| **Datos de Entrada** | Vacío/Interno. |
+| **Resultado Esperado** | Condición cruzada que genera inexorablemente estado falso (`False`). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-167
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-167** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_field_meta()` – Inyección controlada de atributos subyacentes. |
+| **Precondiciones** | Objeto mock configurado para devolver detalles enriquecidos (reqd, default) solo si se pulsa "field1". |
+| **Datos de Entrada** | Matriz lista de campos `["field1", "field2"]`. |
+| **Resultado Esperado** | Transfiere al dict los campos encontrados, validando que reqd se halle encendido para `"field1"` y evadiendo a `"field2"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-168
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-168** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `can_modify_course()` – Comprobación habilitante global para edición. |
+| **Precondiciones** | Existencia confirmada del curso en DB atada fuertemente a la sesión activa en el visor del sistema. |
+| **Datos de Entrada** | `"course1"`. |
+| **Resultado Esperado** | Emisión positiva de poderes computacionales marcando a `True`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-169
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-169** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `can_modify_course()` – Destitución funcional de permisos de escritura. |
+| **Precondiciones** | Falsedad de las matrices de DB atadas a una carencia de poder (rol moderador anulado). |
+| **Datos de Entrada** | `"course1"`. |
+| **Resultado Esperado** | Evaluador blindado interpone un boolean restrictivo evaluado en `False`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-170
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-170** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `can_modify_batch()` – Pase de alteración positiva sobre lote. |
+| **Precondiciones** | DB del sistema atiende y empareja al lote existente con la conectividad temporal en curso. |
+| **Datos de Entrada** | `"batch1"`. |
+| **Resultado Esperado** | Habilita escritura confirmando estado en `True`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-171
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-171** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `can_modify_batch()` – Represión de atributos de alteración ante inconsistencias. |
+| **Precondiciones** | Ausencia nativa de un permiso alto como moderador agravado con fallo simulado en existencia. |
+| **Datos de Entrada** | `"batch1"`. |
+| **Resultado Esperado** | Detonador falso blindando las bases y rutinas internas. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-172
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-172** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_batch_access()` – Inclusión estricta de validación sobre instancias fantasmas. |
+| **Precondiciones** | Examen en disco forzado a dictaminar falsedad (DB=False) ante búsquedas de lote. |
+| **Datos de Entrada** | Entidad `"batch1"`. |
+| **Resultado Esperado** | Bloqueo absoluto lanzando `ValidationError`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-173
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-173** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_batch_access()` – Permiso con base de vinculación de alumno (enrolled). |
+| **Precondiciones** | Segundo checkeador en bases verifica estatus afirmativo a la adscripción en panel. Resto de roles bajos. |
+| **Datos de Entrada** | Entidad `"batch1"`. |
+| **Resultado Esperado** | Silencio asertivo ante la regla cruzada concediendo pase base. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-174
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-174** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_batch_access()` – Permiso basado en puente de moderación. |
+| **Precondiciones** | La variable `has_moderator_role` domina con flag afirmativo. |
+| **Datos de Entrada** | `"batch1"`. |
+| **Resultado Esperado** | Traspaso autorizado (`None`). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-175
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-175** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_batch_access()` – Permiso de auditoría asignado a revisor/evaluator. |
+| **Precondiciones** | Prevalece aserción en `has_evaluator_role` por encima de credenciales llanas de estudiante. |
+| **Datos de Entrada** | `"batch1"`. |
+| **Resultado Esperado** | Franquicia lograda mediante bandera (`None`). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-176
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-176** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_batch_access()` – Aborto al validar estado de total carencia de rangos y estudios. |
+| **Precondiciones** | Sin permisos en bandera `moderator`, sin permisos de `evaluator`, e inexistente en la tabla relacional de cohortes. |
+| **Datos de Entrada** | `"batch1"`. |
+| **Resultado Esperado** | Falla severa en la comprobación alzando `ValidationError`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-177
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-177** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_programs()` – Prohibición de listas a visores genéricos sin login. |
+| **Precondiciones** | Condición `guest_access_allowed` parametrizada restrictiva. |
+| **Datos de Entrada** | Sin dependencias dinámicas inyectadas (vacío). |
+| **Resultado Esperado** | Detiene motor e interrumpe salida expeliendo Exception. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-178
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-178** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_programs()` – Mapeado dual segmentando programas integrados y programas sueltos de vitrina. |
+| **Precondiciones** | Mock inyecta valores fraccionados en las llamadas para simular 1 afiliación con el programa "p1" frente a un registro público con dos instancias activas. |
+| **Datos de Entrada** | Rutinas internas. |
+| **Resultado Esperado** | Compila diccionarios anidados comprobando un slot rellenado en `"enrolled"` y deduciendo el remanente en `"published"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-179
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-179** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_program_details()` – Enmascaramiento completo y riguroso a extraños de plataforma. |
+| **Precondiciones** | Flag nativa en core asumiendo un entorno denegado a "Guest". |
+| **Datos de Entrada** | String de base indicando `"Mi programa"`. |
+| **Resultado Esperado** | Condenación del hilo forzando levantamiento de error validatorio. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-180
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-180** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_program_details()` – Blindaje en ausencia de publicaciones u orfandades relacionales. |
+| **Precondiciones** | Examen dual fallido: Programa virtualmente desactivado en la BD y faltante como membresía cruzada. |
+| **Datos de Entrada** | String `"Mi programa"`. |
+| **Resultado Esperado** | Arroja alerta defensiva del núcleo `ValidationError` y descarta operaciones pesadas de búsqueda. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-181
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-181** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_program_details()` – Compilación exitosa detallada de estructura madre LMS. |
+| **Precondiciones** | Supera bloqueos, DB cede diccionarios atestando la inscripción y reportando que un curso (Curso 1) del pool rinde métricas del 100%. |
+| **Datos de Entrada** | String de invocación `"Mi programa"`. |
+| **Resultado Esperado** | Instancia el conjunto retornando 50 de tracking general validando de paso los atributos incrustados "eligible". |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-182
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-182** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_program_enrollment()` – Inhabilitación a registros en ecosistemas cerrados/privados. |
+| **Precondiciones** | BD escanea y expulsa False validando que el doc carece del atributo "Published" encendido. |
+| **Datos de Entrada** | `"Mi programa"`. |
+| **Resultado Esperado** | Evasiva de seguridad emitiendo el exception usual. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-183
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-183** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_program_enrollment()` – Visto bueno de registro para entornos vivos. |
+| **Precondiciones** | Motor atesta a favor de la publicación in-house (`True`). |
+| **Datos de Entrada** | `"Mi programa"`. |
+| **Resultado Esperado** | Cede avance silenciosamente. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-184
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-184** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `enroll_in_program()` – Gestión documental inicial y anexo en listas de control. |
+| **Precondiciones** | BD avala ausencia total de expedientes de inscripción previos permitiendo encolar una solicitud sana. |
+| **Datos de Entrada** | `"Mi programa"`. |
+| **Resultado Esperado** | Detonación de la función core de guardado mediante aserción a `.save()`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-185
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-185** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `enroll_in_program()` – Detección de colisiones e intervenciones duplicadas. |
+| **Precondiciones** | Escáner intercepta un hit positivo validando tenencia afirmativa. |
+| **Datos de Entrada** | `"Mi programa"`. |
+| **Resultado Esperado** | Ahorro computacional descartando cualquier escritura (`.save()` jamás es llamada). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-186
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-186** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_paid_batch_details()` – Errores por invocar finanzas sobre un batch llano. |
+| **Precondiciones** | Doc base expulsa bandera fiscal desactivada (`paid_batch: 0`). |
+| **Datos de Entrada** | Indice dictado en la búsqueda `"b1"`. |
+| **Resultado Esperado** | Aborto de rutinas mercantiles lanzando excepción. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-187
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-187** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_paid_batch_details()` – Traspaso de costos fijos hacia variables del front. |
+| **Precondiciones** | La matriz provee tanto aval de flag pago como un dictado numérico con "100" en el atributo. |
+| **Datos de Entrada** | Indice buscador `"b1"`. |
+| **Resultado Esperado** | Expone íntegramente la subvariable `amount` emparejada. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-188
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-188** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `adjust_amount_for_coupon()` – Integridad matemática sin deducciones. |
+| **Precondiciones** | Sin alteraciones, parámetro secundario expuesto a estado primitivo nulo (`None`). |
+| **Datos de Entrada** | Estructura interna cargando 100 de fondo pero careciendo de bono inyectado. |
+| **Resultado Esperado** | Sobrevive al método idéntico al momento de su asimilación sin fraccionar saldos (`100`). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-189
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-189** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `adjust_amount_for_coupon()` – Imposición escalar tasada al valor original. |
+| **Precondiciones** | El core devuelve la rebaja fraccionada separando los 10 dólares de crédito ante los 90 a desembolsar. |
+| **Datos de Entrada** | Configurado y provisto un ID simulado `"CODE"`. |
+| **Resultado Esperado** | Empaqueta al diccionario sumando los strings formateados del voucher y alterando el cobro primario. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-190
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-190** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_gst_details()` – Deserción arancelaria para latitudes foráneas. |
+| **Precondiciones** | La geolocalización o divisa dictamina jurisdicciones exentas del marco hindú (USD/US). |
+| **Datos de Entrada** | Param de locación `"US"`. |
+| **Resultado Esperado** | Abandono limpio ignorando incrustar la bandera `gst_applied` en el objeto pasante. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-191
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-191** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_gst_details()` – Extrapolación de cargos y tasas base para leyes GST locales. |
+| **Precondiciones** | Factores tributarios simulados anexan un diferencial tasado en 18 unidades sobre fondos de 100 base. |
+| **Datos de Entrada** | Param explícito de tributación para `"India"` y variable paralela INR. |
+| **Resultado Esperado** | Sustituye el cobro total e inyecta la retención (118 finales y 18 explícitamente extraídos en retención). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-192
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-192** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_coupon()` – Desestimación de campañas extintas. |
+| **Precondiciones** | La fecha del host supera en almanaque la estampilla adjunta al registro del límite promocional. |
+| **Datos de Entrada** | Entidad cuponera pre-ajustada a expiraciones del pasado respecto a iterador forzado. |
+| **Resultado Esperado** | Rompe la continuidad soltando fallo preventivo. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-193
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-193** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_coupon()` – Bloqueo de lotes comerciales agotados volumétricamente. |
+| **Precondiciones** | Atributos validos en vigencia, pero sumatoria de redenciones (`10`) satura el vaso prefijado. |
+| **Datos de Entrada** | Código paralelo que suple diccionario de variables al límite exacto. |
+| **Resultado Esperado** | Lanza barrera validatoria evadiendo fraudes por exceso de capacidad canjeable. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-194
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-194** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_coupon()` – Fase sana de promoción abierta. |
+| **Precondiciones** | El fechador transcurre antes del techo y las redenciones previas permanecen inferiores al cap max (5 vs 10). |
+| **Datos de Entrada** | Referencias al documento. |
+| **Resultado Esperado** | Resuelve calladamente avalando por omisión la validez del instrumento. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-195
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-195** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_coupon_applicability()` – Contradicciones y falta de amarre de producto/campaña. |
+| **Precondiciones** | El comprobador condicional no encuentra relación en matriz cruzada de productos permitidos. |
+| **Datos de Entrada** | "coupon1" para producto "c1". |
+| **Resultado Esperado** | Detiene forzosamente para no abaratar un activo exento. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-196
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-196** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_coupon_applicability()` – Aval explícito de compatibilidad. |
+| **Precondiciones** | El nodo de base atestigua un vínculo positivo directo permitiendo la oferta para ese ítem central. |
+| **Datos de Entrada** | Vínculo entre "c1" y "coupon1". |
+| **Resultado Esperado** | Traspasa a nivel logístico cediendo avance (None/éxito silente). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-197
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-197** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `calculate_discount_amount()` – Subdivisión de ratios matemáticos. |
+| **Precondiciones** | Ninguna especial impuesta. |
+| **Datos de Entrada** | Diccionario empaquetador exigiendo el modelo `"Percentage"` referenciado a 20 sobre caja 100. |
+| **Resultado Esperado** | Aritmética devuelta con saldo exacto de beneficio en 20. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-198
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-198** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `calculate_discount_amount()` – Deducción recta y aritmética básica. |
+| **Precondiciones** | Parametrizado bajo estrato opuesto que no atiende porcentajes sino `"Fixed Amount"`. |
+| **Datos de Entrada** | Bloque preconfigurado sobre 100 arrojando rebaja plana de 20 billetes. |
+| **Resultado Esperado** | La rutina escupe el diferencial que marca los 80 remanentes. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-199
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-199** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_payment_doc()` – Obtención transparente y confirmación de archivo base. |
+| **Precondiciones** | Motor DB cede en la confirmación de la cadena enviada por consulta simple. |
+| **Datos de Entrada** | Constante de cadena `"pay1"`. |
+| **Resultado Esperado** | Asocia el atributo de nombre comprobando la réplica fiel que ratifica su extracción sana. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-200
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-200** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_payment_id()` – Intercambiador condicional del Token o ID proveedor. |
+| **Precondiciones** | Ninguna requerida. |
+| **Datos de Entrada** | Inyección a fuego de Razorpay, Stripe y PayPal en serie paralela. |
+| **Resultado Esperado** | Devuelve emparejamientos absolutos para `"razorpay_payment_id"`, `"stripe_token_id"` y `"order_id"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-201
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-201** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `update_coupon_redemption()` – Anexos aditivos sobre base de promoción. |
+| **Precondiciones** | Motor devuelve que actualmente se encuentra con 5 redenciones activas en la BD base. |
+| **Datos de Entrada** | Argumento dictando cupón `"C1"`. |
+| **Resultado Esperado** | Atestigua una llamada simulada (set_value) forzando el reemplazo en BD al nuevo entero incrementado `6`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-UTILS-202
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-202** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `update_payment_details()` – Clausura y sobreescritura de flags financieras. |
+| **Precondiciones** | Resuelve una clave atando el ID de orden que suplanta variables de API de terceros. |
+| **Datos de Entrada** | Elemento p1 acoplado a la orden `123`. |
+| **Resultado Esperado** | Envía paquete actualizador que inyecta banderas de recibido positivo asociando el serial originario. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-203
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-203** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_integration_requests()` – Recupera solicitudes de integración según un doctype y nombre. |
+| **Precondiciones** | Simular `frappe.session` con un usuario y mockear `frappe.get_all` para que retorne una lista con un registro dict vacío. |
+| **Datos de Entrada** | `doctype="LMS Course"`, `docname="c1"`. |
+| **Resultado Esperado** | Retorna una lista con longitud igual a 1. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-204
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-204** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `complete_enrollment()` – Procesa la inscripción a un curso estándar sin certificado. |
+| **Precondiciones** | Simular `get_payment_doc` con `payment_for_certificate=0` y mockear `update_coupon_redemption` y `enroll_in_course`. |
+| **Datos de Entrada** | `payment_id="pay1"`, `doctype="LMS Course"`, `docname="c1"`. |
+| **Resultado Esperado** | El método `enroll_in_course` es llamado exactamente una vez con los parámetros `("c1", "pay1")`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-205
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-205** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `complete_enrollment()` – Procesa la inscripción para un grupo (batch). |
+| **Precondiciones** | Simular `get_payment_doc` con `payment_for_certificate=0` y mockear `update_coupon_redemption` junto con `enroll_in_batch`. |
+| **Datos de Entrada** | `payment_id="pay1"`, `doctype="LMS Batch"`, `docname="b1"`. |
+| **Resultado Esperado** | El método `enroll_in_batch` es llamado exactamente una vez con los parámetros `("b1", "pay1")`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-206
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-206** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `complete_enrollment()` – Procesa un pago destinado exclusivamente a la compra de un certificado. |
+| **Precondiciones** | Simular `get_payment_doc` con `payment_for_certificate=1` y mockear `update_coupon_redemption` junto con `update_certificate_purchase`. |
+| **Datos de Entrada** | `payment_id="pay1"`, `doctype="LMS Course"`, `docname="c1"`. |
+| **Resultado Esperado** | El método `update_certificate_purchase` es llamado exactamente una vez con los parámetros `("c1", "pay1")`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-207
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-207** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `update_payment_record()` – Actualiza los detalles del pago y dispara la compleción de la inscripción. |
+| **Precondiciones** | Mockear `get_integration_requests` para retornar un JSON válido de pago, y mockear `update_payment_details` junto con `complete_enrollment`. |
+| **Datos de Entrada** | `reference_doctype="LMS Course"`, `reference_docname="c1"`. |
+| **Resultado Esperado** | Se invocan una sola vez los métodos para actualizar detalles y completar la inscripción. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-208
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-208** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `enroll_in_course()` – Crea una nueva inscripción si no existe registro previo en la base de datos. |
+| **Precondiciones** | Simular sesión activa, `frappe.db.exists` como `False`, mockear `frappe.db.get_value` con pasarela Stripe y mockear `frappe.new_doc`. |
+| **Datos de Entrada** | `course="c1"`, `payment="pay1"`. |
+| **Resultado Esperado** | El método `.save()` del nuevo documento de inscripción es invocado exitosamente. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-209
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-209** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `enroll_in_batch()` – Restringe la inscripción si el grupo (batch) no es encontrado. |
+| **Precondiciones** | Mockear `frappe.db.exists` para retornar `False`. |
+| **Datos de Entrada** | `batch="b1"`. |
+| **Resultado Esperado** | Se lanza una excepción de tipo `frappe.exceptions.ValidationError`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-210
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-210** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `enroll_in_batch()` – Realiza la inscripción si el grupo existe y cuenta con detalles de pago. |
+| **Precondiciones** | Mockear `frappe.db.exists` como `True`, simular retorno válido en `get_payment_details` y mockear `create_enrollment`. |
+| **Datos de Entrada** | `batch="b1"`, `payment="pay1"`. |
+| **Resultado Esperado** | El método `create_enrollment` es invocado una vez. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-211
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-211** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_payment_details()` – Obtiene detalles de un pago o procesa entradas nulas de manera segura. |
+| **Precondiciones** | Mockear `frappe.db.get_value` para retornar una estructura con el campo `name`. |
+| **Datos de Entrada** | Primera llamada: `"pay1"`. Segunda llamada: `None`. |
+| **Resultado Esperado** | La primera llamada devuelve el objeto con el nombre correcto; la segunda llamada devuelve `None`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-212
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-212** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `create_enrollment()` – Crea y almacena un nuevo registro de tipo LMS Enrollment. |
+| **Precondiciones** | Simular sesión activa con usuario `"u1"` y mockear `frappe.new_doc` para retornar un `MagicMock`. |
+| **Datos de Entrada** | `batch="b1"`, `payment_details` estructurado con pasarela Stripe. |
+| **Resultado Esperado** | El método `.save()` del nuevo documento generado es invocado una vez. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-213
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-213** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `update_certificate_purchase()` – Actualiza las propiedades de compra de certificado en la inscripción. |
+| **Precondiciones** | Simular sesión con usuario `"u1"` y mockear `frappe.db.set_value`. |
+| **Datos de Entrada** | `course="c1"`, `payment="pay1"`. |
+| **Resultado Esperado** | Se llama a `set_value` actualizando el estado `purchased_certificate: 1` para el miembro y curso indicados. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-214
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-214** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batches()` – Restringe la visualización de grupos a usuarios invitados según directivas de configuración. |
+| **Precondiciones** | Mockear `guest_access_allowed` para que retorne `False`. |
+| **Datos de Entrada** | Sin parámetros de filtro. |
+| **Resultado Esperado** | Retorna una lista vacía `[]`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-215
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-215** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batches()` – Retorna todos los grupos disponibles procesando sus datos de tarjeta cuando no hay filtros. |
+| **Precondiciones** | `guest_access_allowed` como `True`. Mocks de `frappe.get_all`, `filter_batches_based_on_start_time` y `get_batch_card_details`. |
+| **Datos de Entrada** | Sin parámetros. |
+| **Resultado Esperado** | Retorna una lista con longitud 1 conteniendo las propiedades procesadas de la tarjeta del grupo. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-216
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-216** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batches()` – Aplica filtros avanzados (ej. inscritos) a la consulta de grupos. |
+| **Precondiciones** | Sesión activa con usuario `"u1"`, `guest_access_allowed=True`, mockear retornos encadenados en `frappe.get_all` y utilidades de filtrado. |
+| **Datos de Entrada** | Filtro: `{"enrolled": True}`. |
+| **Resultado Esperado** | Retorna una lista con longitud igual a 1 correspondiente al grupo filtrado. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-217
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-217** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_type()` – Clasifica el tipo de grupo según los operadores relacionales de su fecha de inicio. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Casos evaluados: Fecha futura (`>`), Fecha pasada (`<`) y diccionario vacío `{}`. |
+| **Resultado Esperado** | Retorna `"upcoming"`, `"archived"` y `None` respectivamente. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-218
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-218** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `filter_batches_based_on_start_time()` – Filtra grupos próximos descartando aquellos cuya hora ya transcurrió. |
+| **Precondiciones** | Mockear tipo de grupo a `"upcoming"`, fecha del sistema a `"2023-01-01"` y hora actual a `"12:00:00"`. |
+| **Datos de Entrada** | Lista con dos grupos: uno iniciado a las `10:00:00` y otro a las `13:00:00`. |
+| **Resultado Esperado** | Retorna únicamente el grupo configurado a las `13:00:00` (longitud 1). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-219
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-219** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `filter_batches_based_on_start_time()` – Filtra grupos archivados manteniendo los que empezaron antes de la hora actual. |
+| **Precondiciones** | Mockear tipo de grupo a `"archived"`, fecha del sistema a `"2023-01-01"` y hora actual a `"12:00:00"`. |
+| **Datos de Entrada** | Lista con dos grupos: uno iniciado a las `10:00:00` y otro a las `13:00:00`. |
+| **Resultado Esperado** | Retorna únicamente el grupo configurado a las `10:00:00` (longitud 1). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-220
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-220** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_card_details()` – Calcula asientos libres y formatea el costo monetario en las tarjetas de información. |
+| **Precondiciones** | Mocks de instructores vacíos, conteo de ocupación en base de datos igual a 5, fecha fija, multidivisa activa y formateo de dinero a `"$100"`. |
+| **Datos de Entrada** | Un grupo con capacidad total de 10 asientos y precio de 100 USD. |
+| **Resultado Esperado** | Las propiedades del grupo devuelven `seats_left=5` y `price="$100"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-221
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-221** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_student_details()` – Obtiene datos del perfil de un estudiante adaptando las fechas de actividad a formato legible. |
+| **Precondiciones** | Mockear `frappe.db.get_value` para retornar campos estructurados de nombre, correo y última actividad (`"2026-01-01"`). |
+| **Datos de Entrada** | ID de usuario `"alex"`. |
+| **Resultado Esperado** | Devuelve un objeto donde el campo `last_active` se encuentra formateado como `"01 Jan 26"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-222
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-222** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `calculate_student_progress()` – Controla el progreso asignando cero si no hay registros vinculados. |
+| **Precondiciones** | Mockear `frappe.get_all` devolviendo lista vacía y mockear cálculos internos de curso y evaluaciones. |
+| **Datos de Entrada** | `batch="b1"`, objeto de detalles vacío `{}`. |
+| **Resultado Esperado** | La propiedad `.progress` de la estructura de entrada queda establecida en 0. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-223
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-223** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `calculate_student_progress()` – Calcula el promedio del progreso integral del alumno en base a cursos y evaluaciones. |
+| **Precondiciones** | Mockear retornos válidos en `frappe.get_all` para cursos/evaluaciones y simular cálculos base de progreso. |
+| **Datos de Entrada** | `batch="b1"`, detalles con `average_course_progress=100` y `average_assessments_progress=50`. |
+| **Resultado Esperado** | La propiedad `.progress` del objeto es calculada de forma ponderada dando como resultado `75.0`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-224
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-224** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `create_discussion_topic()` – Inserta y asocia un nuevo foro/tema de discusión a un recurso del sistema. |
+| **Precondiciones** | Mockear `frappe.new_doc` para retornar un objeto simulado compatible con operaciones de inserción. |
+| **Datos de Entrada** | `reference_doctype="DocType"`, `reference_docname="docname"`. |
+| **Resultado Esperado** | El método `.insert()` de la instancia del documento es invocado exactamente una vez. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-225
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-225** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_discussion_replies()` – Restringe el acceso a las respuestas de foros si el usuario no tiene permisos sobre el tema. |
+| **Precondiciones** | Mockear `frappe.db.get_value` con la referencia del tema y mockear `can_access_topic` devolviendo `False`. |
+| **Datos de Entrada** | ID del tema de discusión `"t1"`. |
+| **Resultado Esperado** | Se lanza una excepción de tipo `frappe.exceptions.ValidationError`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-226
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-226** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_lesson_creation_details()` – Obtiene datos contextuales (títulos de curso y lección) necesarios para construir lecciones. |
+| **Precondiciones** | Mockear la restricción de rol `frappe.only_for` y definir respuestas sucesivas simuladas para `frappe.db.get_value`. |
+| **Datos de Entrada** | `course="c1"`, número de capítulo `1`, número de lección `1`. |
+| **Resultado Esperado** | Retorna un diccionario con `"course_title"` establecido en `"Course"` y la lección con título `"L1"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-227
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-227** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `publish_notifications()` – Transmite notificaciones en tiempo real asíncronas dirigidas al usuario. |
+| **Precondiciones** | Mockear la utilidad de comunicación en tiempo real `frappe.publish_realtime`. |
+| **Datos de Entrada** | Estructura con destinatario `{"for_user": "u1"}`, nombre del método `"method"`. |
+| **Resultado Esperado** | Se llama a `publish_realtime` usando el evento `"publish_lms_notifications"`, el usuario `"u1"` y la bandera `after_commit=True`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-228
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-228** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_palette()` – Genera una gama consistente de colores basada en un identificador textual o nombre. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Nombre de usuario `"User Name"`. |
+| **Resultado Esperado** | Retorna una lista o estructura de colores cuya longitud es exactamente igual a 2. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-229
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-229** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_related_courses()` – Deniega la búsqueda de cursos relacionados a invitados si no está permitido explícitamente. |
+| **Precondiciones** | Mockear la utilidad `guest_access_allowed` para retornar `False`. |
+| **Datos de Entrada** | ID del curso base `"c1"`. |
+| **Resultado Esperado** | Retorna una lista completamente vacía `[]`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-230
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-230** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_related_courses()` – Recupera la colección de cursos vinculados si el acceso a invitados es afirmativo. |
+| **Precondiciones** | `guest_access_allowed` configurado en `True`. Mocks de `frappe.get_all` y de la función constructora `get_course_details`. |
+| **Datos de Entrada** | ID del curso base `"c1"`. |
+| **Resultado Esperado** | Retorna una lista con los elementos relacionados conteniendo las propiedades completas del curso hermano (`"c2"`). |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-231
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-231** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `persona_captured()` – Guarda permanentemente en el Single del sistema el indicador de registro de perfil completado. |
+| **Precondiciones** | Mockear el método de modificación de configuraciones únicas de Frappe `frappe.db.set_single_value`. |
+| **Datos de Entrada** | Sin parámetros directos. |
+| **Resultado Esperado** | Invoca a `set_single_value` para alterar el documento `"LMS Settings"`, fijando `"persona_captured"` con el valor `1`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-232
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-232** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_discussion_reply()` – Redirecciona la validación de permisos hacia los controles de acceso de cursos si el foro pertenece a una lección. |
+| **Precondiciones** | Mockear `frappe.db.get_value` indicando doctype `"Course Lesson"` y docname `"l1"`, junto con mock de `validate_course_access`. |
+| **Datos de Entrada** | Diccionario con estructura de tema `{"topic": "t1"}`, y el método `"m"`. |
+| **Resultado Esperado** | El método evaluador `validate_course_access` es llamado una vez con el ID de lección `"l1"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-233
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-233** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_discussion_reply()` – Redirecciona la validación hacia los controles de accesos de grupos si el foro pertenece a un batch. |
+| **Precondiciones** | Mockear `frappe.db.get_value` indicando doctype `"LMS Batch"` y docname `"batch1"`, junto con mock de `validate_batch_access`. |
+| **Datos de Entrada** | Diccionario con estructura de tema `{"topic": "t1"}`, y el método `"m"`. |
+| **Resultado Esperado** | El método evaluador `validate_batch_access` es llamado una vez con el ID de grupo `"batch1"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-UTILS-234
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-UTILS-234** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `sanitize_json()` – Sanea estructuras de datos complejas purificando strings que representen riesgos Cross-Site Scripting (XSS). |
+| **Precondiciones** | Mockear la función nativa `sanitize_html` para que devuelva un valor seguro estático (`"safe"`). |
+| **Datos de Entrada** | Casos en lote: Diccionario `{"a": 1}`, Lista `[1, 2]` y cadena insegura de inyección `"<script>"`. |
+| **Resultado Esperado** | Mantiene inalterados diccionarios y colecciones numéricas simples; transforma la cadena maliciosa en el string limpio `"safe"`. |
+| **Resultado Real** |  |
+| **Estado** | `POR EJECUTAR` |
+
+
+
