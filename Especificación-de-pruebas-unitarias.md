@@ -8,6 +8,8 @@
 
 - [LMS Assignment Submission](#LMS-Assignment-Submission)
 
+- [LMS-API](#LMS-API)
+
 - [Utils](#Utils)
 
 ---
