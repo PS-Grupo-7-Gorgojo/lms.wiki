@@ -15,7 +15,7 @@ Definir, clasificar y documentar exhaustivamente el catálogo completo de requis
 * **Desarrollar el modelado de interacción:** Diseñar diagramas de casos de uso estructurados por roles (Instructor, Estudiante y Administrador) que mapeen de forma fidedigna y directa el catálogo de requerimientos funcionales identificados.
 * **Establecer las bases para el Testware:** Proveer la materia prima técnica necesaria para estructurar el plan de pruebas unitarias, de integración y la matriz de trazabilidad del Sprint correspondiente.
 
-#3. Requisitos Funcionales del Sistema LMS
+# 3. Requisitos Funcionales del Sistema LMS
 
 ## Índice
 
