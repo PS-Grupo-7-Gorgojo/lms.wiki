@@ -4875,3 +4875,142 @@
 
 
 # LMS-API
+### UT-LMS-API-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-001** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_user_info()` – Manejo de sesión para usuarios no autenticados. |
+| **Precondiciones** | Entorno transaccional aislado. Sesión activa establecida como `"Guest"`. |
+| **Datos de Entrada** | Sin parámetros explícitos (depende de `frappe.session.user`). |
+| **Resultado Esperado** | La función debe interrumpir el flujo y retornar `None`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-LMS-API-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-002** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_user_info()` – Asignación de rol de estudiante. |
+| **Precondiciones** | Usuario de prueba autenticado en sesión sin roles de Instructor, Moderador ni Evaluador. |
+| **Datos de Entrada** | Sesión configurada con el email de `student1`. |
+| **Resultado Esperado** | El diccionario retornado debe asignar `is_student=True` y las demás banderas de rol en `False`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-LMS-API-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-003** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_translations()` – Ejecución general. |
+| **Precondiciones** | Sistema configurado con traducciones base. |
+| **Datos de Entrada** | Ejecución en dos contextos de sesión: usuario normal y `"Guest"`. |
+| **Resultado Esperado** | En ambos contextos, la función debe ejecutarse sin arrojar excepciones y retornar un diccionario (`dict`). |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-LMS-API-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-004** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `validate_billing_access()` – Estructura de respuesta de facturación. |
+| **Precondiciones** | Usuario estudiante autenticado. Registro de curso existente en la base de datos. |
+| **Datos de Entrada** | `billing_type="course"`, `name=self.course.name`. |
+| **Resultado Esperado** | Retornar un diccionario que contenga estrictamente las llaves `access`, `message`, `address` y `billing_field_meta`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-LMS-API-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-005** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_payment_field_meta()` – Recuperación de metadatos de campos. |
+| **Precondiciones** | DocType `"LMS Payment"` correctamente definido en el esquema. |
+| **Datos de Entrada** | Sin parámetros. |
+| **Resultado Esperado** | Retornar un diccionario de metadatos que incluya obligatoriamente las llaves `member` y `amount`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-LMS-API-006
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-006** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `verify_billing_access()` – Restricción para usuarios no autenticados. |
+| **Precondiciones** | Sesión activa configurada como `"Guest"`. |
+| **Datos de Entrada** | `doctype="LMS Course"`, `name="Cualquier Curso"`, `billing_type="course"`. |
+| **Resultado Esperado** | Retornar una tupla con `access=False` y el mensaje `"Please login to continue with payment."`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-LMS-API-007
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-007** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `verify_billing_access()` – Bloqueo de tipos de facturación alterados o inexistentes. |
+| **Precondiciones** | Usuario autenticado y curso válido. |
+| **Datos de Entrada** | `doctype="LMS Course"`, `name=self.course.name`, `billing_type="hacker_module"`. |
+| **Resultado Esperado** | Retornar una tupla con `access=False` y el mensaje `"Module is incorrect."`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-LMS-API-008
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-008** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_application_users()` – Manejo de entradas vacías. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Parámetros vacíos: lista `[]` y string JSON vacío `"[]"`. |
+| **Resultado Esperado** | Abortar la búsqueda tempranamente y retornar una lista vacía `[]` sin lanzar errores de base de datos. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-LMS-API-009
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-009** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `sanitize_job_filters()` – Limpieza y prevención de inyecciones de campos. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | `filters={"status":"Open","invalid_hacker_key":"Drop"}` y `or_filters={"job_title":"Dev","malicious_or":"Admin"}`. |
+| **Resultado Esperado** | Los diccionarios retornados deben conservar las llaves válidas (`status`, `job_title`) y eliminar completamente las llaves maliciosas. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+### UT-LMS-API-010
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-010** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `sanitize_job_filters()` – Permisos restrictivos para empleos cerrados. |
+| **Precondiciones** | Usuario autenticado sin rol de `"Moderator"`. |
+| **Datos de Entrada** | `filters={"status":"Closed"}`, `or_filters=None`. |
+| **Resultado Esperado** | El filtro resultante debe ser sobreescrito automáticamente inyectando la llave `owner` asociada al email del usuario actual en sesión. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
