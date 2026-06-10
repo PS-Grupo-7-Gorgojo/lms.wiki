@@ -11,7 +11,6 @@
     * [3.1.2. Análisis de valores límite (AVL)](#312-análisis-de-valores-límite-avl)
     * [3.1.3. Tablas de decisión](#313-tablas-de-decisión)
     * [3.1.4. Pruebas de transición de estados](#314-pruebas-de-transición-de-estados)
-    * [3.1.5. Pruebas de casos de uso](#315-pruebas-de-casos-de-uso)
 * [4. Casos de prueba](#4-casos-de-prueba)
   * [4.1. Estructura y formato de los casos de prueba](#41-estructura-y-formato-de-los-casos-de-prueba)
   * [4.2. Desarrollo de los casos de prueba](#42-desarrollo-de-los-casos-de-prueba)
@@ -56,7 +55,6 @@ Quedan excluidas de este documento y de esta fase de evaluación las pruebas de 
 #### 3.1.2. Análisis de valores límite (AVL)
 #### 3.1.3. Tablas de decisión
 #### 3.1.4. Pruebas de transición de estados
-#### 3.1.5. Pruebas de casos de uso
 
 ## 4. Casos de prueba
 ### 4.1. Estructura y formato de los casos de prueba
