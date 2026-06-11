@@ -4090,14 +4090,1256 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
 
 # RF-008 - Gestión de Assignments
 ## CPF-0023 - Creación de assignment
+
+### CPF-0023-P01: Creación de assignment con datos válidos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0023-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede crear un assignment con título, tipo de entrega, curso y enunciado válidos.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Assignment creado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Assignment creado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se completó el formulario con Title="Tarea 1", Submission Type="PDF", Course="Curso Python", Question="Explica las variables". Al guardar, el assignment apareció en el listado.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0023-P02: Validación de título vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0023-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el título es obligatorio.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El título es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El título es requerido"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó guardar el assignment con el campo Title vacío. El sistema mostró el mensaje de error y no permitió la creación.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0023-P03: Validación de título de 101 caracteres
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0023-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el título no puede exceder 100 caracteres.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Máximo 100 caracteres"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Máximo 100 caracteres"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se ingresó un título de 101 caracteres. El sistema mostró el error de longitud máxima y no guardó el assignment.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0023-P04: Validación de Submission Type vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0023-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el tipo de entrega es obligatorio.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El tipo de entrega es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El tipo de entrega es requerido"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó guardar el assignment sin seleccionar Submission Type. El sistema mostró el error correspondiente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0023-P05: Validación de Course no seleccionado
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0023-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se debe seleccionar un curso.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  <tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar un curso"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar un curso"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó guardar el assignment sin seleccionar un curso. El sistema mostró el error correspondiente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0023-P06: Validación de Question vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0023-P06</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el enunciado del assignment es obligatorio.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El enunciado es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El enunciado es requerido"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó guardar el assignment con el campo Question vacío. El sistema mostró el error de validación.
+    </td>
+  </tr>
+</table>
+
 ## CPF-0024 - Edición de assignment
+### CPF-0024-P01: Cambiar título del assignment
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0024-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede editar el título de un assignment existente.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Título actualizado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Título actualizado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se editó un assignment existente, se cambió el título de "Tarea 1" a "Tarea 1 revisada". Al guardar, el nuevo título se reflejó en el listado de assignments.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0024-P02: Cambiar Submission Type
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0024-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede modificar el tipo de entrega de un assignment.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Tipo de entrega actualizado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Tipo de entrega actualizado</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se editó un assignment cambiando Submission Type de "PDF" a "Text". Al guardar, el nuevo tipo de entrega se reflejó correctamente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0024-P03: Cambiar enunciado (Question)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0024-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede editar el enunciado (Question) de un assignment.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Enunciado actualizado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Enunciado actualizado</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se editó un assignment y se cambió el enunciado a un nuevo texto válido. Al guardar, el nuevo enunciado quedó registrado correctamente.
+    </td>
+  </tr>
+</table>
+
 ## CPF-0025 - Visualización de submissions de assignment
+### CPF-0025-P01: Ver submissions de assignment con entregas registradas
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0025-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al entrar a "Check Submissions" de un assignment con entregas registradas, se muestra una tabla con estudiantes, fechas y archivos.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Muestra tabla con lista de estudiantes, fechas, archivos</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Muestra tabla con lista de estudiantes, fechas, archivos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se accedió a "Check Submissions" de un assignment que ya tenía entregas realizadas por estudiantes. El sistema mostró una tabla con los nombres de los estudiantes, fechas de entrega y archivos adjuntos.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0025-P02: Ver submissions de assignment sin entregas
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0025-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al entrar a "Check Submissions" de un assignment sin entregas, se muestra un mensaje adecuado o tabla vacía.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Mensaje "No hay entregas" o tabla vacía</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Mensaje "No hay entregas" o tabla vacía</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se accedió a "Check Submissions" de un assignment sin entregas previas. El sistema mostró un mensaje informando que no hay entregas o presentó una tabla vacía.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0025-P03: Usuario sin permisos intenta acceder a submissions
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0025-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un usuario sin permisos (no instructor ni admin) no puede acceder a la vista de submissions de un assignment.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error de permisos o botón no visible</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error de permisos o botón no visible</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Un usuario con rol de estudiante intentó acceder a "Check Submissions" de un assignment. El sistema no mostró el botón de acceso o devolvió un mensaje de error de permisos.
+    </td>
+  </tr>
+</table>
+
+
+
 ## CPF-0026 - Eliminación de assignment
+### CPF-0026-P01: Eliminar assignment sin submissions (confirmar)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0026-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede eliminar un assignment que no tiene submissions, confirmando la acción.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Assignment eliminado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Assignment eliminado</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se seleccionó un assignment sin submissions, se hizo clic en "Eliminar" y se confirmó. El assignment desapareció del listado y no fue posible acceder a él.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0026-P02: Eliminar assignment con submissions (confirmar)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0026-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al eliminar un assignment con submissions, se muestra advertencia y tras confirmar se elimina el assignment y sus entregas.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Assignment eliminado (submissions también) o advertencia previa</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Assignment eliminado (submissions también) o advertencia previa</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó eliminar un assignment que tenía entregas registradas. El sistema mostró una advertencia indicando que las submissions también se eliminarían. Tras confirmar, el assignment y todas sus entregas desaparecieron.
+    </td>
+  </tr>
+</tr>
+
+<br>
+
+### CPF-0026-P03: Cancelar eliminación de assignment
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0026-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que cancelar la eliminación deja el assignment intacto.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Assignment permanece</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Assignment permanece</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó eliminar un assignment y se canceló en el diálogo de confirmación. El assignment continuó visible en el listado con todos sus datos originales.
+    </td>
+  </tr>
+</table>
 
 
 # RF-009 - Gestión de Programming Exercises
 ## CPF-0027: Creación de ejercicio de programación
+### CPF-0027-P01: Creación de ejercicio con datos válidos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0027-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede crear un ejercicio de programación con título, lenguaje, enunciado y al menos un caso de prueba válidos.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Ejercicio creado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Ejercicio creado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se completó el formulario con Title="Suma dos números", Language="Python", ProblemStatement="Escribe una función que sume...", y dos casos de prueba: (Input=1, Output=3) y (Input=0, Output=0). Al guardar, el ejercicio apareció en el listado.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0027-P02: Validación de título vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0027-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el título es obligatorio.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El título es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El título es requerido"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó guardar el ejercicio con el campo Title vacío. El sistema mostró el mensaje de error y no permitió la creación.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0027-P03: Validación de Language vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0027-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se debe seleccionar un lenguaje de programación.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar un lenguaje"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar un lenguaje"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó guardar el ejercicio sin seleccionar Language. El sistema mostró el error correspondiente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0027-P04: Validación de Problem Statement vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0027-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el enunciado del problema es obligatorio.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El enunciado es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El enunciado es requerido"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó guardar el ejercicio con Problem Statement vacío. El sistema mostró el error correspondiente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0027-P05: Validación de Test Cases sin filas
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </td>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0027-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se requiere al menos un caso de prueba.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Debe agregar al menos un caso de prueba"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Debe agregar al menos un caso de prueba"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó guardar el ejercicio sin agregar ningún caso de prueba (0 filas). El sistema mostró el error correspondiente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0027-P06: Validación de título de 101 caracteres
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0027-P06</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el título no puede exceder 100 caracteres.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Máximo 100 caracteres"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Máximo 100 caracteres"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se ingresó un título de 101 caracteres. El sistema mostró el error de longitud máxima.
+    </td>
+  </tr>
+</table>
+
+
 ## CPF-0028: Edición de ejercicio de programación
+### CPF-0028-P01: Cambiar título del ejercicio
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0028-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede editar el título de un ejercicio de programación existente.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Título actualizado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Título actualizado</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se editó un ejercicio existente, se cambió el título de "Suma dos números" a "Suma avanzada". Al guardar, el nuevo título se reflejó en el listado de ejercicios.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0028-P02: Agregar nuevo caso de prueba
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0028-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede agregar un nuevo caso de prueba (Input/Output) a un ejercicio existente.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Caso agregado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Caso agregado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se editó un ejercicio, se hizo clic en "Add Row" y se agregó un nuevo caso de prueba (Input=5, Output=7). Al guardar, el nuevo caso apareció en la lista de test cases.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0028-P03: Eliminar un caso de prueba existente
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0028-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede eliminar un caso de prueba existente de un ejercicio.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Caso removido de la lista</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Caso removido de la lista</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se editó un ejercicio que tenía varios casos de prueba, se eliminó uno de ellos (por ejemplo, el segundo caso) y se guardó. El caso eliminado ya no aparecía en la lista de test cases.
+    </td>
+  </tr>
+</table>
+
 ## CPF-0029: Eliminación de ejercicio de programación
+### CPF-0029-P01: Eliminar ejercicio sin submissions (confirmar)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0029-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede eliminar un ejercicio que no tiene submissions, confirmando la acción.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Ejercicio eliminado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Ejercicio eliminado</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se seleccionó un ejercicio sin submissions, se hizo clic en "Eliminar" y se confirmó. El ejercicio desapareció del listado y no fue posible acceder a él.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0029-P02: Eliminar ejercicio con submissions (confirmar tras advertencia)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0029-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al eliminar un ejercicio con submissions, se muestra una advertencia y tras confirmar se elimina el ejercicio y sus envíos.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Ejercicio y submissions eliminados</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Ejercicio y submissions eliminados</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó eliminar un ejercicio que tenía submissions. El sistema mostró una advertencia indicando que los envíos también se eliminarían. Tras confirmar, el ejercicio y todas sus submissions desaparecieron.
+    </td>
+  </tr>
+</table>
+
 ## CPF-0030 - Prueba del ejercicio
+### CPF-0030-P01: Código correcto (pasa todos los test cases)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0030-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un código que pasa todos los casos de prueba muestra todos los test cases como "Pass".</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Todos los test cases: verde "Pass"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Todos los test cases: verde "Pass"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se escribió en el editor un código que resuelve correctamente el problema (ej. suma dos números). Se hizo clic en "Test this Exercise". El sistema ejecutó los test cases y mostró todos con estado "Pass" en color verde.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0030-P02: Código que falla en un caso específico
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0030-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un código que falla en algún caso de prueba muestra "Fail" para ese caso y "Pass" para los demás.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Ese test case muestra "Fail", otros "Pass"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Ese test case muestra "Fail", otros "Pass"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se escribió un código que maneja correctamente la mayoría de los casos pero falla en uno específico (ej. retorna 5 para entrada (2,3) pero falla con (0,0)). Al hacer clic en "Test", los casos correctos mostraron "Pass" en verde y el caso fallido mostró "Fail" en rojo.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0030-P03: Código con error de sintaxis
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0030-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un código con error de sintaxis no ejecuta los test cases y muestra un mensaje de error.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Mensaje de error, no se ejecutan test cases</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Mensaje de error, no se ejecutan test cases</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se escribió un código con error de sintaxis intencional (ej. falta dos puntos al final de la función). Al hacer clic en "Test", el sistema mostró un mensaje de error de compilación/sintaxis y no ejecutó los test cases.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0030-P04: Editor vacío, hacer clic en "Test"
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0030-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al hacer clic en "Test" sin escribir código en el editor, se muestra un mensaje apropiado.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Mensaje: "Escribe código antes de probar"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Mensaje: "Escribe código antes de probar"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se dejó el editor de código vacío y se hizo clic en "Test this Exercise". El sistema mostró un mensaje informando que debe escribirse código antes de ejecutar la prueba.
+    </td>
+  </tr>
+</table>
+
 ## CPF-0031 - Visualización de submissions y ejecución de código
+### CPF-0031-P01: Ver submissions de ejercicio con al menos un envío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  <tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0031-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al acceder a "Check Submission" de un ejercicio con al menos un envío, se muestra una tabla con estudiante, fecha, estado y opción "Run".</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Muestra tabla con estudiante, fecha, estado, opción "Run"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Muestra tabla con estudiante, fecha, estado, opción "Run"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se accedió a "Check Submission" de un ejercicio que ya tenía al menos un envío realizado por un estudiante. El sistema mostró una tabla con los datos del estudiante, fecha del envío, estado (si aprobó o no) y un botón "Run" para ejecutar el código de ese envío.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0031-P02: Ejercicio sin submissions
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0031-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al acceder a "Check Submission" de un ejercicio sin envíos, se muestra un mensaje indicando que no hay submissions.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Mensaje "No hay submissions"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Mensaje "No hay submissions"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se accedió a "Check Submission" de un ejercicio que aún no tenía ningún envío. El sistema mostró un mensaje informativo: "No hay submissions registradas" o presentó una tabla vacía.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0031-P03: Ejecutar "Run" sobre un submission con código correcto
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0031-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al hacer clic en "Run" sobre un submission con código correcto se ejecuta el código y se muestran los resultados de los test cases (Pass/Fail).</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Se ejecuta código, muestra resultados de test cases (Pass/Fail)</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Se ejecuta código, muestra resultados de test cases (Pass/Fail)</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se accedió a la lista de submissions de un ejercicio, se localizó un envío con código correcto, se hizo clic en el botón "Run". El sistema ejecutó el código contra los test cases definidos y mostró los resultados: "Pass" para los casos correctos y "Fail" para los incorrectos (si los hubiera).
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0031-P04: Ejecutar "Run" sobre un submission con error de sintaxis
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0031-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al hacer clic en "Run" sobre un submission con error de sintaxis se muestra un mensaje de error y no se ejecutan los test cases.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Muestra mensaje de error (no ejecuta test cases)</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Muestra mensaje de error (no ejecuta test cases)</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se accedió a la lista de submissions, se seleccionó un envío que contenía un error de sintaxis (ej. falta un paréntesis), se hizo clic en "Run". El sistema detectó el error y mostró un mensaje descriptivo (ej. "SyntaxError: invalid syntax"), sin ejecutar los test cases.
+    </td>
+  </tr>
+</table>
