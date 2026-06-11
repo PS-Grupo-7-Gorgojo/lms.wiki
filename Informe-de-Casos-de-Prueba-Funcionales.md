@@ -1452,3 +1452,1046 @@ Se intentó guardar una lección con título de 141 caracteres. El sistema desac
   </tr>
 </table>
 
+# RF-003 - Gestión de Reseñas
+## CPF-0008: Creación de reseña (calificación con estrellas y comentario)
+### CPF-0008-P01: Crear reseña con rating y comentario válidos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0008-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede crear una reseña con rating 5 y comentario "Excelente curso".</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Reseña creada correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Reseña creada correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1662" height="536" alt="Captura de pantalla 2026-06-11 033049" src="https://github.com/user-attachments/assets/892a6e04-4719-409f-8ce7-da0a6b9704af" />
+<img width="1650" height="907" alt="image" src="https://github.com/user-attachments/assets/82d5fdc8-c6bf-4d4f-958f-1893087e8158" />
+
+
+      Un usuario enrolado al curso autenticado seleccionó un curso existente, asignó rating=5, escribió "Excelente curso" y envió la reseña. El sistema la guardó y apareció en la página del curso.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0008-P02: Validación de rating = 0
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0008-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el rating no puede ser 0.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El rating debe ser entre 1 y 5"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema prohibe reseñas de menos de media estrella/td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1646" height="326" alt="image" src="https://github.com/user-attachments/assets/42701254-5401-4a88-bbe3-f7dba9fe37ff" />
+
+      Se intentó enviar una reseña con rating=0. El sistema por defecto no permite marcar resultados menores que media estrella.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0008-P03: Validación de rating = 6
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0008-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el rating no puede ser 6.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El rating debe ser entre 1 y 5"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema por defecto no permite marcar resultados mayores que 5 estrellas.</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1657" height="306" alt="image" src="https://github.com/user-attachments/assets/56309fe9-e02d-4c4a-9d43-7ad1fca1cf03" />
+
+      Se intentó enviar una reseña con rating=6. El sistema por defecto no permite marcar resultados mayores que 5 estrellas.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0008-P04: Validación de rating decimal
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0008-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el rating debe ser un número entero (no decimal).</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El rating debe ser un número entero"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema permite ratings decimales, pero estan acotados a un dominio</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1652" height="378" alt="image" src="https://github.com/user-attachments/assets/400e26dc-0855-4bb2-a4ab-c65a7554a622" />
+
+      Se intentó enviar una reseña con rating=3.5 (valor decimal). El sistema acepto el valor, pero tiene un dominio limitado empezando de 0.5 con una amplitud de 0.5 hasta 5.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0008-P05: Validación de comentario largo (501 caracteres)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0008-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el comentario no puede exceder 500 caracteres.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El comentario no puede exceder 500 caracteres"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema no tiene una validacion del tamaño de entrada</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1648" height="808" alt="image" src="https://github.com/user-attachments/assets/c27a7ddc-1450-4b65-a319-8c9ad119c364" />
+      Se ingresó un comentario de 501 caracteres. El sistema no tiene una validación del tamaño de entrada.    </td>
+  </tr>
+</tr>
+
+<br>
+
+### CPF-0008-P06: Evitar reseña duplicada del mismo usuario para el mismo curso
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0008-P06</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un usuario no puede reseñar el mismo curso dos veces.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Ya has reseñado este curso"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Ya has reseñado este curso"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1643" height="628" alt="image" src="https://github.com/user-attachments/assets/73238b99-07df-4381-a68f-ad0cccfd0c47" />
+
+      Un usuario que ya había reseñado un curso intentó enviar una nueva reseña para el mismo curso. El sistema impidió la operación mostrando el mensaje de error.
+    </td>
+  </tr>
+</table>
+
+
+## CPF-0009: Edición de reseña (modificación de rating y review, y añadir respuesta)
+### CPF-0009-P01: Modificar rating y comentario
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0009-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede editar el rating y el comentario de una reseña existente.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Reseña actualizada correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">No se pueden actualizar las reseñas</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1651" height="386" alt="image" src="https://github.com/user-attachments/assets/f08d517b-e644-4ccc-94f3-79e497844463" />
+
+      El autor de la reseña editó el rating de 5 a 4 y el comentario de "Excelente curso" a "Bueno". Al guardar, el sistema arrojo un error de "El usuario ya ha hecho una reseña. No se puede editar.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0009-P02: Validación de comentario largo en edición
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0009-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que no se puede editar un comentario con más de 500 caracteres.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Máximo 500 caracteres"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">No hay error</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1641" height="572" alt="image" src="https://github.com/user-attachments/assets/b406d82a-806f-4cfb-ad0d-1337df9292ff" />
+
+      Se editó una reseña existente y se ingresó un comentario de 501 caracteres. El sistema no tiene un sistema de validación de longitud.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0009-P03: Añadir respuesta a una reseña
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0009-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede añadir una respuesta a una reseña (instructor o admin).</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Respuesta guardada y visible junto a la reseña</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Respuesta guardada y visible junto a la reseña</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1320" height="440" alt="image" src="https://github.com/user-attachments/assets/3adc409f-026d-4dfd-b4b3-d3f583c13979" />
+<img width="1242" height="616" alt="image" src="https://github.com/user-attachments/assets/281259af-1ff6-440d-9fc0-d4a83b3e240b" />
+
+      Un administrador accedió a la reseña de un estudiante, hizo clic en "Responder" y escribió "Gracias por tu comentario". La respuesta apareció debajo de la reseña original.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0009-P04: Editar reseña sin permisos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0009-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un usuario sin permisos (ni autor ni admin) no puede editar una reseña ajena.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">Regla de negocion inconsistente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error de permisos o botón de edición no visible</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error de regla de negocio inconsistente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1637" height="417" alt="image" src="https://github.com/user-attachments/assets/abc7ab8c-0602-4b77-8a70-fb8edd82b7b8" />
+
+      Un usuario distinto al autor de la reseña y sin rol de administrador intentó editar la reseña. El sistema devolvio otro tipo de error "El usuario ya ha reseñado este curso, o sea el sistema no deja editar reseñas.
+    </td>
+  </tr>
+</table>
+
+## CPF-0010 - Eliminación de reseña
+### CPF-0010-P01: Confirmar eliminación de reseña
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0010-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el autor o administrador puede eliminar una reseña confirmando la acción.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Reseña eliminada permanentemente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Reseña eliminada permanentemente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1631" height="631" alt="image" src="https://github.com/user-attachments/assets/9a1a1d56-477c-4a56-8e17-deaa112645cd" />
+<img width="1660" height="300" alt="image" src="https://github.com/user-attachments/assets/f0df25f0-b79b-4d21-ab2c-3950744d6a5f" />
+
+      El autor de la reseña o un administrador hizo clic en "Eliminar" y confirmó en el diálogo emergente. La reseña desapareció de la página del curso y no fue posible recuperarla.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0010-P02: Cancelar eliminación de reseña
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0010-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que cancelar la eliminación mantiene la reseña sin cambios.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Reseña permanece sin cambios</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Reseña permanece sin cambios</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1651" height="597" alt="image" src="https://github.com/user-attachments/assets/ae41a266-7572-4b99-a7dd-8156c71f8457" />
+<img width="1662" height="268" alt="image" src="https://github.com/user-attachments/assets/427e5e90-fb3e-4659-b281-ff40909b2a42" />
+
+      Se intentó eliminar una reseña pero se canceló en el diálogo de confirmación. La reseña continuó visible en la página del curso con todos sus datos originales.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0010-P03: Eliminar reseña sin permisos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0010-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un usuario sin permisos (ni autor ni admin) no puede eliminar una reseña ajena.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;>Regla de negocio inconsistente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error de permisos o botón de eliminar no visible</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema denuevo presenta el mismo error de "El usuario ya ha reseñado este curso.</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1651" height="598" alt="image" src="https://github.com/user-attachments/assets/388346e0-d710-4592-9bc3-324778e6b556" />
+
+      Un usuario diferente al autor de la reseña y sin rol de administrador intentó eliminar la reseña. El sistema denuevo presenta el mismo error de "El usuario ya ha reseñado este curso.
+    </td>
+  </tr>
+</table>
+
+
+# RF-004 - Gestión de Batches
+## CPF-0011 - Creación de batch (cohorte o grupo de curso)
+### CPF-0011-P01: Creación de batch con datos válidos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0011-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede crear un batch con todos los campos válidos: título, fechas, cupo, cursos y medio online.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Batch creado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Batch creado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="572" height="797" alt="image" src="https://github.com/user-attachments/assets/520d2910-df06-4188-92e8-c2300755f477" />
+<img width="1266" height="847" alt="image" src="https://github.com/user-attachments/assets/cbeb0684-fe59-4323-b0db-ddb3d5d4fbe1" />
+
+      Se completó el formulario de creación con title="Batch Python", start_date=2025-01-01, end_date=2025-01-31, seat_count=30, courses=[curso1], medium="Online". Al guardar, el batch apareció en el listado de batches.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0011-P02: Validación de título vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0011-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que no se puede crear un batch con el título vacío.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El título es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El título es requerido"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1602" height="492" alt="image" src="https://github.com/user-attachments/assets/d1cf2548-e748-478f-8477-28d342416a61" />
+
+      Se intentó guardar el batch con el campo title vacío. El sistema mostró el mensaje de error y no permitió la creación.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0011-P03: Validación de fechas (start_date > end_date)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0011-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que la fecha de inicio debe ser anterior o igual a la fecha de fin.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "La fecha de inicio debe ser anterior a la fecha de fin"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "La fecha de inicio debe ser anterior a la fecha de fin"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1595" height="505" alt="image" src="https://github.com/user-attachments/assets/6f6cd261-98bd-4f11-8cef-aeff6b1bea2f" />
+
+      Se ingresó unas fechas de prueba (inicio posterior a fin). El sistema mostró el error de validación de fechas.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0011-P04: Validación de seat_count = 0
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0011-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el cupo (seat_count) debe ser al menos 1.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">El sistema no valida la regla de negocio, un batch debe tener al menos 1 cupo</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El cupo debe ser al menos 1"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema permite que los cupos puedan ser de 0</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1617" height="901" alt="image" src="https://github.com/user-attachments/assets/6ebbed69-2dea-405d-80db-75498cb9b7c1" />
+
+      Se intentó guardar el batch con seat_count=0. El sistema no mostró el error de validación y permitió la creación.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0011-P05: Auto-inscripción con cupo lleno
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0011-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que cuando el batch está lleno (cupo = inscritos), la auto-inscripción no está disponible y se muestra advertencia.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Auto-inscripción no disponible, warning cupo lleno</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Auto-inscripción no disponible, warning cupo lleno</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1607" height="698" alt="image" src="https://github.com/user-attachments/assets/932cedd7-c0bc-4552-9e8c-d28549e18e0b" />
+
+      Se configuró un batch con seat_count=1, allow_self_enrollment=true, y ya había un estudiante inscrito (enrolled_count=1). En la página pública, el botón de auto-inscripción apareció deshabilitado con el mensaje "Cupo lleno".
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0011-P06: Batch no publicado no visible para auto-inscripción
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  <tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0011-P06</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que si published=false, el batch no es visible para auto-inscripción aunque allow_self_enrollment=true.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Batch no visible para auto-inscripción, aunque allow_self_enrollment=true</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Batch no visible para auto-inscripción, aunque allow_self_enrollment=true</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1595" height="592" alt="image" src="https://github.com/user-attachments/assets/1c9a1a2e-368d-476e-8efc-6ff9cfdf7153" />
+
+      Se creó un batch con published=false, allow_self_enrollment=true. En la vista pública del curso asociado, el batch no aparecía como opción de inscripción. Al cambiar published=true, sí apareció.
+    </td>
+  </tr>
+</table>
+
+## CPF-0012 - Edición de batch
+### CPF-0012-P01: Editar título de batch
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0012-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede editar el título de un batch existente.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Título actualizado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Título actualizado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1625" height="903" alt="image" src="https://github.com/user-attachments/assets/ed57d19b-4511-4d60-ac11-80af1b117a87" />
+
+      Se editó un batch existente cambiando el título de "Batch Python" a "Batch Python Avanzado". Al guardar, el nuevo título se reflejó en el listado de batches.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0012-P02: Reducir cupo por debajo del número de inscritos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0012-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que no se puede reducir el cupo por debajo del número de inscritos actuales (o se muestra advertencia).</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El nuevo cupo no puede ser menor al número de inscritos actuales" o permitir con advertencia</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El nuevo cupo no puede ser menor al número de inscritos actuales" o permitir con advertencia</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1581" height="702" alt="image" src="https://github.com/user-attachments/assets/ae61837d-5f7c-45b0-9e43-7b29efb8e38d" />
+
+      Se editó un batch con seat_count=3 y enrolled_count=2. Se intentó reducir seat_count a 1. El sistema mostró un mensaje de error.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0012-P03: Cambiar fecha de inicio sin conflictos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0012-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede cambiar la fecha de inicio a otra fecha válida (posterior o anterior sin conflictos).</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Fecha actualizada correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Fecha actualizada correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1620" height="895" alt="image" src="https://github.com/user-attachments/assets/ac54b9c3-4dc8-4553-a3c8-3f0e433e9da1" />
+
+      Se editó un batch cambiando start_date de 2025-01-01 a 2025-01-15 (manteniendo end_date posterior). El sistema aceptó el cambio y la nueva fecha quedó registrada.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0012-P04: Agregar nuevo curso a la lista de cursos del batch
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0012-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede asociar un nuevo curso a un batch existente.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Curso asociado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Curso asociado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1620" height="907" alt="image" src="https://github.com/user-attachments/assets/48874b42-4a49-4b20-8ed3-5d2cd11e9857" />
+
+      Se editó un batch existente, se agregó un nuevo curso a la lista de cursos (previamente no asociado). Al guardar, el curso apareció en la lista de cursos del batch.
+    </td>
+  </tr>
+<table>
+
+## CPF-0013 - Eliminación de batch
+### CPF-0013-P01: Eliminar batch sin enrollments, confirmar
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0013-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede eliminar un batch que no tiene enrollments asociados, confirmando la acción.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Batch eliminado permanentemente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Batch eliminado permanentemente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1616" height="693" alt="image" src="https://github.com/user-attachments/assets/0221e92e-587e-4f65-b87e-2730e24814ff" />
+<img width="1626" height="532" alt="image" src="https://github.com/user-attachments/assets/6c87c9fc-6756-4998-9303-23002dc110be" />
+<img width="1607" height="352" alt="image" src="https://github.com/user-attachments/assets/ec4e3ff0-62cb-4504-9bc9-aec7e010d2cd" />
+
+      Se seleccionó un batch sin enrollments, se hizo clic en "Eliminar" y se confirmó en el diálogo emergente. El batch desapareció del listado y no fue posible encontrarlo en búsquedas posteriores.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0013-P02: Cancelar eliminación de batch
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0013-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que cancelar la eliminación deja el batch intacto.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Batch permanece sin cambios</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Batch permanece sin cambios</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1612" height="590" alt="image" src="https://github.com/user-attachments/assets/bb4dcc60-b4ec-4299-b9ba-84c83d7f0333" />
+<img width="1648" height="297" alt="image" src="https://github.com/user-attachments/assets/6a05cd14-efb7-45ee-b720-0d1e6e7fd421" />
+
+      Se intentó eliminar un batch pero se canceló en el diálogo de confirmación. El batch continuó visible en el listado con todos sus datos originales.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0013-P03: Eliminar batch con enrollments activos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0013-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que no se puede eliminar un batch con enrollments activos sin una advertencia o bloqueo.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Bloquear o mostrar advertencia "Hay inscripciones activas, ¿desea eliminarlas también?"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Bloquear o mostrar advertencia "Hay inscripciones activas, ¿desea eliminarlas también?"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1637" height="702" alt="image" src="https://github.com/user-attachments/assets/4463baa1-7aa2-4b2c-9a8e-e5afe830befa" />
+<img width="1621" height="506" alt="image" src="https://github.com/user-attachments/assets/dc888ace-006f-47e0-a90a-5cf605865b7a" />
+
+      Se intentó eliminar un batch que tenía estudiantes inscritos (enrollments activos). El sistema mostró un mensaje de advertencia indicando la existencia de inscripciones activas.
+    </td>
+  </tr>
+</table>
+
+# RF-005 - Gestión de Enrollments de Batch
+## CPF-0014: Creación de enrollment de batch (inscripción de un miembro a un batch)
+## CPF-0015 - Edición de enrollment de batch
+## CPF-0016 - Eliminación de enrollment de batch
+# RF-006 - Gestión de Feedback de Batch
+## CPF-0017: Creación de feedback de batch (calificación con 5 estrellas para contenido e instructores)
+## CPF-0018: Edición de feedback de batch
+## CPF-0019: Eliminación de feedback de batch
+# RF-007 - Gestión de Quizzes
+## CPF-0020: Creación de quiz y configuración de opciones
+## CPF-0021: Gestión de preguntas del quiz (adición, edición, reutilización)
+## CPF-0022: Visualización de submissions y edición/eliminación de quiz
+# RF-008 - Gestión de Assignments
+## CPF-0023 - Creación de assignment
+## CPF-0024 - Edición de assignment
+## CPF-0025 - Visualización de submissions de assignment
+## CPF-0026 - Eliminación de assignment
+# RF-009 - Gestión de Programming Exercises
+## CPF-0027: Creación de ejercicio de programación
+## CPF-0028: Edición de ejercicio de programación
+## CPF-0029: Eliminación de ejercicio de programación
+## CPF-0030 - Prueba del ejercicio
+## CPF-0031 - Visualización de submissions y ejecución de código
