@@ -132,7 +132,7 @@ El orden está definido por dependencias reales. Por ejemplo: no hay matrícula 
 
 ## 6. CRITERIOS DE ENTRADA Y SALIDA
 
-### 6.1 Entry Criteria (qué debe pasar para empezar)
+### 6.1 Criterios de Entrada
 
 - [ ] Entorno de pruebas levantado (MariaDB + Redis + bench)
 - [ ] App `frappe/payments` instalada en el site
@@ -140,7 +140,7 @@ El orden está definido por dependencias reales. Por ejemplo: no hay matrícula 
 - [ ] Pruebas unitarias de módulos individuales pasadas [al menos 85% de cobertura]
 - [ ] Casos de prueba priorizados aprobados por Test Lead
 
-### 6.2 Exit Criteria (qué define que terminamos)
+### 6.2 Criterios de Salida
 
 - [ ] 100% de los casos de prueba críticos (P0) ejecutados y aprobados
 - [ ] ≥ 90% de los casos de prueba de alta prioridad (P1) ejecutados y aprobados
@@ -148,7 +148,7 @@ El orden está definido por dependencias reales. Por ejemplo: no hay matrícula 
 - [ ] Sin defectos bloqueantes abiertos (severidad crítica o alta)
 - [ ] Reporte final entregado al Docente
 
-### 6.3 Stopping Criteria (cuándo pausamos)
+### 6.3 Criterios de Pausa
 
 - [ ] Fallo crítico en el entorno de pruebas (DB caída, Redis inconsistente)
 - [ ] Defecto bloqueante que impide continuar con el orden definido
