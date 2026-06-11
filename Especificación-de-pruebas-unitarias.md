@@ -5484,6 +5484,272 @@
 | **Resultado Real** | Superó la comprobación de existencia del curso transaccional y completó las aserciones de guardado en el Mock con éxito. |
 | **Estado** | `PASSED` |
 
+### UT-LMS-API-035
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-035** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `extract_package()` – Descompresión segura y validación de rutas SCORM (Zip Slip). |
+| **Precondiciones** | Simulación del método `get_full_path` de un archivo físico y control del método `os.path.realpath`. |
+| **Datos de Entrada** | Paquete simulado con estructura de archivo normal y un escenario alterno con ruta maliciosa (`../`). |
+| **Resultado Esperado** | Flujo dual: retornar la ruta de extracción si el archivo es limpio. Lanzar una excepción si el nombre del curso o capítulo intenta escalar directorios fuera de `public/scorm`. |
+| **Resultado Real** | El test validó exitosamente la aprobación del archivo seguro y el bloqueo inmediato ante el intento de inyección de rutas. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-036
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-036** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `check_for_malicious_code()` – Escaneo de patrones sospechosos en archivos estáticos. |
+| **Precondiciones** | Mockear el lector de archivos comprimidos `zipfile.ZipFile` y su método interno de lectura `.read()`. |
+| **Datos de Entrada** | Un archivo `.html` limpio y un segundo escenario con una etiqueta `<script>` apuntando a un dominio externo `http://evil.com`. |
+| **Resultado Esperado** | Pasar sin advertencias ante código estándar y lanzar una excepción explícita indicando el patrón sospechoso al detectar llamadas externas. |
+| **Resultado Real** | El interceptor aisló ambos casos de uso, gatillando el error de seguridad exactamente en la línea con código malicioso. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-037
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-037** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_manifest_file()` – Localización del archivo de manifiesto SCORM. |
+| **Precondiciones** | Simulación del explorador de directorios del sistema operativo `os.walk`. |
+| **Datos de Entrada** | Estructura de carpetas simulada conteniendo el archivo `imsmanifest.xml`. |
+| **Resultado Esperado** | Recorrer el árbol de directorios y concatenar la ruta exacta en cuanto se encuentre el archivo clave de SCORM. |
+| **Resultado Real** | Devolvió la ruta absoluta esperada de forma inmediata al mapear el arreglo simulado. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-038
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-038** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_launch_file()` – Extracción del archivo de inicio desde el DOM XML. |
+| **Precondiciones** | Parchear `parseString` para emular el árbol XML y mockear la función global `get_manifest_file`. |
+| **Datos de Entrada** | Ruta de un manifiesto válido y un nodo XML simulado con el atributo `adlcp:scormtype` configurado como `"sco"`. |
+| **Resultado Esperado** | Leer el XML, parsear sus etiquetas, extraer el atributo `href` correspondiente al SCO y retornar la ruta completa del archivo de lanzamiento. |
+| **Resultado Real** | Localizó el atributo en el DOM simulado y armó la ruta de ejecución sin necesidad de leer archivos físicos del disco. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-039
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-039** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `add_lesson()` – Creación simultánea de lección y su referencia de índice. |
+| **Precondiciones** | Mockear el generador de documentos `frappe.new_doc`. |
+| **Datos de Entrada** | `title="Title"`, `chapter="Chap"`, `course="Course"`, `idx=1`. |
+| **Resultado Esperado** | Inicializar dos entidades independientes (`Course Lesson` y `Lesson Reference`), asignarles sus metadatos correlativos y llamar al método `.insert()` exactamente dos veces. |
+| **Resultado Real** | Se comprobaron las dos inserciones en base de datos con los parámetros ordenados correctamente. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-040
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-040** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `delete_scorm_package()` – Borrado físico del directorio SCORM. |
+| **Precondiciones** | Parchear las funciones del sistema operativo `os.path.exists` y `shutil.rmtree`. |
+| **Datos de Entrada** | Ruta relativa de un paquete existente (`/scorm1`). |
+| **Resultado Esperado** | Traducir la ruta relativa a una ruta física del sitio y mandar la orden de eliminación recursiva forzada si el directorio existe. |
+| **Resultado Real** | Invocó exitosamente la remoción del directorio en la ruta mapeada por el mock. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-041
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-041** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `mark_lesson_progress()` – Registro intermedio de avance de lecciones. |
+| **Precondiciones** | Mockear `frappe.get_value` con respuestas en cadena secuenciales (`side_effect`). |
+| **Datos de Entrada** | `course="Course 1"`, `chapter_number=1`, `lesson_number=1`. |
+| **Resultado Esperado** | Buscar primero el ID del capítulo, luego el de la lección usando los índices numéricos, y finalmente invocar la rutina de persistencia `save_progress`. |
+| **Resultado Real** | Resolvió los nombres de los documentos intermedios y ejecutó la llamada de progreso con los IDs correctos. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-042
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-042** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_heatmap_data()` – Control de acceso para métricas del mapa de calor. |
+| **Precondiciones** | Simulación de roles mediante mocks de funciones de verificación de seguridad de Frappe. |
+| **Datos de Entrada** | Nombre de usuario estándar y administrador. |
+| **Resultado Esperado** | Lanzar un `PermissionError` si el usuario no posee roles de instructor, moderador o evaluador. Permitir el paso y retornar el diccionario estructurado si cumple con al menos uno. |
+| **Resultado Real** | Validó la barrera de seguridad arrojando el error ante usuarios comunes y estructurando los datos ante roles autorizados. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-043
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-043** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `calculate_date_ranges()` – Algoritmo de cálculo de rangos de fechas para cronogramas. |
+| **Precondiciones** | Fijar el retorno de la fecha actual y mockear los formateadores y operaciones de días de Frappe. |
+| **Datos de Entrada** | `base_days=10`. |
+| **Resultado Esperado** | Calcular el desplazamiento hacia atrás, determinar el día de la semana numérico y retornar una tupla exacta con 4 elementos (fechas límites, días totales y arreglo de días). |
+| **Resultado Real** | Procesó las operaciones matemáticas de tiempo y retornó el set de datos completo de manera consistente. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-044
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-044** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Métodos:** `initialize_date_count()` y `count_dates()` – Acumulador de actividad diaria. |
+| **Precondiciones** | Parchear el formateador de fechas para independizarlo del huso horario local. |
+| **Datos de Entrada** | Lista de fechas y una entrada simulada de actividad creada en un día específico. |
+| **Resultado Esperado** | Inicializar el mapa con valores en `0`. Al procesar las actividades, identificar la fecha del registro e incrementar el contador correspondiente en `+1`. |
+| **Resultado Real** | Estructuró el diccionario base y mapeó el incremento de la actividad en la fecha correcta de forma exacta. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-045
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-045** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_week_difference()` – Cálculo entero de semanas transcurridas. |
+| **Precondiciones** | Mockear la función utilitaria de diferencia de días `date_diff` de Frappe. |
+| **Datos de Entrada** | `start_date="start"`, `current_date="end"` (con un retorno simulado de 14 días de diferencia). |
+| **Resultado Esperado** | Realizar la división entera (`// 7`) del resultado de días y devolver la cantidad exacta de semanas (en este caso, `2`). |
+| **Resultado Real** | Ejecutó la división aritmética de forma correcta devolviendo el entero esperado. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-046
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-046** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `is_mention()` – Discriminación de tipos de notificaciones por mención. |
+| **Precondiciones** | Uso de objetos de datos ligeros (`frappe._dict`). |
+| **Datos de Entrada** | Diccionarios con tipo `"Mention"`, asuntos con la frase `"mentioned you"` y asuntos comunes. |
+| **Resultado Esperado** | Retornar `True` si el tipo es explícito o si el texto del asunto contiene la cadena clave (sin importar mayúsculas). De lo contrario, retornar `False`. |
+| **Resultado Real** | Validó correctamente las tres variantes de entrada, identificando las menciones con precisión. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-047
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-047** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `update_user_details()` – Enlace dinámico de perfiles a notificaciones. |
+| **Precondiciones** | Parchear la consulta a base de datos `frappe.db.get_value` para datos de usuarios. |
+| **Datos de Entrada** | Notificaciones con detalles de instructores presentes y notificaciones estándar de alerta de sistema. |
+| **Resultado Esperado** | Si hay instructores documentados y no es una mención, heredar ese perfil. Si no, buscar la información de nombre e imagen del emisor en la tabla `User`. |
+| **Resultado Real** | El sistema resolvió ambas bifurcaciones inyectando la llave `from_user_details` con el formato correspondiente. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-048
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-048** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_notifications()` – Extracción y enriquecimiento del log de alertas. |
+| **Precondiciones** | Forzar el contexto del usuario en sesión y simular el llamado masivo a la tabla `Notification Log`. |
+| **Datos de Entrada** | Contexto de filtros opcionales del sistema. |
+| **Resultado Esperado** | Recuperar los registros ordenados por creación, pasarlos secuencialmente por los transformadores de usuario y documento, y retornar la lista resultante. |
+| **Resultado Real** | Recopiló el listado simulado y completó el ciclo de enriquecimiento de campos sin contratiempos. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-049
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-049** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `update_document_details()` – Inyección de metadatos del documento origen en alertas. |
+| **Precondiciones** | Mockear la función externa `get_instructors` y la lectura selectiva de la base de datos. |
+| **Datos de Entrada** | Diccionarios con `document_type` igual a `"LMS Course"` y `"LMS Batch"`. |
+| **Resultado Esperado** | Extraer las columnas específicas de la tabla correspondiente según el tipo de documento, adjuntar la lista de instructores y guardarlo en la clave `document_details`. |
+| **Resultado Real** | Procesó correctamente ambas ramas del condicional `if/elif`, poblando la estructura final de manera íntegra. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-050
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-050** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_lms_settings()` – Recuperación optimizada de parámetros globales. |
+| **Precondiciones** | Parchear la lectura de la memoria caché del framework `frappe.get_cached_value`. |
+| **Datos de Entrada** | Ninguno. |
+| **Resultado Esperado** | Iterar por el arreglo seguro de campos permitidos de configuración, leerlos de la caché y devolver un objeto mapeado completo para consumo público. |
+| **Resultado Real** | Estructuró el objeto de retorno recuperando cada uno de los valores definidos en la lista blanca de la API. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-051
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-051** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `cancel_evaluation()` – Flujo de cancelación segura de solicitudes de certificación. |
+| **Precondiciones** | Simular objetos de fecha complejos de Frappe y mockear borrados físicos con `ignore_permissions`. |
+| **Datos de Entrada** | Diccionario de evaluación con nombres de miembros cruzados y coincidentes. |
+| **Resultado Esperado** | Validar la identidad del solicitante. Si pasa, actualizar el estado a `"Cancelled"`, iterar los eventos vinculados del participante y purgar en cascada el evento, sus integrantes y las comunicaciones asociadas. |
+| **Resultado Real** | Detonó los bloqueos de seguridad ante usuarios ajenos y ejecutó las 3 llamadas de eliminación física al cumplir las condiciones. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-052
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-052** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_certification_details()` – Verificación del estado de titulación del alumno. |
+| **Precondiciones** | Simular existencias en base de datos y encadenar retornos en `frappe.db.get_value`. |
+| **Datos de Entrada** | `course="Course 1"`. |
+| **Resultado Esperado** | Consultar si existe una matrícula activa; de ser así, recuperar los datos de compra, el estado de pago del certificado del curso y el registro físico de la plantilla emitida para consolidarlos en un JSON. |
+| **Resultado Real** | Agrupó las tres consultas de base de datos de manera limpia, devolviendo la matriz de estados del alumno de forma correcta. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-053
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-053** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `save_role()` – Altas, bajas y delegación de roles administrativos. |
+| **Precondiciones** | Reemplazar la constante global `LMS_ROLES` mediante un parche y simular el método `save_evaluator_role`. |
+| **Datos de Entrada** | Peticiones con roles inexistentes, rol de evaluador y asignaciones/remociones binarias (`value=1` o `0`). |
+| **Resultado Esperado** | Bloquear roles externos al alcance del LMS. Desviar al helper si es Evaluador. Si `value=1`, inicializar e insertar el DocType `Has Role`. Si es `0`, llamar a `frappe.db.delete` y limpiar la caché del usuario. |
+| **Resultado Real** | Validó de forma correcta cada una de las bifurcaciones de control, confirmando las llamadas de inserción, borrado y vaciado de memoria caché del framework. |
+| **Estado** | `PASSED` |
+
 # LMS-Batch
 
 ## UT-LMS-BATCH-001
