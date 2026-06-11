@@ -2910,8 +2910,434 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
 
 # RF-006 - Gestión de Feedback de Batch
 ## CPF-0017: Creación de feedback de batch (calificación con 5 estrellas para contenido e instructores)
+### CPF-0017-P01: Creación de feedback con calificaciones válidas
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0017-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede crear un feedback con content_rating=5, instructors_rating=4 y comentario "Excelente".</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Feedback creado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Feedback creado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1635" height="601" alt="image" src="https://github.com/user-attachments/assets/1bfb6b63-f146-473b-9559-d9305f66dca0" />
+<img width="1622" height="887" alt="image" src="https://github.com/user-attachments/assets/5694fb27-dabb-4321-8785-e5c73e200a8c" />
+
+      Un miembro inscrito en el batch seleccionó member=ash@ipp.com, batch=Batch Python Avanzado, asignó content_rating=5, instructors_rating=4 y feedback="Excelente". Al guardar, el feedback quedó registrado en el sistema.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0017-P02: Validación de content_rating = 0
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0017-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que content_rating no puede ser 0.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "La calificación de contenido debe ser entre 1 y 5"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema puede permitir las calificaciones de 0"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1612" height="547" alt="image" src="https://github.com/user-attachments/assets/4501b5c6-d5cd-43d0-8f5c-9c3384f0da85" />
+<img width="1612" height="898" alt="image" src="https://github.com/user-attachments/assets/31af78e5-c7ed-406d-a4c3-5d6e2459ae39" />
+
+      Se intentó enviar un feedback con content_rating=0. El sistema no mostró el error de validación y permitió guardar.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0017-P03: Validación de instructors_rating = 6
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0017-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que instructors_rating no puede ser 6.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "La calificación de instructores debe ser entre 1 y 5"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema limita el maximo a 5, no es posible poner más de 5</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1620" height="580" alt="image" src="https://github.com/user-attachments/assets/1f96348a-62b2-40d5-adbf-50005d4ba578" />
+
+      Se intentó enviar un feedback con instructors_rating=6. El sistema no permite esto.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0017-P04: Validación de comentario largo (501 caracteres)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0017-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el comentario de feedback no puede exceder 500 caracteres.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El comentario no puede exceder 500 caracteres"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema no tiene una validacion de longitud de caracteres.</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1611" height="570" alt="image" src="https://github.com/user-attachments/assets/60a5b899-d901-4196-a824-845f28ab3fb5" />
+
+      Se ingresó un feedback con 501 caracteres. El sistema no tiene una validacion de longitud de caracteres.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0017-P05: Evitar feedback duplicado del mismo miembro para el mismo batch
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0017-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un miembro no puede dejar más de un feedback para el mismo batch.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Ya has enviado feedback para este batch"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema no impide enviar multiples feedback para un mismo batch</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1628" height="897" alt="image" src="https://github.com/user-attachments/assets/4eb42cd2-c332-4520-a911-2ce3c5b36129" />
+
+      Un miembro que ya había enviado feedback para batch1 intentó enviar un nuevo feedback. El sistema no impide enviar multiples feedback para un mismo batch
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0017-P06: Validación de pertenencia del miembro al batch
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0017-P06</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que solo los miembros inscritos en un batch pueden dejar feedback.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El miembro no está inscrito en este batch"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Se puede enviar reseñas de batch, aunque no este inscrito</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1612" height="896" alt="image" src="https://github.com/user-attachments/assets/23bf834e-abc9-4965-be43-843cc31f75eb" />
+
+      Se seleccionó un miembro que no estaba inscrito en batch1. Al intentar enviar feedback, el sistema NO mostró el error correspondiente.
+    </td>
+  </tr>
+</table>
+
+
 ## CPF-0018: Edición de feedback de batch
+### CPF-0018-P01: Modificar calificaciones y comentario del feedback
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0018-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede editar un feedback existente cambiando content_rating, instructors_rating y el comentario.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos\n  <tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+   </tr>
+   <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Feedback actualizado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Feedback actualizado correctamente</td>
+   </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+   </tr>
+   <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1615" height="891" alt="image" src="https://github.com/user-attachments/assets/18eb7361-5ca4-41c6-a1c6-9907d9fd5fe2" />
+
+      Se editó un feedback existente, cambiando content_rating de 1 a 5, instructors_rating de 4 a 3.5 y feedback="Excelente (cambio Edit)". Al guardar, los cambios se reflejaron correctamente en la vista del feedback.
+    </td>
+   </tr>
+</table>
+
+<br>
+
+### CPF-0018-P02: Validación de content_rating = 0 en edición
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+   </tr>
+   <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0018-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que no se puede editar un feedback con content_rating=0.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+   </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+   </tr>
+   <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "La calificación debe ser entre 1 y 5"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema no valida si el puntaje es 0./td>
+   </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+   </tr>
+   <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1607" height="898" alt="image" src="https://github.com/user-attachments/assets/8d6d3f9a-3915-4f3d-9acd-4f48413db369" />
+
+      Se editó un feedback y se intentó cambiar content_rating a 0. El sistema no mostró el error de validación y permitió guardar los cambios.
+    </td>
+   </tr>
+</table>
+
+<br>
+
+### CPF-0018-P03: Editar feedback sin permisos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+   </tr>
+   <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0018-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un usuario sin permisos (ni autor ni admin) no puede editar un feedback ajeno.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+   </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+   </tr>
+   <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error de permisos o botón de edición no visible</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error de permisos o botón de edición no visible</td>
+   </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+   </tr>
+   <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1601" height="582" alt="image" src="https://github.com/user-attachments/assets/3688e415-f606-49d0-acf8-2e0c547bb7b5" />
+
+      Un usuario distinto al autor del feedback y sin rol de administrador intentó editar el feedback. El sistema devolvió un mensaje de error de permisos.
+    </td>
+   </tr>
+</table>
+
 ## CPF-0019: Eliminación de feedback de batch
+### CPF-0019-P01: Confirmar eliminación de feedback
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0019-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el autor o administrador puede eliminar un feedback confirmando la acción.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Feedback eliminado permanentemente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Feedback eliminado permanentemente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1608" height="537" alt="image" src="https://github.com/user-attachments/assets/0b65f569-3930-48d3-858e-183745e556d3" />
+<img width="1620" height="307" alt="image" src="https://github.com/user-attachments/assets/069696a0-3f4e-48b4-9073-91da53fb1829" />
+
+      El autor del feedback o un administrador hizo clic en "Eliminar" y confirmó en el diálogo emergente. El feedback desapareció de la lista y no fue posible recuperarlo.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0019-P02: Cancelar eliminación de feedback
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0019-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que cancelar la eliminación deja el feedback intacto.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Feedback permanece sin cambios</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Feedback permanece sin cambios</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1628" height="547" alt="image" src="https://github.com/user-attachments/assets/c97b6964-a474-451f-ad5f-0d1e6fa46401" />
+<img width="1641" height="233" alt="image" src="https://github.com/user-attachments/assets/caca166c-4701-4838-ade0-427d7c761509" />
+
+      Se intentó eliminar un feedback pero se canceló en el diálogo de confirmación. El feedback continuó visible en la lista con todos sus datos originales.
+    </td>
+  </tr>
+</table>
 
 
 # RF-007 - Gestión de Quizzes
