@@ -3342,7 +3342,503 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
 
 # RF-007 - Gestión de Quizzes
 ## CPF-0020: Creación de quiz y configuración de opciones
+
+### CPF-0020-P01: Creación de quiz con datos válidos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0020-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede crear un quiz con título, intentos máximos, duración, puntaje total y porcentaje de aprobación válidos.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Quiz creado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Quiz creado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1603" height="892" alt="image" src="https://github.com/user-attachments/assets/f861e133-011f-47da-86c8-122bfdd0137a" />
+<img width="1618" height="347" alt="image" src="https://github.com/user-attachments/assets/feffc286-5bd0-40ab-ae8c-6cb292f41501" />
+
+      Se completó el formulario con Title="Examen Final", MaxAttempts=3, Duration=60, TotalMarks=100, PassingPercentage=70. Al guardar, el quiz apareció en el listado de quizzes.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0020-P02: Validación de título vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0020-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el título es obligatorio.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El título es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El título es requerido"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1592" height="892" alt="image" src="https://github.com/user-attachments/assets/4ec75e6b-7b7b-42a6-97bb-11dfe4448dc4" />
+
+      Se intentó guardar el quiz con el campo Title vacío. El sistema mostró el mensaje de error y no permitió la creación.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0020-P03: Validación de longitud máxima del título (101 caracteres)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0020-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el título no puede exceder 100 caracteres.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Máximo 100 caracteres"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Máximo 100 caracteres"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1607" height="882" alt="image" src="https://github.com/user-attachments/assets/976b7b6c-900c-427b-b85b-8002aed79da1" />
+
+      Se ingresó un título de 101 caracteres. El sistema mostró el error de validación y no guardó el quiz.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0020-P04: Validación de PassingPercentage = 101
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0020-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el porcentaje de aprobación debe estar entre 0 y 100.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Debe estar entre 0 y 100"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Debe estar entre 0 y 100"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1595" height="393" alt="image" src="https://github.com/user-attachments/assets/18ddbe4d-f9f5-4fef-8270-74e2045567f4" />
+<img width="1623" height="887" alt="image" src="https://github.com/user-attachments/assets/c22591aa-f091-4d6b-9c6b-a8551c6ed315" />
+
+      Se ingresó PassingPercentage=101. El sistema evalua el limite superior o inferior mas cercano y trunca el porcentaje.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0020-P05: Validación de MaximumAttempts = -1
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0020-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que MaximumAttempts no puede ser negativo.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Fallido</td>
+    <td style="padding: 8px; border: 1px solid black;">Se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "No puede ser negativo"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema permite que hayan intentos negativos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1612" height="900" alt="image" src="https://github.com/user-attachments/assets/21daecc7-683b-4365-8336-b5e42ea2e3eb" />
+<img width="1631" height="358" alt="image" src="https://github.com/user-attachments/assets/9fc8463d-266b-4302-804e-1e794311fb62" />
+
+      Se ingresó MaximumAttempts=-1. El sistema puede tener intentos maximos con un valor de -1.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0020-P06: Configuración de opciones avanzadas del quiz
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0020-P06</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se pueden activar las opciones Show Answers, Show Submission History y Enable Negative Marking.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Opciones guardadas correctamente, afectarán ejecución del quiz</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Opciones guardadas correctamente, afectarán ejecución del quiz</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1602" height="885" alt="image" src="https://github.com/user-attachments/assets/71378038-9c68-43df-a8b6-86133643322e" />
+<img width="1607" height="886" alt="image" src="https://github.com/user-attachments/assets/89651fbf-f1d6-48b4-bf39-35221b234274" />
+
+      Se creó un quiz con ShowAnswers=true, ShowSubmissionHistory=true, EnableNegativeMarking=true. Al guardar, las opciones quedaron activadas y luego, al realizar el quiz, se comportaron según lo esperado (mostrar respuestas, historial y penalización).
+    </td>
+  </tr>
+</table>
+
 ## CPF-0021: Gestión de preguntas del quiz (adición, edición, reutilización)
+
+### CPF-0021-P01: Agregar pregunta nueva con opciones válidas
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0021-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede agregar una nueva pregunta al quiz con enunciado, puntaje, al menos dos opciones y una respuesta correcta.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Pregunta agregada correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Pregunta agregada correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se editó un quiz existente, se agregó una nueva pregunta con Question="¿Qué es Python?", Marks=2, Option1="Lenguaje" marcada como correcta, Option2="Base de datos". Al guardar, la pregunta apareció en la lista del quiz.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0021-P02: Validación de enunciado de pregunta vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0021-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el enunciado de la pregunta es obligatorio.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El enunciado es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El enunciado es requerido"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó agregar una pregunta con el campo Question vacío. El sistema mostró el mensaje de error y no permitió guardar la pregunta.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0021-P03: Validación de Marks = 0
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0021-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el puntaje de la pregunta debe ser mayor a cero.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El puntaje debe ser mayor a cero"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El puntaje debe ser mayor a cero"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó agregar una pregunta con Marks=0. El sistema mostró el error de validación correspondiente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0021-P04: Validación de menos de dos opciones
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0021-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se requieren al menos dos opciones por pregunta.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Se requieren al menos dos opciones"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Se requieren al menos dos opciones"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó agregar una pregunta con solo Option1 llena y Option2 vacía. El sistema mostró el error correspondiente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0021-P05: Validación de ninguna opción correcta seleccionada
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0021-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que debe seleccionarse al menos una opción como correcta.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar la respuesta correcta"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar la respuesta correcta"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se agregaron dos opciones válidas pero ninguna fue marcada como correcta. El sistema mostró el error y no permitió guardar la pregunta.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0021-P06: Agregar pregunta existente desde el banco
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0021-P06</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede seleccionar una pregunta ya existente desde el banco de preguntas para agregarla al quiz.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Pregunta existente agregada al quiz (sin duplicar)</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Pregunta existente agregada al quiz (sin duplicar)</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se hizo clic en "Choose an existing question", se seleccionó una pregunta del banco y se agregó al quiz. La pregunta apareció en el listado sin duplicar el original en el banco.
+    </td>
+  </tr>
+<table>
+
+<br>
+
+### CPF-0021-P07: Editar y eliminar pregunta del quiz
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0021-P07</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede editar una pregunta del quiz (cambiar texto o puntaje) y también eliminarla sin afectar el banco original.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Cambios guardados o pregunta removida del quiz (sin eliminar del banco)</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Cambios guardados o pregunta removida del quiz (sin eliminar del banco)</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se editó una pregunta existente dentro del quiz, cambiando su texto y puntaje. Los cambios se guardaron correctamente. Luego se eliminó la pregunta del quiz, y esta desapareció del listado del quiz pero permaneció en el banco de preguntas.
+    </td>
+  </tr>
+</table>
+
+
 ## CPF-0022: Visualización de submissions y edición/eliminación de quiz
 
 
