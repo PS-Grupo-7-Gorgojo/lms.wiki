@@ -4121,6 +4121,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="583" height="637" alt="image" src="https://github.com/user-attachments/assets/ee36ddac-6814-42ba-91ea-bbda6a9dc81d" />
+<img width="1656" height="907" alt="image" src="https://github.com/user-attachments/assets/d85b9cca-807d-42f9-9b5f-1b6bea252db8" />
+
       Se completó el formulario con Title="Tarea 1", Submission Type="PDF", Course="Curso Python", Question="Explica las variables". Al guardar, el assignment apareció en el listado.
     </td>
   </tr>
@@ -4143,7 +4146,7 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
     <td style="padding: 8px; border: 1px solid black;">Verificar que el título es obligatorio.</td>
     <td style="padding: 8px; border: 1px solid black;">Manual</td>
     <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
-    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+    <td style="padding: 8px; border: 1px solid black;">El sistema no muestra un mensaje de error, el boton deja de funcionar</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
@@ -4158,7 +4161,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se intentó guardar el assignment con el campo Title vacío. El sistema mostró el mensaje de error y no permitió la creación.
+<img width="580" height="633" alt="image" src="https://github.com/user-attachments/assets/0a7f9dd1-c69c-4dcf-8f2c-52f5e35acb9f" />
+
+      Se intentó guardar el assignment con el campo Title vacío. El sistema no mostró el mensaje de error y no permitió la creación.
     </td>
   </tr>
 </table>
@@ -4180,7 +4185,7 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
     <td style="padding: 8px; border: 1px solid black;">Verificar que el título no puede exceder 100 caracteres.</td>
     <td style="padding: 8px; border: 1px solid black;">Manual</td>
     <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
-    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+    <td style="padding: 8px; border: 1px solid black;">El sistema no muestra un mensaje de error, el boton deja de funcionar</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
@@ -4195,7 +4200,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se ingresó un título de 101 caracteres. El sistema mostró el error de longitud máxima y no guardó el assignment.
+<img width="586" height="630" alt="image" src="https://github.com/user-attachments/assets/e0889d06-ec78-476c-91d6-e606398e06db" />
+
+      Se ingresó un título de 101 caracteres. El sistema no mostró el error de longitud máxima y no guardó el assignment.
     </td>
   </tr>
 </table>
@@ -4217,7 +4224,7 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
     <td style="padding: 8px; border: 1px solid black;">Verificar que el tipo de entrega es obligatorio.</td>
     <td style="padding: 8px; border: 1px solid black;">Manual</td>
     <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
-    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+    <td style="padding: 8px; border: 1px solid black;">El sistema no muestra un mensaje de error, el boton deja de funcionar</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
@@ -4232,7 +4239,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se intentó guardar el assignment sin seleccionar Submission Type. El sistema mostró el error correspondiente.
+<img width="586" height="633" alt="image" src="https://github.com/user-attachments/assets/cb0b27e8-77c3-4888-bda4-a69a7bfbda11" />
+
+      Se intentó guardar el assignment sin seleccionar Submission Type. El sistema no mostró el error correspondiente, pero tampoco lo creo.
     </td>
   </tr>
 </table>
@@ -4262,14 +4271,17 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   <tr>
   <tr>
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar un curso"</td>
-    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar un curso"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema permite la creación </td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se intentó guardar el assignment sin seleccionar un curso. El sistema mostró el error correspondiente.
+<img width="582" height="638" alt="image" src="https://github.com/user-attachments/assets/b809d6e5-0d83-4265-8be9-9d3a3b6c9aca" />
+<img width="1656" height="893" alt="image" src="https://github.com/user-attachments/assets/560c86c0-26f0-4b49-ab1d-903436b567b5" />
+
+      Se intentó guardar el assignment sin seleccionar un curso. El sistema permite guardas assignements sin curso asociado.
     </td>
   </tr>
 </table>
@@ -4291,7 +4303,7 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
     <td style="padding: 8px; border: 1px solid black;">Verificar que el enunciado del assignment es obligatorio.</td>
     <td style="padding: 8px; border: 1px solid black;">Manual</td>
     <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
-    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+    <td style="padding: 8px; border: 1px solid black;">El sistema no muestra mensaje de error</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
@@ -4306,7 +4318,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se intentó guardar el assignment con el campo Question vacío. El sistema mostró el error de validación.
+<img width="590" height="647" alt="image" src="https://github.com/user-attachments/assets/83a702ea-ea9e-4ad2-a26d-51c3de516e7c" />
+
+      Se intentó guardar el assignment con el campo Question vacío. El sistema no mostró el error de validación, pero tampoco creo el assignment.
     </td>
   </tr>
 </table>
@@ -4342,6 +4356,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="583" height="643" alt="image" src="https://github.com/user-attachments/assets/7db18041-7af1-4203-987c-ff940db89595" />
+<img width="1653" height="838" alt="image" src="https://github.com/user-attachments/assets/acd7f564-162d-4ae9-adef-dc64612c3735" />
+
       Se editó un assignment existente, se cambió el título de "Tarea 1" a "Tarea 1 revisada". Al guardar, el nuevo título se reflejó en el listado de assignments.
     </td>
   </tr>
@@ -4379,6 +4396,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="568" height="618" alt="image" src="https://github.com/user-attachments/assets/45b38bf6-7942-496b-806d-62b330ac9f9a" />
+<img width="1653" height="922" alt="image" src="https://github.com/user-attachments/assets/88983088-b77b-4f5b-9795-6d20f21a4dd3" />
+
       Se editó un assignment cambiando Submission Type de "PDF" a "Text". Al guardar, el nuevo tipo de entrega se reflejó correctamente.
     </td>
   </tr>
@@ -4416,6 +4436,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="556" height="606" alt="image" src="https://github.com/user-attachments/assets/1eab0dad-c78c-4153-a46c-e7e2bdfa553e" />
+<img width="1661" height="897" alt="image" src="https://github.com/user-attachments/assets/f5cb2f0b-1905-4c86-bc7f-12662553e142" />
+
       Se editó un assignment y se cambió el enunciado a un nuevo texto válido. Al guardar, el nuevo enunciado quedó registrado correctamente.
     </td>
   </tr>
@@ -4452,7 +4475,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se accedió a "Check Submissions" de un assignment que ya tenía entregas realizadas por estudiantes. El sistema mostró una tabla con los nombres de los estudiantes, fechas de entrega y archivos adjuntos.
+<img width="1648" height="727" alt="image" src="https://github.com/user-attachments/assets/f651499a-f289-455a-9f57-90898b65f699" />
+
+      Se accedió a "Check Submissions" de un assignment que ya tenía entregas realizadas por estudiantes. El sistema mostró una tabla con los nombres de los estudiantes, fechas de entrega y archivos adjuntos. (por motivos de seguridad, no se crearon estudiantes en el sistema)
     </td>
   </tr>
 </table>
@@ -4489,6 +4514,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1648" height="727" alt="image" src="https://github.com/user-attachments/assets/3ae0990e-83ce-43b4-bb60-e6291db5c2c7" />
+
       Se accedió a "Check Submissions" de un assignment sin entregas previas. El sistema mostró un mensaje informando que no hay entregas o presentó una tabla vacía.
     </td>
   </tr>
@@ -4526,7 +4553,10 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="567" height="623" alt="image" src="https://github.com/user-attachments/assets/eb05872b-3a12-491d-92fe-b6f432f6fe5a" />
+
       Un usuario con rol de estudiante intentó acceder a "Check Submissions" de un assignment. El sistema no mostró el botón de acceso o devolvió un mensaje de error de permisos.
+
     </td>
   </tr>
 </table>
@@ -4564,6 +4594,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1651" height="786" alt="image" src="https://github.com/user-attachments/assets/83b3cafe-afba-400d-8368-068230500afc" />
+<img width="1656" height="897" alt="image" src="https://github.com/user-attachments/assets/4c58a454-aac2-402c-b9eb-d4b76799000c" />
+
       Se seleccionó un assignment sin submissions, se hizo clic en "Eliminar" y se confirmó. El assignment desapareció del listado y no fue posible acceder a él.
     </td>
   </tr>
@@ -4572,7 +4605,6 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
 <br>
 
 ### CPF-0026-P02: Eliminar assignment con submissions (confirmar)
-
 <table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
   <tr style="background-color: #B4A7D6; font-weight: bold;">
     <th style="padding: 8px; border: 1px solid black;">ID</th>
@@ -4593,15 +4625,17 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
     <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
   </tr>
   <tr>
-    <td colspan="2" style="padding: 8px; border: 1px solid black;">Assignment eliminado (submissions también) o advertencia previa</td>
-    <td colspan="3" style="padding: 8px; border: 1px solid black;">Assignment eliminado (submissions también) o advertencia previa</td>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Assignment eliminado (submissions también)</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Assignment eliminado (submissions también)</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se intentó eliminar un assignment que tenía entregas registradas. El sistema mostró una advertencia indicando que las submissions también se eliminarían. Tras confirmar, el assignment y todas sus entregas desaparecieron.
+<img width="1656" height="897" alt="image" src="https://github.com/user-attachments/assets/1304bed1-c2dd-4227-b330-7901e8fe125b" />
+
+      Se intentó eliminar un assignment que tenía entregas registradas. El assignment y todas sus entregas desaparecieron.
     </td>
   </tr>
 </tr>
@@ -4609,7 +4643,6 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
 <br>
 
 ### CPF-0026-P03: Cancelar eliminación de assignment
-
 <table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
   <tr style="background-color: #B4A7D6; font-weight: bold;">
     <th style="padding: 8px; border: 1px solid black;">ID</th>
@@ -4638,6 +4671,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1662" height="707" alt="image" src="https://github.com/user-attachments/assets/b3211124-ba50-476f-ac29-ce6c7cc523cc" />
+
       Se intentó eliminar un assignment y se canceló en el diálogo de confirmación. El assignment continuó visible en el listado con todos sus datos originales.
     </td>
   </tr>
@@ -4676,6 +4711,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1002" height="527" alt="image" src="https://github.com/user-attachments/assets/ded77e10-c82b-43f7-af9d-2c4e8d3c350b" />
+<img width="1650" height="902" alt="image" src="https://github.com/user-attachments/assets/93ac5dbd-c6d1-4cfa-bdd5-28182524f5fc" />
+
       Se completó el formulario con Title="Suma dos números", Language="Python", ProblemStatement="Escribe una función que sume...", y dos casos de prueba: (Input=1, Output=3) y (Input=0, Output=0). Al guardar, el ejercicio apareció en el listado.
     </td>
   </tr>
@@ -4713,6 +4751,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="992" height="530" alt="image" src="https://github.com/user-attachments/assets/a2a92ee5-7501-4e4d-985e-75ee2df3183e" />
+<img width="1655" height="906" alt="image" src="https://github.com/user-attachments/assets/109e0af9-07bd-4974-90a4-acba625a53d8" />
+
       Se intentó guardar el ejercicio con el campo Title vacío. El sistema mostró el mensaje de error y no permitió la creación.
     </td>
   </tr>
@@ -4743,14 +4784,16 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar un lenguaje"</td>
-    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar un lenguaje"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema siempre selecciona un lenguaje por defecto.</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se intentó guardar el ejercicio sin seleccionar Language. El sistema mostró el error correspondiente.
+<img width="1012" height="532" alt="image" src="https://github.com/user-attachments/assets/49e5631e-9b04-4389-941d-db471a62c14c" />
+
+      Se intentó guardar el ejercicio sin seleccionar Language. El sistema siempre selecciona un lenguaje por defecto.
     </td>
   </tr>
 </table>
@@ -4787,6 +4830,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1002" height="527" alt="image" src="https://github.com/user-attachments/assets/3da4b821-5683-4393-a951-6bfdbc41da67" />
+<img width="1656" height="897" alt="image" src="https://github.com/user-attachments/assets/105488f3-66ea-485c-bb8c-1e9b912aaae8" />
+
       Se intentó guardar el ejercicio con Problem Statement vacío. El sistema mostró el error correspondiente.
     </td>
   </tr>
@@ -4824,6 +4870,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1005" height="450" alt="image" src="https://github.com/user-attachments/assets/82c49bcb-2faa-449d-8537-472cf947d500" />
+<img width="1646" height="887" alt="image" src="https://github.com/user-attachments/assets/ec2fe726-5079-4f8f-af8d-741ae2b1510f" />
+
       Se intentó guardar el ejercicio sin agregar ningún caso de prueba (0 filas). El sistema mostró el error correspondiente.
     </td>
   </tr>
@@ -4853,15 +4902,17 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
     <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
   </tr>
   <tr>
-    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Máximo 100 caracteres"</td>
-    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Máximo 100 caracteres"</td>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Máximo 140 caracteres"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Máximo 140 caracteres"</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se ingresó un título de 101 caracteres. El sistema mostró el error de longitud máxima.
+<img width="1648" height="892" alt="image" src="https://github.com/user-attachments/assets/092a2662-2623-4fb5-b9be-619bc11f574c" />
+
+      Se ingresó un título de 141 caracteres. El sistema mostró el error de longitud máxima.
     </td>
   </tr>
 </table>
@@ -4898,6 +4949,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="983" height="527" alt="image" src="https://github.com/user-attachments/assets/25cc3b11-ad14-49ce-aea3-3eadd94e4c37" />
+<img width="1656" height="901" alt="image" src="https://github.com/user-attachments/assets/3a7c0c39-b73f-4562-97b7-fd94a88dc45a" />
+
       Se editó un ejercicio existente, se cambió el título de "Suma dos números" a "Suma avanzada". Al guardar, el nuevo título se reflejó en el listado de ejercicios.
     </td>
   </tr>
@@ -4935,7 +4989,10 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se editó un ejercicio, se hizo clic en "Add Row" y se agregó un nuevo caso de prueba (Input=5, Output=7). Al guardar, el nuevo caso apareció en la lista de test cases.
+<img width="998" height="580" alt="image" src="https://github.com/user-attachments/assets/1ac8bc08-e258-4477-af51-3503bd9be1e2" />
+<img width="1655" height="910" alt="image" src="https://github.com/user-attachments/assets/03c9c7f6-70cf-488f-9fd4-73027caea7e5" />
+
+      Se editó un ejercicio, se hizo clic en "Add Row" y se agregó un nuevo caso de prueba (Input=3,3, Output=6). Al guardar, el nuevo caso apareció en la lista de test cases.
     </td>
   </tr>
 </table>
@@ -4972,6 +5029,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="983" height="577" alt="image" src="https://github.com/user-attachments/assets/e28f7004-60dd-4026-8c5c-7b5e0038a738" />
+<img width="1662" height="858" alt="image" src="https://github.com/user-attachments/assets/f21b37d5-eddf-48c5-ae0c-f1d5cba571b7" />
+
       Se editó un ejercicio que tenía varios casos de prueba, se eliminó uno de ellos (por ejemplo, el segundo caso) y se guardó. El caso eliminado ya no aparecía en la lista de test cases.
     </td>
   </tr>
@@ -5008,6 +5068,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1661" height="898" alt="image" src="https://github.com/user-attachments/assets/dedad880-5860-495b-b317-3acd43adc65e" />
+<img width="1650" height="895" alt="image" src="https://github.com/user-attachments/assets/b345e203-9770-4c15-b977-f6a527a8903c" />
+
       Se seleccionó un ejercicio sin submissions, se hizo clic en "Eliminar" y se confirmó. El ejercicio desapareció del listado y no fue posible acceder a él.
     </td>
   </tr>
@@ -5045,6 +5108,10 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1661" height="901" alt="image" src="https://github.com/user-attachments/assets/25b4b731-2640-43f5-8e98-f3aa7a272caf" />
+<img width="1658" height="900" alt="image" src="https://github.com/user-attachments/assets/42c3189a-2e12-471b-a708-85bd460c8e35" />
+<img width="1656" height="900" alt="image" src="https://github.com/user-attachments/assets/36a55e6b-06c1-45c6-a85d-ef4a134cd29c" />
+
       Se intentó eliminar un ejercicio que tenía submissions. El sistema mostró una advertencia indicando que los envíos también se eliminarían. Tras confirmar, el ejercicio y todas sus submissions desaparecieron.
     </td>
   </tr>
@@ -5081,6 +5148,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1651" height="872" alt="image" src="https://github.com/user-attachments/assets/eb279687-f81e-4a99-8fc3-31cbe41ee237" />
+<img width="1650" height="915" alt="image" src="https://github.com/user-attachments/assets/f71e2a14-fe8c-430f-a013-60ccd0533319" />
+
       Se escribió en el editor un código que resuelve correctamente el problema (ej. suma dos números). Se hizo clic en "Test this Exercise". El sistema ejecutó los test cases y mostró todos con estado "Pass" en color verde.
     </td>
   </tr>
@@ -5118,7 +5188,10 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="833" height="877" alt="image" src="https://github.com/user-attachments/assets/a1f60a89-5982-40ba-b46a-f6c547e75431" />
+
       Se escribió un código que maneja correctamente la mayoría de los casos pero falla en uno específico (ej. retorna 5 para entrada (2,3) pero falla con (0,0)). Al hacer clic en "Test", los casos correctos mostraron "Pass" en verde y el caso fallido mostró "Fail" en rojo.
+
     </td>
   </tr>
 </table>
@@ -5155,6 +5228,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="838" height="835" alt="image" src="https://github.com/user-attachments/assets/4d0ab051-bfd7-4c68-af66-8ed3917b2957" />
+
       Se escribió un código con error de sintaxis intencional (ej. falta dos puntos al final de la función). Al hacer clic en "Test", el sistema mostró un mensaje de error de compilación/sintaxis y no ejecutó los test cases.
     </td>
   </tr>
@@ -5192,6 +5267,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="827" height="838" alt="image" src="https://github.com/user-attachments/assets/5caddc91-ccce-4a38-9cd2-5e7583669481" />
+
       Se dejó el editor de código vacío y se hizo clic en "Test this Exercise". El sistema mostró un mensaje informando que debe escribirse código antes de ejecutar la prueba.
     </td>
   </tr>
@@ -5228,6 +5305,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1662" height="472" alt="image" src="https://github.com/user-attachments/assets/0f5e28e7-5c9a-4b44-96b5-7034277c48bc" />
+
       Se accedió a "Check Submission" de un ejercicio que ya tenía al menos un envío realizado por un estudiante. El sistema mostró una tabla con los datos del estudiante, fecha del envío, estado (si aprobó o no) y un botón "Run" para ejecutar el código de ese envío.
     </td>
   </tr>
@@ -5265,6 +5344,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1655" height="832" alt="image" src="https://github.com/user-attachments/assets/9f795ee0-4ea4-4426-9cc3-cdecd99e6d16" />
+
       Se accedió a "Check Submission" de un ejercicio que aún no tenía ningún envío. El sistema mostró un mensaje informativo: "No hay submissions registradas" o presentó una tabla vacía.
     </td>
   </tr>
@@ -5302,6 +5383,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="833" height="531" alt="image" src="https://github.com/user-attachments/assets/fdc05983-8a6e-48f3-93fe-3b230dfafdf6" />
+
       Se accedió a la lista de submissions de un ejercicio, se localizó un envío con código correcto, se hizo clic en el botón "Run". El sistema ejecutó el código contra los test cases definidos y mostró los resultados: "Pass" para los casos correctos y "Fail" para los incorrectos (si los hubiera).
     </td>
   </tr>
@@ -5339,6 +5422,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="840" height="850" alt="image" src="https://github.com/user-attachments/assets/f2494b42-f647-4146-b307-fa08095e32f9" />
+
       Se accedió a la lista de submissions, se seleccionó un envío que contenía un error de sintaxis (ej. falta un paréntesis), se hizo clic en "Run". El sistema detectó el error y mostró un mensaje descriptivo (ej. "SyntaxError: invalid syntax"), sin ejecutar los test cases.
     </td>
   </tr>
