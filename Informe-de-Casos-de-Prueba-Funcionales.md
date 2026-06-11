@@ -3651,7 +3651,7 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
     <td style="padding: 8px; border: 1px solid black;">CPF-0020-P05</td>
     <td style="padding: 8px; border: 1px solid black;">Verificar que MaximumAttempts no puede ser negativo.</td>
     <td style="padding: 8px; border: 1px solid black;">Manual</td>
-    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Fallo critico</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Fallo</td>
     <td style="padding: 8px; border: 1px solid black;">Se encontraron defectos</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
