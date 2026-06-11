@@ -1546,3 +1546,48 @@ Acciones: (A) Mostrar resultados de test cases (Pass/Fail), (B) Mostrar error.
 
 
 ## 5. Matriz de trazabilidad de requisitos (RTM)
+# Matriz de Trazabilidad Única
+
+| Requisito | Subrequisito (con descripción) | Casos de prueba asociados | Pruebas |
+|-----------|--------------------------------|---------------------------|---------|
+| **RF-001 - Gestión de cursos** | RF-001.1 - Gestión de capítulos | CPF-0002 | CPF-0002-P01<br>CPF-0002-P02<br>CPF-0002-P05 |
+| | RF-001.3 - Gestión de lecciones | CPF-0002 | CPF-0002-P03<br>CPF-0002-P04 |
+| | RF-001.4 - Gestión de precios y certificación | CPF-0003 | CPF-0003-P01<br>CPF-0003-P02<br>CPF-0003-P03<br>CPF-0003-P04<br>CPF-0003-P05 |
+| | RF-001.5 - Edición de cursos | CPF-0004 | CPF-0004-P01<br>CPF-0004-P02 |
+| | RF-001.6 - Eliminación de cursos | CPF-0004 | CPF-0004-P03<br>CPF-0004-P04 |
+| **RF-002 - Gestión de enrollments** | RF-002.1 - Creación de enrollment | CPF-0005 | CPF-0005-P01<br>CPF-0005-P02<br>CPF-0005-P03<br>CPF-0005-P04<br>CPF-0005-P05<br>CPF-0005-P06 |
+| | RF-002.2 - Edición de enrollment (comentarios, TODOs) | CPF-0006 | CPF-0006-P01<br>CPF-0006-P02<br>CPF-0006-P03<br>CPF-0006-P04 |
+| | RF-002.3 - Eliminación de enrollment | CPF-0007 | CPF-0007-P01<br>CPF-0007-P02<br>CPF-0007-P03 |
+| **RF-003 - Gestión de reseñas** | RF-003.1 - Creación de reseña | CPF-0008 | CPF-0008-P01<br>CPF-0008-P02<br>CPF-0008-P03<br>CPF-0008-P04<br>CPF-0008-P05<br>CPF-0008-P06 |
+| | RF-003.2 - Edición de reseña (incluye respuesta) | CPF-0009 | CPF-0009-P01<br>CPF-0009-P02<br>CPF-0009-P03<br>CPF-0009-P04 |
+| | RF-003.3 - Eliminación de reseña | CPF-0010 | CPF-0010-P01<br>CPF-0010-P02<br>CPF-0010-P03 |
+| **RF-004 - Gestión de batches** | RF-004.1 - Creación de batch | CPF-0011 | CPF-0011-P01<br>CPF-0011-P02<br>CPF-0011-P03<br>CPF-0011-P04<br>CPF-0011-P05<br>CPF-0011-P06 |
+| | RF-004.2 - Edición de batch | CPF-0012 | CPF-0012-P01<br>CPF-0012-P02<br>CPF-0012-P03<br>CPF-0012-P04 |
+| | RF-004.3 - Eliminación de batch | CPF-0013 | CPF-0013-P01<br>CPF-0013-P02<br>CPF-0013-P03 |
+| **RF-005 - Gestión de enrollments de batch** | RF-005.1 - Creación de enrollment de batch | CPF-0014 | CPF-0014-P01<br>CPF-0014-P02<br>CPF-0014-P03<br>CPF-0014-P04<br>CPF-0014-P05<br>CPF-0014-P06 |
+| | RF-005.2 - Edición de enrollment de batch | CPF-0015 | CPF-0015-P01<br>CPF-0015-P02<br>CPF-0015-P03 |
+| | RF-005.3 - Eliminación de enrollment de batch | CPF-0016 | CPF-0016-P01<br>CPF-0016-P02 |
+| **RF-006 - Gestión de feedback de batch** | RF-006.1 - Creación de feedback de batch | CPF-0017 | CPF-0017-P01<br>CPF-0017-P02<br>CPF-0017-P03<br>CPF-0017-P04<br>CPF-0017-P05<br>CPF-0017-P06 |
+| | RF-006.2 - Edición de feedback de batch | CPF-0018 | CPF-0018-P01<br>CPF-0018-P02<br>CPF-0018-P03 |
+| | RF-006.3 - Eliminación de feedback de batch | CPF-0019 | CPF-0019-P01<br>CPF-0019-P02 |
+| **RF-007 - Gestión de quizzes** | RF-007.1 - Creación de quiz | CPF-0020 | CPF-0020-P01<br>CPF-0020-P02<br>CPF-0020-P03<br>CPF-0020-P04<br>CPF-0020-P05<br>CPF-0020-P06 |
+| | RF-007.3 - Adición de preguntas nuevas al quiz | CPF-0021 | CPF-0021-P01<br>CPF-0021-P02<br>CPF-0021-P03<br>CPF-0021-P04<br>CPF-0021-P05 |
+| | RF-007.4 - Uso de preguntas existentes | CPF-0021 | CPF-0021-P06 |
+| | RF-007.5 - Visualización de submissions de quiz | CPF-0022 | CPF-0022-P01<br>CPF-0022-P02 |
+| | RF-007.6 - Edición o eliminación de quiz | CPF-0022 | CPF-0022-P03<br>CPF-0022-P04<br>CPF-0022-P05<br>CPF-0022-P06 |
+| **RF-008 - Gestión de assignments** | RF-008.1 - Creación/edición de assignment | CPF-0023, CPF-0024 | CPF-0023-P01<br>CPF-0023-P02<br>CPF-0023-P03<br>CPF-0023-P04<br>CPF-0023-P05<br>CPF-0023-P06<br>CPF-0024-P01<br>CPF-0024-P02<br>CPF-0024-P03 |
+| | RF-008.2 - Visualización de submissions de assignment | CPF-0025 | CPF-0025-P01<br>CPF-0025-P02<br>CPF-0025-P03 |
+| | Eliminación de assignment (implícita) | CPF-0026 | CPF-0026-P01<br>CPF-0026-P02<br>CPF-0026-P03 |
+| **RF-009 - Gestión de programming exercises** | RF-009.1 - Creación de ejercicio de programación | CPF-0027 | CPF-0027-P01<br>CPF-0027-P02<br>CPF-0027-P03<br>CPF-0027-P04<br>CPF-0027-P05<br>CPF-0027-P06 |
+| | RF-009.2 - Edición de ejercicio | CPF-0028 | CPF-0028-P01<br>CPF-0028-P02<br>CPF-0028-P03 |
+| | RF-009.3 - Eliminación de ejercicio | CPF-0029 | CPF-0029-P01<br>CPF-0029-P02 |
+| | RF-009.4 - Prueba del ejercicio (Test this Exercise) | CPF-0030 | CPF-0030-P01<br>CPF-0030-P02<br>CPF-0030-P03<br>CPF-0030-P04 |
+| | RF-009.5 - Visualización de submissions de ejercicio | CPF-0031 | CPF-0031-P01<br>CPF-0031-P02 |
+| | RF-009.6 - Ejecución de código desde submissions | CPF-0031 | CPF-0031-P03<br>CPF-0031-P04 |
+
+---
+
+**Total de pruebas:** 134  
+**Total de CPF:** 31
+
+
