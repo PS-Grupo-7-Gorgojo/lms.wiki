@@ -145,7 +145,7 @@ Cada caso de prueba será descrito siguiendo la siguiente estructura estandariza
 
 | ID | Campo | Límite inferior válido | Límite inferior no válido | Límite superior válido | Límite superior no válido |
 |----|-------|------------------------|---------------------------|------------------------|----------------------------|
-| RF-001-VL-001 | Title (longitud) | 1 carácter | 0 caracteres (vacío) | 100 caracteres | 101 caracteres |
+| RF-001-VL-001 | Title (longitud) | 1 carácter | 0 caracteres (vacío) | 140 caracteres | 141 caracteres |
 | RF-001-VL-002 | Color (hex) | "#000" (3 char) | "#00" (2 char) | "#FFFFFF" (6 char) | "#FFFFFFF" (7 char) |
 
 ### Tablas de decisión (TD)
