@@ -10,7 +10,10 @@
 
 - [LMS-API](#LMS-API)
 
+- [LMS Batch](#LMS-Batch)
+
 - [Utils](#Utils)
+
 
 ---
 
@@ -5154,3 +5157,355 @@
 | **Resultado Esperado** | Validar de forma aislada el comportamiento de la lógica ante registros preexistentes (invocando `set_value`), registros nuevos (invocando `insert()`) y eliminación (invocando `delete()`) evadiendo fallos físicos de llaves foráneas. |
 | **Resultado Real** | Las afirmaciones de invocación (`assert_called_once`) se cumplieron perfectamente certificando el flujo interno. |
 | **Estado** | `PASSED` |
+
+# LMS-Batch
+
+## UT-LMS-BATCH-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-001** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.on_update()` – Llama a enqueue para enviar notificación si se acaba de publicar el batch. |
+| **Precondiciones** | Instancia de batch con `published=1` e indicación de cambio mediante `has_value_changed`. |
+| **Datos de Entrada** | Documento batch actualizado. |
+| **Resultado Esperado** | `frappe.enqueue` es invocado correctamente. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-002** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.autoname()` – Genera un slug basado en el título si no tiene nombre; no hace nada si ya tiene nombre o falta el título. |
+| **Precondiciones** | Batch con distintas combinaciones de campos `name` y `title`. |
+| **Datos de Entrada** | Instancia nueva de batch. |
+| **Resultado Esperado** | El campo `name` recibe el slug adecuado o no se ve modificado. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-003** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.validate_batch_end_date()` – Verifica que la fecha de fin no pueda ser anterior a la fecha de inicio. |
+| **Precondiciones** | Batch inicializado. |
+| **Datos de Entrada** | `start_date` mayor que `end_date`. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-004** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.validate_batch_time()` – Valida que la hora de inicio no sea mayor o igual a la hora de fin. |
+| **Precondiciones** | Batch inicializado. |
+| **Datos de Entrada** | `start_time` mayor o igual a `end_time`. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-005** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.validate_duplicate_courses()` – Asegura que no se puedan añadir cursos duplicados al batch. |
+| **Precondiciones** | Batch inicializado. |
+| **Datos de Entrada** | Tabla `courses` con un curso repetido. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-006
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-006** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.validate_payments_app()` – Lanza error en un batch de pago si la app 'payments' no está instalada. |
+| **Precondiciones** | App `payments` no incluida en el listado devuelto por `get_installed_apps()`. |
+| **Datos de Entrada** | Batch con `paid_batch=1`. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-007
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-007** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.validate_amount_and_currency()` – Lanza error en batch de pago si falta el monto o la moneda. |
+| **Precondiciones** | Batch de pago activo. |
+| **Datos de Entrada** | `amount` igual a 0 o `currency` vacía. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-008
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-008** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.validate_duplicate_assessments()` – Verifica que no se puedan duplicar las evaluaciones en el batch. |
+| **Precondiciones** | Batch inicializado. |
+| **Datos de Entrada** | Evaluación repetida en la tabla `assessment`. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-009
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-009** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.validate_evaluation_end_date()` – Lanza error si la fecha de fin de evaluación es anterior a la fecha de fin del batch. |
+| **Precondiciones** | Batch inicializado con `end_date`. |
+| **Datos de Entrada** | `evaluation_end_date` menor que `end_date`. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-010
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-010** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.validate_seats_left()` – Lanza error si los asientos son negativos o si se supera la cantidad máxima inscrita. |
+| **Precondiciones** | Estudiantes inscritos simulados. |
+| **Datos de Entrada** | `seat_count` negativo o inferior a inscritos. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-011
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-011** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.validate_timetable()` – Valida que los horarios y fechas de la tabla de tiempos estén dentro de los límites y sean lógicos. |
+| **Precondiciones** | Batch con límites de fecha y hora establecidos. |
+| **Datos de Entrada** | `timetable` con registros inválidos y uno válido. |
+| **Resultado Esperado** | Excepciones `ValidationError` levantadas en todos los inválidos; el correcto pasa. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-012
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-012** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.validate_conferencing_provider()` – Valida que la cuenta de Google Meet esté habilitada y tenga un calendario configurado. |
+| **Precondiciones** | Documento Google Meet Settings configurado de forma incorrecta (deshabilitado / sin calendario). |
+| **Datos de Entrada** | Proveedor de conferencia seleccionado en batch. |
+| **Resultado Esperado** | Lanza `ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-013
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-013** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSBatch.on_payment_authorized()` – Actualiza el registro de pago si el estado es autorizado o completado. |
+| **Precondiciones** | Mock de `update_payment_record`. |
+| **Datos de Entrada** | Payment status string. |
+| **Resultado Esperado** | `update_payment_record` llamado solo cuando es 'Authorized' o 'Completed'. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-014
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-014** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `send_notification_for_published_batch()` – Envía una notificación (email o sistema) cuando se publica un batch. |
+| **Precondiciones** | Preferencias de notificación y funciones subyacentes mockeadas. |
+| **Datos de Entrada** | Instancia de batch recién publicada. |
+| **Resultado Esperado** | Llama al envío vía Email o Sistema correctamente, o no hace nada. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-015
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-015** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `send_email_notification_for_published_batch()` – Envía un correo electrónico a instructores y alumnos cuando se publica el batch. |
+| **Precondiciones** | Mocks para `get_single_value`, `get_all` y `sendmail`. |
+| **Datos de Entrada** | Detalles del batch. |
+| **Resultado Esperado** | Invocación exitosa de `frappe.sendmail`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-016
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-016** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `send_system_notification_for_published_batch()` – Genera un registro de notificación en el sistema al publicarse el batch. |
+| **Precondiciones** | Mock para usuarios y función de logs de notificación. |
+| **Datos de Entrada** | Instancia de batch. |
+| **Resultado Esperado** | Se invoca `make_notification_logs` con estudiantes e instructor correcto. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-017
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-017** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `create_live_class()` – Crea una clase en vivo mediante la API de Zoom comprobando que el usuario tenga permisos. |
+| **Precondiciones** | Mock de peticiones POST de la API y roles de sistema. |
+| **Datos de Entrada** | Detalles de la nueva clase virtual de Zoom. |
+| **Resultado Esperado** | Creación y guardado de `LMS Live Class` en respuesta HTTP 201; errores en caso de falta de permisos. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-018
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-018** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `create_google_meet_live_class()` – Crea un documento de clase en vivo para Google Meet y valida la configuración. |
+| **Precondiciones** | Mock de Google Meet Settings y doc creation. |
+| **Datos de Entrada** | Detalles de la clase virtual de Google. |
+| **Resultado Esperado** | Guarda el `LMS Live Class` exitosamente. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-019
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-019** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `authenticate()` – Autentica en Zoom obteniendo un access_token y valida si la cuenta está habilitada. |
+| **Precondiciones** | API response y Zoom Settings mockeados. |
+| **Datos de Entrada** | Zoom Account Name. |
+| **Resultado Esperado** | Devuelve access_token extraído del JSON o lanza error. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-020
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-020** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_batch_timetable()` – Obtiene el horario del batch validando los roles del usuario. |
+| **Precondiciones** | Roles de usuario mockeados (Moderator/Student). |
+| **Datos de Entrada** | Identificador de Batch. |
+| **Resultado Esperado** | Permite obtener el horario si el usuario tiene privilegios o es estudiante. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-021
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-021** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_live_classes()` – Obtiene y formatea las clases en vivo para presentarlas en el horario. |
+| **Precondiciones** | Función `get_all` mockeada devolviendo diccionarios de clases. |
+| **Datos de Entrada** | Nombre del batch. |
+| **Resultado Esperado** | Array de clases procesado y devuelto con iconos asignados. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-022
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-022** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `get_timetable_details()` – Detalla y ordena los eventos del horario (lecciones, quizes, asignaciones). |
+| **Precondiciones** | Funciones auxiliares de quizes/asignaciones mockeadas. |
+| **Datos de Entrada** | Timetable array primitivo. |
+| **Resultado Esperado** | Array expandido con el estado `completed`, URLs, e info anidada ordenada por fecha. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-023
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-023** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `send_batch_start_reminder()` – Envía un recordatorio a los estudiantes sobre el inicio del batch el día siguiente. |
+| **Precondiciones** | Batches publicados para la fecha calculada en mocks. |
+| **Datos de Entrada** | Ninguno explícito. |
+| **Resultado Esperado** | Invocación de método de envío de correo por cada estudiante encontrado. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-024
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-024** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `send_mail()` – Envoltorio para frappe.sendmail destinado al recordatorio de inicio. |
+| **Precondiciones** | `frappe.sendmail` interceptado. |
+| **Datos de Entrada** | Parámetros del Batch y Estudiante (mock). |
+| **Resultado Esperado** | Comprobación de que `sendmail` recibe los kwargs con el destinatario y plantilla adecuados. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-BATCH-025
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCH-025** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `has_permission()` – Evalúa permisos de acceso al documento en función de roles y configuración de batch. |
+| **Precondiciones** | Funciones de permisos Frappe mockeadas para simular estados de usuario Guest, Moderator y Student. |
+| **Datos de Entrada** | Objeto documento Batch y String ptype/user. |
+| **Resultado Esperado** | Retorno booleano dependiendo de si está inscrito, si es público (para students) o admin. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
