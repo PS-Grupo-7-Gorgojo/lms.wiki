@@ -303,7 +303,7 @@ El kit de herramientas seleccionado para soportar la automatización de las prue
 | **Frappe Test (Bench Runner)** | Motor de pruebas nativo del framework (`bench run-tests`). Se encarga de inicializar el contexto, instanciar la base de datos temporal y ejecutar los escenarios heredando de `FrappeTestCase`. |
 | **Python Unittest** | Librería estándar de Python sobre la cual se estructuran los scripts de prueba en Frappe, utilizando sus métodos de aserción (`assertEqual`, `assertTrue`) para validar la lógica. |
 | **unittest.mock** | Librería utilizada para interceptar llamadas a servicios externos (como pasarelas de pago o APIs de videoconferencia) inyectando respuestas simuladas controladas. |
-| **Pycobertura (Coverage)** | Herramienta analítica de CLI utilizada para parsear los reportes de cobertura en formato XML, visualizando de forma clara qué líneas de código de los controladores del backend faltan por evaluar. |
+| **Codecov (Coverage)** | Plataforma y herramienta analítica utilizada para procesar y centralizar los reportes de cobertura en formato XML, visualizando de forma clara e interactiva qué líneas de código de los controladores del backend faltan por evaluar. |
 
 ### 5.7. Re-testing y regresión de las Pruebas
 * **Flujo de Re-testing:** Ante la detección de un fallo lógico y su posterior corrección en el código del backend, Se volverá a ejecutar de manera específica ese módulo de pruebas en la consola de Bench para certificar de forma aislada que el defecto ha sido solucionado.
