@@ -5988,6 +5988,272 @@
 | **Resultado Real** | El mock interceptó el constructor de la respuesta y comprobó la consistencia de las llaves del manifiesto y las cabeceras HTTP de forma exitosa. |
 | **Estado** | `PASSED` |
 
+### UT-LMS-API-071
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-071** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_profile_details()` – Restricción de acceso a perfiles basada en roles LMS. |
+| **Precondiciones** | Mockear la consulta a la tabla `User` y falsear el retorno de la validación `has_lms_role`. |
+| **Datos de Entrada** | `username="user1"`. |
+| **Resultado Esperado** | Detonar un `PermissionError` controlado si el usuario solicitante carece de privilegios LMS. Permitir el retorno del diccionario con sus roles adjuntos si la validación es afirmativa. |
+| **Resultado Real** | El sistema interceptó la falta de privilegios arrojando la excepción esperada y mapeó el perfil correctamente al habilitar el flag. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-072
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-072** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_streak_info()` – Orquestación de métricas de retención y constancia del alumno. |
+| **Precondiciones** | Aislar las funciones de bajo nivel de recolección y cálculo de fechas con parches dirigidos. |
+| **Datos de Entrada** | Ninguno (contexto implícito del usuario en sesión). |
+| **Resultado Esperado** | Recuperar la lista de actividades del alumno, procesar los días consecutivos y devolver un JSON con el valor de la racha actual y la racha histórica más larga. |
+| **Resultado Real** | Consolidó de forma limpia los resultados retornados por las subrutinas sin errores de conversión de tipos. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-073
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-073** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `fetch_activity_dates()` – Recolección polimórfica de marcas de tiempo de actividad. |
+| **Precondiciones** | Importación interna del módulo nativo `datetime` e inyección de objetos de fecha simulados en `frappe.get_all`. |
+| **Datos de Entrada** | `user="user1"`. |
+| **Resultado Esperado** | Iterar de forma masiva sobre los 4 DocTypes de entrega del sistema, extraer el campo `creation`, unificar las colecciones, extraer solo la parte de fecha y ordenar el conjunto final de manera ascendente. |
+| **Resultado Real** | Recorrió los esquemas definidos extrayendo y ordenando las marcas de tiempo sin duplicados en el arreglo de memoria. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-074
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-074** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `calculate_streaks()` – Algoritmo de conteo de días consecutivos excluyendo fines de semana. |
+| **Precondiciones** | Uso de colecciones de objetos `datetime.date` puros para simular semanas de actividad. |
+| **Datos de Entrada** | Arreglos de fechas continuas en días de semana y arreglos interrumpidos por días hábiles o puentes de sábado y domingo. |
+| **Resultado Esperado** | Ignorar sábados y domingos en el conteo. Incrementar la racha en `+1` si el día es el esperado y reiniciar a `1` ante interrupciones en días laborables. Mantener registro del máximo valor histórico alcanzado. |
+| **Resultado Real** | Procesó correctamente los saltos lógicos de fines de semana y devolvió las sumas exactas de rachas consecutivas. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-075
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-075** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `calculate_current_streak()` – Validación de vigencia de la racha al día actual. |
+| **Precondiciones** | Fijar el retorno del método global `getdate()` para independizar la prueba del día real de ejecución en el contenedor. |
+| **Datos de Entrada** | Arreglo de fechas cuyo último elemento coincide con el día de hoy o ayer, y escenarios con inactividad mayor a 48 horas. |
+| **Resultado Esperado** | Retornar el acumulado completo si el último registro está dentro del umbral de vigencia (contemplando fines de semana). Devolver `0` si la racha ya expiró. |
+| **Resultado Real** | El algoritmo discriminó correctamente la vigencia del esfuerzo del usuario basándose en la fecha simulada. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-076
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-076** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_my_live_classes()` – Recuperación de agendas de clases en vivo del estudiante. |
+| **Precondiciones** | Encadenar respuestas mediante `side_effect` en la función central `frappe.get_all`. |
+| **Datos de Entrada** | Contexto de usuario enrolado a múltiples lotes de estudio. |
+| **Resultado Esperado** | Recuperar la lista de identificadores de batches del alumno, consultar las clases programadas con fechas vigentes en esos grupos, enriquecer cada registro extrayendo el título del curso asociado y retornar la lista. |
+| **Resultado Real** | Ejecutó secuencialmente las consultas cruzadas e inyectó la propiedad virtual `course_title` en cada fila de forma correcta. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-077
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-077** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_created_courses()` – Consultas SQL relacionales complejas mediante el Query Builder de Frappe. |
+| **Precondiciones** | Parche crítico de concurrencia: Forzar el uso de `new_callable=MagicMock` para desactivar la asignación de corutinas asíncronas automáticas del framework en Python. |
+| **Datos de Entrada** | Contexto de usuario con rol de Moderador y una lista de cursos asociados. |
+| **Resultado Esperado** | Construir la sentencia estructurada con `qb.from_().join().on().select()`, ejecutarla bajo el perfil del instructor, y si no hay resultados y es Moderador, relajar los filtros para traer la lista global de control. |
+| **Resultado Real** | Resolvió la cadena de métodos de la consulta relacional de manera síncrona, poblando los detalles de los cursos sin errores de atributos. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-078
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-078** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_created_batches()` – Evaluación de filtros de fechas en sentencias estructuradas. |
+| **Precondiciones** | Parche de Operador Mágico: Sobreescribir el método de comportamiento integrado `__ge__` (`>=`) en la columna del mock para evitar fallos de tipos de datos. |
+| **Datos de Entrada** | Contexto de sesión activo y simulación del formateador de tiempo `getdate()`. |
+| **Resultado Esperado** | Ejecutar la query encadenada inyectando la comparación de inicio de lote mayor o igual al día de hoy, recuperar los registros y parsearlos mediante `get_batch_details`. |
+| **Resultado Real** | El parche mágico neutralizó la colisión entre mocks, permitiendo completar el flujo y la aserción de salida con éxito. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-079
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-079** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_admin_live_classes()` – Extracción de carteleras docentes mediante Query Builder. |
+| **Precondiciones** | Configurar el operador especial `__ge__` en el campo `date` del mock de metadatos de tabla. |
+| **Datos de Entrada** | Identificador de sesión docente y fecha de corte del servidor. |
+| **Resultado Esperado** | Compilar la consulta multitabla uniendo la asignación del profesor con la agenda de la sesión en vivo, validar fechas vigentes y retornar las 4 filas límite en formato de diccionario. |
+| **Resultado Real** | Procesó la lógica relacional completa devolviendo la estructura limpia mapeada por el mock de base de datos. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-080
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-080** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_admin_evals()` – Recuperación de solicitudes pendientes de asignación de exámenes. |
+| **Precondiciones** | Parchear `frappe.get_all` e interceptar la lectura de títulos de cursos mediante `frappe.db.get_value`. |
+| **Datos de Entrada** | Identificador del evaluador en sesión. |
+| **Resultado Esperado** | Consultar los registros vigentes de la tabla `LMS Certificate Request` en estado `"Upcoming"`, recorrer el arreglo inyectando el nombre comercial del curso y retornar el listado ordenado cronológicamente. |
+| **Resultado Real** | Recuperó la colección simulada y resolvió la asignación de títulos sin contratiempos en los punteros. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-081
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-081** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_my_courses()` – Algoritmo de caída en cascada de la cartelera de inicio del alumno. |
+| **Precondiciones** | Mockear secuencialmente las funciones de extracción de últimas matrículas, cursos destacados y cursos populares del sistema LMS. |
+| **Datos de Entrada** | Contexto de usuario sin cursos inscritos y con cursos activos. |
+| **Resultado Esperado** | Evaluar la jerarquía: Si el alumno tiene cursos recientes, mostrarlos. Si está vacío, cargar los destacados (*featured*). Si sigue vacío, recurrir a los más populares. |
+| **Resultado Real** | Validó los tres escalones del flujo de contingencia del catálogo de manera exacta. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-082
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-082** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Métodos:** `get_my_latest_courses()`, `get_featured_home_courses()` y `get_popular_courses()` – Subextractores del catálogo. |
+| **Precondiciones** | Parchear el método central de lectura general de metadatos `frappe.get_all`. |
+| **Datos de Entrada** | Parámetros internos de ordenamiento y límite estricto de 3 registros de salida. |
+| **Resultado Esperado** | Ejecutar de forma independiente cada método validando que use las columnas correctas (`course` o `name`) y aplique la opción de descompresión `pluck`. |
+| **Resultado Real** | Todas las llamadas unitarias retornaron colecciones consistentes bajo las condiciones de filtrado correspondientes. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-083
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-083** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_my_batches()` – Estrategia de recuperación y caída de batches para estudiantes. |
+| **Precondiciones** | Mockear las funciones de obtención de batches recientes, batches futuros (*upcoming*) y detalles de lotes. |
+| **Datos de Entrada** | Arreglos de identificadores de batches simulados. |
+| **Resultado Esperado** | Recuperar prioritariamente las inscripciones del usuario. Si es un alumno nuevo, cargar los próximos grupos del periodo vigente y parsearlos uno a uno garantizando que no se listen objetos vacíos. |
+| **Resultado Real** | Resolvió la cascada protectora y completó el filtrado de objetos válidos sin excepciones. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-084
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-084** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Métodos:** `get_my_latest_batches()` y `get_upcoming_batches()` – Filtros de lotes vigentes. |
+| **Precondiciones** | Interceptar el formateador de tiempo y la consulta general de tablas del framework de Frappe. |
+| **Datos de Entrada** | Filtros lógicos de publicación activos (`published: 1`). |
+| **Resultado Esperado** | Devolver arreglos limpios mediante `pluck`, limitando la salida a un máximo de 4 elementos para optimizar la carga en la vista de la interfaz de usuario. |
+| **Resultado Real** | Cumplió con los límites de paginación y las restricciones de publicación de forma transparente. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-085
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-085** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `delete_programming_exercise()` – Eliminación de entidades de código y purga de intentos. |
+| **Precondiciones** | Inyectar contexto de privilegios elevados de Administrador y mockear la remoción física con `frappe.db.delete`. |
+| **Datos de Entrada** | `exercise="Ex1"`. |
+| **Resultado Esperado** | Verificar los roles del usuario. Si está autorizado, limpiar primero todas las entregas asociadas de los alumnos en la tabla secundaria y posteriormente eliminar la entidad base del ejercicio. |
+| **Resultado Real** | Ejecutó exactamente las dos llamadas atómicas de borrado respetando el orden de integridad referencial de los datos. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-086
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-086** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_lesson_completion_stats()` – Estadísticas avanzadas mediante Query Builder cruzado. |
+| **Precondiciones** | Mockear la construcción encadenada de sentencias SQL (`from_`, `join`, `left_join`, `groupby`) de PyPika. |
+| **Datos de Entrada** | Curso con ID `"Course 1"` y un contexto de usuario no autorizado. |
+| **Resultado Esperado** | Lanzar un `ValidationError` si no hay permisos docentes. Si está autorizado, resolver las uniones múltiples y extraer el conteo total agrupado por lección. |
+| **Resultado Real** | El sistema controló correctamente la excepción por defecto de Frappe y simuló el retorno de la agregación SQL. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-087
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-087** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_badges()` – Extracción de insignias de gamificación. |
+| **Precondiciones** | Parchear el validador estricto `has_lms_role`. |
+| **Datos de Entrada** | ID del miembro consultado. |
+| **Resultado Esperado** | Denegar el acceso si el usuario carece de roles. Consultar y devolver el listado enriquecido de la tabla `LMS Badge Assignment` si pasa el filtro. |
+| **Resultado Real** | Validó los permisos con precisión y extrajo el diccionario con los atributos visuales de las insignias. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-088
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-088** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `clear_demo_data()` – Purga automatizada de datos de instalación inicial. |
+| **Precondiciones** | Interceptar `frappe.delete_doc` y la rutina en cascada `delete_course` usando un administrador de sistema. |
+| **Datos de Entrada** | Ninguno. |
+| **Resultado Esperado** | Verificar la existencia de quizzes de demostración, cursos de guía y usuarios predeterminados (ej. `john.doe@example.com`). Ejecutar un borrado iterativo forzado e inhabilitar la bandera global de demo. |
+| **Resultado Real** | Todos los ciclos de eliminación (Quiz, Cursos y Usuarios) se invocaron de manera exhaustiva en los simuladores de la BD. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-089
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-089** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `search_users_by_role()` – Buscador dinámico por roles con serialización JSON. |
+| **Precondiciones** | Inyectar una constante controlada `LMS_ROLES` y falsear las llamadas a tablas relacionales de Frappe. |
+| **Datos de Entrada** | Búsquedas vacías, peticiones con roles inválidos `["Invalid Role"]` y búsquedas válidas por texto parcial (`txt="One"`). |
+| **Resultado Esperado** | Abortar el proceso y lanzar error si los roles no son parte del esquema LMS. Realizar una búsqueda anidada (primero por rol y luego por nombre/email), excluyendo cuentas de Administrator y Guest, devolviendo una estructura compatible con selectores Frontend. |
+| **Resultado Real** | Paginó, procesó y adaptó los diccionarios de salida correctamente al estándar requerido por la interfaz de usuario. |
+| **Estado** | `PASSED` |
+
 # LMS-Batch
 
 ## UT-LMS-BATCH-001
