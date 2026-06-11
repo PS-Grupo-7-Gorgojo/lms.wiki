@@ -6,7 +6,7 @@
 
 Este documento define el plan, la estrategia, los recursos y los casos de prueba para las **pruebas de integración del backend de Frappe LMS**. Su propósito es garantizar que los 13 módulos identificados interactúen correctamente entre sí, respetando las dependencias funcionales y técnicas del sistema.
 
-### 1.2 Alcance (qué se prueba y qué NO)
+### 1.2 Alcance 
 
 | **Dentro del alcance (Backend)** | **Fuera del alcance** |
 |:---|:---|
@@ -30,8 +30,8 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 
 **Referencias:**
 - Documentación oficial de Frappe Framework: https://frappeframework.com/docs
-- Repositorio del proyecto: (tu repo aquí)
-- Estándar de referencia: IEEE 829-2008 (adaptado)
+- Repositorio del proyecto:
+- Estándar de referencia: IEEE 829-2008 
 
 ---
 
@@ -65,7 +65,7 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 ┌─────────────────────────────────────────────────────────┐
 │  ENTORNO DE PRUEBAS DE INTEGRACIÓN (BACKEND)            │
 ├─────────────────────────────────────────────────────────┤
-│  Base de datos:  MariaDB 10.3 (Docker real)             │
+│  Base de datos:  MariaDB 10.3 (Docker)                  │
 │  Cache/Queue:    Redis (3 instancias:                   |
 |                  cache, queue, socketio)                │
 │  Framework:      Frappe Bench completo                  │
@@ -90,10 +90,10 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 
 ### 4.1 Enfoque elegido
 
-**Mixto (Bottom-Up para módulos base + Top-Down para módulos de alto nivel)**
+**Mixto (Bottom-Up para módulos base y Top-Down para módulos de alto nivel)**
 
-- **Bottom-Up** para módulos 1-5 (Configuración → Usuarios → Cursos → Matrículas → Evaluaciones): los más estables y fundamentales.
-- **Top-Down** para módulos 8-11 (Certificaciones → Pagos → Badges): dependen de módulos ya integrados.
+- **Bottom-Up**: Para módulos 1-5 (Configuración -> Usuarios -> Cursos -> Matrículas -> Evaluaciones): son los más estables y fundamentales.
+- **Top-Down**: Para módulos 8-11 (Certificaciones -> Pagos -> Badges): dependen de módulos que ya se tienen integrados.
 
 ### 4.2 Orden de integración de módulos
 
@@ -113,11 +113,11 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 | 12 | Importación/Exportación | (3) | Mixta |
 | 13 | Búsqueda MariaDB Index (Índice MariaDB) | (independiente) | Paralelo |
 
-**Justificación:** El orden está definido por dependencias reales (ej: no hay matrícula sin curso, no hay certificado sin evaluación completada). Los badges se prueban al final porque reaccionan a cambios en cualquier otro módulo.
+El orden está definido por dependencias reales. Por ejemplo: no hay matrícula sin curso, no hay certificado sin evaluación completada. Los badges se prueban al final porque reaccionan a cambios en cualquier otro módulo.
 
 ---
 
-## 5. RIESGOS DE CALIDAD (FMEA)
+## 5. RIESGOS DE CALIDAD 
 
 | ID | Riesgo | Impacto | Probabilidad | Mitigación |
 |:---|:---|:---|:---|:---|
@@ -137,7 +137,7 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 - [ ] Entorno de pruebas levantado (MariaDB + Redis + bench)
 - [ ] App `frappe/payments` instalada en el site
 - [ ] Código fuente del módulo `lms` disponible en la rama correspondiente
-- [ ] Pruebas unitarias de módulos individuales pasadas (al menos 80% de cobertura)
+- [ ] Pruebas unitarias de módulos individuales pasadas [al menos 85% de cobertura]
 - [ ] Casos de prueba priorizados aprobados por Test Lead
 
 ### 6.2 Exit Criteria (qué define que terminamos)
@@ -145,7 +145,7 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 - [ ] 100% de los casos de prueba críticos (P0) ejecutados y aprobados
 - [ ] ≥ 90% de los casos de prueba de alta prioridad (P1) ejecutados y aprobados
 - [ ] Cobertura de código ≥ 75% para módulos integrados
-- [ ] Sin defectos bloqueantes (severidad crítica o alta) abiertos
+- [ ] Sin defectos bloqueantes abiertos (severidad crítica o alta)
 - [ ] Reporte final entregado al Docente
 
 ### 6.3 Stopping Criteria (cuándo pausamos)
@@ -159,7 +159,7 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 
 ## 7. CASOS DE PRUEBA (Tabla Priorizada)
 
-> **Prioridades:** P0 = crítico (sin esto no hay integración válida), P1 = alto, P2 = medio, P3 = bajo.
+> **Prioridades:** P0 = crítico, P1 = alto, P2 = medio, P3 = bajo.
 
 ### 7.1 Módulo 1-2: Configuración + Usuarios
 
