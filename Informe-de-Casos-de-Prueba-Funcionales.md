@@ -412,6 +412,10 @@ Se ingresó un título de 101 caracteres. El sistema automaticamente desactiva e
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1650" height="747" alt="image" src="https://github.com/user-attachments/assets/7080d6e6-2659-4f45-99bc-ee61ae4a76f7" />
+<img width="1650" height="528" alt="image" src="https://github.com/user-attachments/assets/62be3f2f-52f3-429c-a15f-5b3dc16a04cf" />
+<img width="1647" height="892" alt="image" src="https://github.com/user-attachments/assets/03b295ee-a417-457a-809c-7a058ca63a2f" />
+
       Dentro de la edición de un curso, se agregó un capítulo con título "Introducción" y se guardó. El capítulo apareció en la lista.
     </td>
   </tr>
@@ -449,6 +453,8 @@ Se ingresó un título de 101 caracteres. El sistema automaticamente desactiva e
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1647" height="561" alt="image" src="https://github.com/user-attachments/assets/30e2a9ff-751b-4bc8-8f8f-e68bb8fcd103" />
+
       Se intentó guardar un capítulo con el campo de título vacío. El sistema mostró el error y no lo creó.
     </td>
   </tr>
@@ -486,6 +492,9 @@ Se ingresó un título de 101 caracteres. El sistema automaticamente desactiva e
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1638" height="862" alt="Captura de pantalla 2026-06-10 224145" src="https://github.com/user-attachments/assets/040799c2-fb06-4913-8692-0548452698b2" />
+<img width="1641" height="752" alt="image" src="https://github.com/user-attachments/assets/97377dd2-a0b9-4cc6-a494-d38a7d543d57" />
+
       Se agregó una lección con título "Variables" y include_in_preview=true. Al ver la página pública del curso (sin estar inscrito), la lección era visible.
     </td>
   </tr>
@@ -493,7 +502,7 @@ Se ingresó un título de 101 caracteres. El sistema automaticamente desactiva e
 
 <br>
 
-### CPF-0002-P04: Validación de longitud máxima de título de lección (101 caracteres)
+### CPF-0002-P04: Validación de longitud máxima de título de lección (141 caracteres)
 
 <table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
   <tr style="background-color: #B4A7D6; font-weight: bold;">
@@ -505,7 +514,7 @@ Se ingresó un título de 101 caracteres. El sistema automaticamente desactiva e
   </tr>
   <tr>
     <td style="padding: 8px; border: 1px solid black;">CPF-0002-P04</td>
-    <td style="padding: 8px; border: 1px solid black;">Verificar que el título de la lección no puede exceder 100 caracteres.</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el título de la lección no puede exceder 140 caracteres.</td>
     <td style="padding: 8px; border: 1px solid black;">Manual</td>
     <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
     <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
@@ -515,16 +524,18 @@ Se ingresó un título de 101 caracteres. El sistema automaticamente desactiva e
     <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
   </tr>
   <tr>
-    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El título no puede exceder 100 caracteres"</td>
-    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El título no puede exceder 100 caracteres"</td>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El título no puede exceder 140 caracteres"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El título no puede exceder 140 caracteres"</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se intentó guardar una lección con título de 101 caracteres. El sistema mostró el error correspondiente.
-    </td>
+      
+<img width="1650" height="640" alt="Captura de pantalla 2026-06-10 224330" src="https://github.com/user-attachments/assets/ba91aefb-8682-4416-b97d-25c12232ef21" />
+
+Se intentó guardar una lección con título de 141 caracteres. El sistema desactiva automaticamente el input y trunca el texto si es pegado    </td>
   </tr>
 </table>
 
@@ -545,7 +556,7 @@ Se ingresó un título de 101 caracteres. El sistema automaticamente desactiva e
     <td style="padding: 8px; border: 1px solid black;">Verificar que al eliminar un capítulo, se eliminan también sus lecciones en cascada.</td>
     <td style="padding: 8px; border: 1px solid black;">Manual</td>
     <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
-    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+    <td style="padding: 8px; border: 1px solid black;">Se obtuvo un comportamiento distinto</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
@@ -553,14 +564,378 @@ Se ingresó un título de 101 caracteres. El sistema automaticamente desactiva e
   </tr>
   <tr>
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Confirmación y eliminación en cascada</td>
-    <td colspan="3" style="padding: 8px; border: 1px solid black;">Confirmación y eliminación en cascada</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error, no se puede borrar el capitulo</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se eliminó un capítulo que contenía dos lecciones. El sistema solicitó confirmación y tras aceptar, el capítulo y sus lecciones desaparecieron.
+<img width="1667" height="775" alt="image" src="https://github.com/user-attachments/assets/ca7d2cd3-1995-47b5-bb9f-ea8ee17b83ac" />
+
+      Se eliminó un capítulo que contenía una leccion. El sistema emitio una alerta, no se puede eliminar si tiene lecciones asociadas
+    </td>
+  </tr>
+</table>
+
+
+---
+
+## CPF-0003 - Configuración de precios y certificación (lógica condicional)
+### CPF-0003-P01: Certificado automático gratuito
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0003-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un curso con completion_certificate=true y sin costo otorga certificado automático al finalizar.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Curso gratuito, certificado automático</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Curso gratuito, certificado automático</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1653" height="512" alt="Captura de pantalla 2026-06-10 225219" src="https://github.com/user-attachments/assets/9767e480-a48b-4131-83ea-8c09e512d6bd" />
+<img width="1653" height="902" alt="Captura de pantalla 2026-06-10 225305" src="https://github.com/user-attachments/assets/c1fa5822-eafd-48fd-9f2b-23dfe576573d" />
+
+
+      Se configuró un curso con completion_certificate=true, paid_course=false, paid_certificate=false. Esto hace que sea posible crear el curso con certificado.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0003-P02: Curso de pago sin certificado de pago
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0003-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un curso de pago requiere amount y currency.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Curso de pago configurado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Curso de pago configurado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1650" height="515" alt="Captura de pantalla 2026-06-10 225437" src="https://github.com/user-attachments/assets/4d9b60f7-63bd-4fb5-be2c-895b28a361ef" />
+<img width="1645" height="905" alt="image" src="https://github.com/user-attachments/assets/dc928cbb-8f2e-4d9d-b4b8-d700cc3450f4" />
+
+      Se activó paid_course=true, amount=0.01, currency="USD". El curso se guardó y muestra el precio.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0003-P03: Certificado de pago sin curso de pago
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0003-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un certificado de pago requiere amount, currency, evaluador y timezone.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Certificado de pago, requiere monto y moneda</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Certificado de pago, requiere monto y moneda</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1638" height="512" alt="image" src="https://github.com/user-attachments/assets/69fa006d-ddd0-4f20-9016-5ab76a848d5d" />
+<img width="1656" height="617" alt="image" src="https://github.com/user-attachments/assets/a6b03c4b-dc3e-4d4f-ae3e-90ffc9746f47" />
+
+      Se activó paid_certificate=true, paid_course=false, con evaluador y timezone válidos. El sistema exigió amount y currency.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0003-P04: Validación de amount = 0
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0003-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el monto debe ser mayor a cero si se requiere pago.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">El sistema creo el curso de paga con monto 0</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El monto debe ser mayor a cero"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema creo el curso con los parametros definidos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1643" height="508" alt="Captura de pantalla 2026-06-10 225849" src="https://github.com/user-attachments/assets/f852f498-8432-4a79-b027-8b303dc833cd" />
+<img width="1645" height="895" alt="image" src="https://github.com/user-attachments/assets/01683570-6c68-4ccf-a8f6-eea16ac5f8f5" />
+
+      Se configuró paid_course=true con amount=0. El sistema mostró el error y no permitió guardar.
+    </td>
+  </tr>
+<table>
+
+<br>
+
+### CPF-0003-P05: Validación de evaluador requerido en certificado de pago
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0003-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que para certificado de pago se requiere evaluador y zona horaria.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Evaluador y zona horaria son requeridos"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Evaluador y zona horaria son requeridos"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1647" height="513" alt="image" src="https://github.com/user-attachments/assets/13a71e8d-83f2-4828-95a5-669fd8b1e4c6" />
+
+      Se activó paid_certificate=true sin asignar evaluador. El sistema mostró el error correspondiente.
+    </td>
+  </tr>
+</table>
+
+
+## CPF-0003 - Edición y eliminación de curso
+### CPF-0004-P01: Editar título de curso
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0004-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede editar el título de un curso existente.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Título actualizado, resto de datos sin cambios</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Título actualizado, resto de datos sin cambios</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1650" height="445" alt="image" src="https://github.com/user-attachments/assets/0ce8c67c-221e-4542-966c-b34cc15007f0" />
+<img width="1597" height="883" alt="image" src="https://github.com/user-attachments/assets/9970ac07-359a-4580-a85c-200e4adba804" />
+
+      Se editó un curso existente cambiando el título de "Curso Python" a "Python Avanzado". Al guardar, el nuevo título se reflejó en la lista de cursos y el resto de los datos (instructores, categoría, etc.) permanecieron sin cambios.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0004-P02: Editar fecha de publicación a fecha pasada
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0004-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede establecer una fecha de publicación pasada (retroactiva).</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Fecha guardada correctamente (publicación retroactiva permitida)</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Fecha guardada correctamente (publicación retroactiva permitida)</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1651" height="617" alt="image" src="https://github.com/user-attachments/assets/8b9ef3e6-4e94-4f6f-b765-3ed4e14c087c" />
+<img width="1646" height="902" alt="image" src="https://github.com/user-attachments/assets/fbb1e04b-fdab-4235-9d93-8a780e859b5b" />
+
+      Se editó un curso y se cambió la fecha de publicación a "2023-01-01" (una fecha anterior a la actual). El sistema aceptó el cambio y la fecha quedó registrada correctamente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0004-P03: Eliminar curso sin capítulos ni enrollments
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0004-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede eliminar un curso que no tiene capítulos ni inscripciones, previa confirmación.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Curso eliminado permanentemente (previa confirmación)</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Curso eliminado permanentemente (previa confirmación)</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1640" height="517" alt="image" src="https://github.com/user-attachments/assets/41b26f56-5a85-447e-9589-c547713ae8a8" />
+<img width="1643" height="450" alt="image" src="https://github.com/user-attachments/assets/c4018940-6668-4429-bf84-0cbf65e4e82b" />
+
+      Se seleccionó un curso sin capítulos ni enrollments, se hizo clic en "Eliminar", se confirmó la acción en el diálogo emergente. El curso desapareció de la lista y no fue posible encontrarlo en búsquedas posteriores.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0004-P04: Eliminar curso con enrollments activos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0004-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que no se puede eliminar un curso con inscripciones activas sin una advertencia o bloqueo.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Bloquear eliminación o mostrar advertencia de dependencias</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Bloquear eliminación o mostrar advertencia de dependencias</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1261" height="442" alt="image" src="https://github.com/user-attachments/assets/ea3cf2bd-5320-4013-9ad3-b2a2dcb28ddc" />
+<img width="1152" height="437" alt="image" src="https://github.com/user-attachments/assets/bf71c384-8644-44ea-a6b1-de44e8361c33" />
+
+      Se intentó eliminar un curso que tenía estudiantes inscritos. El sistema mostró un mensaje de advertencia: "No se puede eliminar el curso porque tiene inscripciones activas" o bloqueó la opción de eliminar. No se permitió la eliminación.
     </td>
   </tr>
 </table>
