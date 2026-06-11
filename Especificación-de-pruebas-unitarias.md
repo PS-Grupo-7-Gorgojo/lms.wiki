@@ -5014,3 +5014,143 @@
 | **Resultado Esperado** | El filtro resultante debe ser sobreescrito automáticamente inyectando la llave `owner` asociada al email del usuario actual en sesión. |
 | **Resultado Real** | |
 | **Estado** | `POR EJECUTAR` |
+
+### UT-LMS-API-011
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-011** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Métodos:** `get_job_opportunities()` y `get_job_opportunities_count()` – Listado y conteo de bolsa de empleo. |
+| **Precondiciones** | Entorno transaccional activo con el DocType `Job Opportunity`. |
+| **Datos de Entrada** | `filters=None`, `or_filters=None`. |
+| **Resultado Esperado** | `get_job_opportunities()` debe retornar una estructura de tipo `list` y `get_job_opportunities_count()` debe retornar un tipo `int`. |
+| **Resultado Real** | Retornó una lista de registros y el conteo entero correspondiente sin excepciones de base de datos. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-012
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-012** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_chart_details()` – Estructura métrica del Dashboard. |
+| **Precondiciones** | Base de datos de pruebas inicializada. |
+| **Datos de Entrada** | Ninguno. |
+| **Resultado Esperado** | El método debe retornar un diccionario conteniendo obligatoriamente las llaves métricas del negocio: `enrollments`, `courses`, `users` y `certifications`. |
+| **Resultado Real** | Retornó un diccionario de configuración de gráficos completo con todas las llaves requeridas para el frontend. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-013
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-013** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_branding()` – Carga de configuración visual corporativa. |
+| **Precondiciones** | Registro único activo en el DocType `Website Settings`. |
+| **Datos de Entrada** | Ninguno. |
+| **Resultado Esperado** | Retornar un diccionario que exponga como mínimo el campo global `app_name` mapeado desde la caché o la base de datos. |
+| **Resultado Real** | Retornó el diccionario con las propiedades de branding deseadas sin lanzar excepciones. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-014
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-014** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_unsplash_photos()` – Simulación de integración con API externa. |
+| **Precondiciones** | Uso del decorador `@patch` para interceptar la conexión saliente de red. |
+| **Datos de Entrada** | `keyword="universidad"`. |
+| **Resultado Esperado** | Interceptar la petición simulando una respuesta estructurada fija con claves `id` y `url` para verificar el procesamiento seguro sin consumir cuotas de API reales. |
+| **Resultado Real** | El Mock devolvió con éxito la lista simulada de longitud 1 con el ID exacto asignado. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-015
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-015** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_evaluator_details()` – Restricciones de seguridad por rol jerárquico. |
+| **Precondiciones** | Usuario en sesión configurado como invitado (`Guest`). |
+| **Datos de Entrada** | `evaluator="test@evaluator.com"`. |
+| **Resultado Esperado** | Detonar de forma controlada una excepción del tipo `frappe.PermissionError` debido a la validación estricta de `frappe.only_for()`. |
+| **Resultado Real** | El framework atrapó correctamente la excepción de permisos bloqueando el acceso al intruso. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-016
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-016** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_count_of_certified_members()` – Aislamiento de consultas Query Builder. |
+| **Precondiciones** | Uso de `@patch` para el método `get_certification_query`. |
+| **Datos de Entrada** | `filters=None`. |
+| **Resultado Esperado** | Sobrescribir la ejecución SQL para simular una lista controlada de 3 objetos de certificación y validar que la función retorne exactamente el entero `3`. |
+| **Resultado Real** | Retornó el entero exacto `3` tras interceptar el método de consulta con éxito. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-017
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-017** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_certification_categories()` – Extracción de tags de certificados publicados. |
+| **Precondiciones** | Inicialización del ecosistema de testing de Frappe. |
+| **Datos de Entrada** | Ninguno. |
+| **Resultado Esperado** | Ejecutar la rutina y retornar una estructura tipo `list` que represente las categorías procesadas en formato de etiquetas. |
+| **Resultado Real** | Devolvió una lista limpia procesando correctamente las reglas lógicas internas de la API. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-018
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-018** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_all_users()` – Doble validación de políticas de acceso. |
+| **Precondiciones** | Alternancia de sesiones en el bloque transaccional (`Guest` / `Administrator`). |
+| **Datos de Entrada** | Ninguno. |
+| **Resultado Esperado** | Detonar un `PermissionError` para el usuario `Guest` y retornar un diccionario mapeado con usuarios habilitados al autenticar como `Administrator`. |
+| **Resultado Real** | Falló bajo la sesión anónima de forma segura y retornó un diccionario estructurado bajo privilegios de administración. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-019
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-019** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_sidebar_settings()` – Configuración dinámica del menú lateral. |
+| **Precondiciones** | Sesión del sistema inicializada como `Administrator`. |
+| **Datos de Entrada** | Ninguno. |
+| **Resultado Esperado** | Retornar un diccionario que exponga las llaves por defecto del menú (`courses`, `certifications`, etc.) simulando o leyendo el documento único de ajustes del LMS. |
+| **Resultado Real** | Devolvió el diccionario con la estructura correcta mapeando las opciones del panel lateral. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-020
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-020** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Métodos:** `update_sidebar_item()` y `delete_sidebar_item()` – CRUD simulado de elementos personalizados. |
+| **Precondiciones** | Inyección de `MagicMock` en la capa transaccional de base de datos (`frappe.db`). |
+| **Datos de Entrada** | `webpage="test-page"`, `icon="icon-1"`. |
+| **Resultado Esperado** | Validar de forma aislada el comportamiento de la lógica ante registros preexistentes (invocando `set_value`), registros nuevos (invocando `insert()`) y eliminación (invocando `delete()`) evadiendo fallos físicos de llaves foráneas. |
+| **Resultado Real** | Las afirmaciones de invocación (`assert_called_once`) se cumplieron perfectamente certificando el flujo interno. |
+| **Estado** | `PASSED` |
