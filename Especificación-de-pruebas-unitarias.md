@@ -12,6 +12,8 @@
 
 - [LMS Batch](#LMS-Batch)
 
+- [LMS Certificate Request](#lms-certificate-request)
+
 - [Utils](#Utils)
 
 
