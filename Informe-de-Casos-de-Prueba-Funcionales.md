@@ -1250,8 +1250,8 @@ Se intentó guardar una lección con título de 141 caracteres. El sistema desac
     <td style="padding: 8px; border: 1px solid black;">CPF-0005-P05</td>
     <td style="padding: 8px; border: 1px solid black;">Verificar que la lección actual (CurrentLesson) debe pertenecer al curso seleccionado.</td>
     <td style="padding: 8px; border: 1px solid black;">Manual</td>
-    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
-    <td style="padding: 8px; border: 1px solid black;">El sistema permite enrolamientos de lecciones que no pertenecen a un cruso</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Fallido</td>
+    <td style="padding: 8px; border: 1px solid black;">El sistema permite enrolamientos de lecciones que no pertenecen a un curso</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
@@ -3651,7 +3651,7 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
     <td style="padding: 8px; border: 1px solid black;">CPF-0020-P05</td>
     <td style="padding: 8px; border: 1px solid black;">Verificar que MaximumAttempts no puede ser negativo.</td>
     <td style="padding: 8px; border: 1px solid black;">Manual</td>
-    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Fallido</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Fallo critico</td>
     <td style="padding: 8px; border: 1px solid black;">Se encontraron defectos</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
@@ -3770,7 +3770,7 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
     <td style="padding: 8px; border: 1px solid black;">CPF-0021-P02</td>
     <td style="padding: 8px; border: 1px solid black;">Verificar que el enunciado de la pregunta es obligatorio.</td>
     <td style="padding: 8px; border: 1px solid black;">Manual</td>
-    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Fallo</td>
     <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
@@ -4407,7 +4407,7 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   <tr>
   <tr>
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar un curso"</td>
-    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema permite la creación </td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema permite la creación de assignments sin curso asociado </td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
