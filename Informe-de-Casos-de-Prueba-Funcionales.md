@@ -91,3 +91,477 @@ Las pruebas se distribuyeron en dos entornos de sistemas operativos Windows para
 ---
 
 ## 3. Resultados de Ejecución
+
+## Índice
+
+- [RF-001 - Gestión de Cursos](#rf-001---gestión-de-cursos)
+  - [CPF-0001 - Creación de curso básico](#cpf-0001---creación-de-curso-básico)
+  - [CPF-0002 - Capítulos y lecciones](#cpf-0002---capítulos-y-lecciones)
+  - [CPF-0003 - Pricing y certificación](#cpf-0003---pricing-y-certificación)
+  - [CPF-0004 - Edición y eliminación](#cpf-0004---edición-y-eliminación)
+- [RF-002 - Gestión de Enrollments](#rf-002---gestión-de-enrollments)
+  - [CPF-0005 - Creación de enrollment](#cpf-0005---creación-de-enrollment)
+  - [CPF-0006 - Edición de enrollment (comentarios, TODOs)](#cpf-0006---edición-de-enrollment-comentarios-todos)
+  - [CPF-0007 - Eliminación de enrollment](#cpf-0007---eliminación-de-enrollment)
+- [RF-003 - Gestión de Reseñas](#rf-003---gestión-de-reseñas)
+  - [CPF-0008 - Creación de reseña](#cpf-0008---creación-de-reseña)
+  - [CPF-0009 - Edición de reseña (incluye respuesta)](#cpf-0009---edición-de-reseña-incluye-respuesta)
+  - [CPF-0010 - Eliminación de reseña](#cpf-0010---eliminación-de-reseña)
+- [RF-004 - Gestión de Batches](#rf-004---gestión-de-batches)
+  - [CPF-0011 - Creación de batch](#cpf-0011---creación-de-batch)
+  - [CPF-0012 - Edición de batch](#cpf-0012---edición-de-batch)
+  - [CPF-0013 - Eliminación de batch](#cpf-0013---eliminación-de-batch)
+- [RF-005 - Gestión de Enrollments de Batch](#rf-005---gestión-de-enrollments-de-batch)
+  - [CPF-0014 - Creación de enrollment de batch](#cpf-0014---creación-de-enrollment-de-batch)
+  - [CPF-0015 - Edición de enrollment de batch](#cpf-0015---edición-de-enrollment-de-batch)
+  - [CPF-0016 - Eliminación de enrollment de batch](#cpf-0016---eliminación-de-enrollment-de-batch)
+- [RF-006 - Gestión de Feedback de Batch](#rf-006---gestión-de-feedback-de-batch)
+  - [CPF-0017 - Creación de feedback](#cpf-0017---creación-de-feedback)
+  - [CPF-0018 - Edición de feedback](#cpf-0018---edición-de-feedback)
+  - [CPF-0019 - Eliminación de feedback](#cpf-0019---eliminación-de-feedback)
+- [RF-007 - Gestión de Quizzes](#rf-007---gestión-de-quizzes)
+  - [CPF-0020 - Creación de quiz y opciones](#cpf-0020---creación-de-quiz-y-opciones)
+  - [CPF-0021 - Gestión de preguntas](#cpf-0021---gestión-de-preguntas)
+  - [CPF-0022 - Submissions y gestión global](#cpf-0022---submissions-y-gestión-global)
+- [RF-008 - Gestión de Assignments](#rf-008---gestión-de-assignments)
+  - [CPF-0023 - Creación de assignment](#cpf-0023---creación-de-assignment)
+  - [CPF-0024 - Edición de assignment](#cpf-0024---edición-de-assignment)
+  - [CPF-0025 - Visualización de submissions](#cpf-0025---visualización-de-submissions)
+  - [CPF-0026 - Eliminación de assignment](#cpf-0026---eliminación-de-assignment)
+- [RF-009 - Gestión de Programming Exercises](#rf-009---gestión-de-programming-exercises)
+  - [CPF-0027 - Creación de ejercicio](#cpf-0027---creación-de-ejercicio)
+  - [CPF-0028 - Edición de ejercicio](#cpf-0028---edición-de-ejercicio)
+  - [CPF-0029 - Eliminación de ejercicio](#cpf-0029---eliminación-de-ejercicio)
+  - [CPF-0030 - Prueba del ejercicio](#cpf-0030---prueba-del-ejercicio)
+  - [CPF-0031 - Submissions y ejecución de código](#cpf-0031---submissions-y-ejecución-de-código)
+
+---
+
+# RF-001 - Gestión de Cursos
+
+## CPF-0001 - Creación de curso básico
+
+### CPF-0001-P01: Creación de curso con datos válidos (borrador)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0001-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede crear un curso en estado borrador con título, instructor, categoría válidos.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Curso creado en estado borrador</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Curso creado en estado borrador</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      
+<img width="1000" height="350" alt="Captura de pantalla 2026-06-10 215247" src="https://github.com/user-attachments/assets/3ca174d7-acdb-4f75-8380-ee9d3f1f467c" />
+<img width="1000" height="605" alt="image" src="https://github.com/user-attachments/assets/ca462d2a-e09d-47b3-9ea3-498505c9bf8d" />
+
+
+      Se accedió al formulario de creación de curso, se completaron todos los campos válidos (Title="Curso Python", Instructors=["ash@ipp.com"], Category="Programación", published=false). Se guardó y se verificó que el curso aparecía en la lista con estado borrador.
+  </tr>
+</table>
+
+<br>
+
+### CPF-0001-P02: Validación de título vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0001-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al dejar el título vacío se muestra mensaje de error.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El título es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El título es requerido"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1638" height="342" alt="Captura de pantalla 2026-06-10 215744" src="https://github.com/user-attachments/assets/581bf499-f378-408c-9e63-7606b9b765bf" />
+
+
+  </tr>
+</table>
+
+<br>
+
+### CPF-0001-P03: Validación de longitud máxima del título (141 caracteres)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0001-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el título no puede exceder 140 caracteres.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El título no puede exceder 140 caracteres"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El título no puede exceder 140 caracteres"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1652" height="557" alt="image" src="https://github.com/user-attachments/assets/4a8c6a1c-2a3b-487b-8ca3-272f5e1f9a02" />
+      
+
+Se ingresó un título de 101 caracteres. El sistema automaticamente desactiva el input para el texto, tambien se trato de copiar texto, pero el sistema lo trunca
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0001-P04: Validación de instructor requerido
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0001-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se debe seleccionar al menos un instructor.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar al menos un instructor"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "Debe seleccionar al menos un instructor"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1648" height="542" alt="Captura de pantalla 2026-06-10 220957" src="https://github.com/user-attachments/assets/951f7cbf-3acc-486d-a8db-caf266b3e1c4" />
+
+      Se dejó la lista de instructores vacía. Al guardar, el sistema mostró el mensaje de error correspondiente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0001-P05: Publicación con opción "Próximamente" (upcoming) activa
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0001-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que un curso publicado con upcoming=true muestra etiqueta "Próximamente" y no aparece destacado si featured=false.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Curso visible, etiqueta "Próximamente", no destacado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Curso visible, etiqueta "Próximamente", no destacado</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1641" height="551" alt="Captura de pantalla 2026-06-10 221128" src="https://github.com/user-attachments/assets/edc3935b-4145-44d7-bed5-6e812cb1af69" />
+<img width="1680" height="275" alt="Captura de pantalla 2026-06-10 221357" src="https://github.com/user-attachments/assets/d69a85de-fb84-4add-8b4a-9f68156bdc69" />
+
+      Se creó un curso con published=true, upcoming=true, featured=false. En el catálogo aparecía con la etiqueta "Próximamente" y no en la sección destacada.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0001-P06: Curso no publicado no es visible aunque tenga upcoming y featured
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0001-P06</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que si published=false, el curso no es visible en catálogo aunque upcoming y featured sean true.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Curso no visible (upcoming y featured sin efecto)</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Curso no visible (upcoming y featured sin efecto)</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1640" height="561" alt="Captura de pantalla 2026-06-10 221506" src="https://github.com/user-attachments/assets/8fdcaac3-8860-4710-b00b-8a7dbe6055c6" />
+<img width="1647" height="267" alt="Captura de pantalla 2026-06-10 221550" src="https://github.com/user-attachments/assets/0669109d-e210-4756-8789-736e9aee825a" />
+
+
+      Se creó un curso con published=false, upcoming=true, featured=true. No aparecía en el catálogo público. Al cambiar published=true, sí aparecía.
+    </td>
+  </tr>
+</table>
+
+---
+
+## CPF-0002 - Capítulos y lecciones
+
+### CPF-0002-P01: Crear capítulo con título válido
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0002-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede crear un capítulo con título válido y asociarlo a un curso.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Capítulo creado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Capítulo creado</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Dentro de la edición de un curso, se agregó un capítulo con título "Introducción" y se guardó. El capítulo apareció en la lista.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0002-P02: Validación de título de capítulo vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0002-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que no se puede crear un capítulo sin título.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El título del capítulo es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El título del capítulo es requerido"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó guardar un capítulo con el campo de título vacío. El sistema mostró el error y no lo creó.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0002-P03: Crear lección con previsualización habilitada
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0002-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que una lección con include_in_preview=true es visible en vista previa del curso.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Lección creada, visible en preview</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Lección creada, visible en preview</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se agregó una lección con título "Variables" y include_in_preview=true. Al ver la página pública del curso (sin estar inscrito), la lección era visible.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0002-P04: Validación de longitud máxima de título de lección (101 caracteres)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0002-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el título de la lección no puede exceder 100 caracteres.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El título no puede exceder 100 caracteres"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El título no puede exceder 100 caracteres"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se intentó guardar una lección con título de 101 caracteres. El sistema mostró el error correspondiente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0002-P05: Eliminación de capítulo con lecciones (cascada)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0002-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al eliminar un capítulo, se eliminan también sus lecciones en cascada.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Confirmación y eliminación en cascada</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Confirmación y eliminación en cascada</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+      Se eliminó un capítulo que contenía dos lecciones. El sistema solicitó confirmación y tras aceptar, el capítulo y sus lecciones desaparecieron.
+    </td>
+  </tr>
+</table>
+
