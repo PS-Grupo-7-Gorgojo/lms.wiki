@@ -167,7 +167,7 @@ Acciones: (A) Curso visible en catálogo, (B) Mostrar etiqueta "Próximamente", 
 |----|------------------|--------------------|-----|
 | P01 | Title="Curso Python", Instructors=["Ana"], Category="Programación", published=false | Curso creado en estado borrador, sin fecha publicada | Válido |
 | P02 | Title vacío | Error: "El título es requerido" | PE-001 |
-| P03 | Title de 101 caracteres | Error: "El título no puede exceder 100 caracteres" | VL-001 |
+| P03 | Title de 140 caracteres | Error: "El título no puede exceder 140 caracteres" | VL-001 |
 | P04 | Instructors lista vacía | Error: "Debe seleccionar al menos un instructor" | PE-002 |
 | P05 | published=true, upcoming=true, featured=false | Curso visible, etiqueta "Próximamente", no destacado | TD-002 |
 | P06 | published=false, upcoming=true, featured=true | Curso no visible (upcoming y featured no tienen efecto) | TD-005 |
