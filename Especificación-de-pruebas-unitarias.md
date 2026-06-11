@@ -5288,6 +5288,202 @@
 | **Resultado Real** | Las afirmaciones de invocación (`assert_called_once`) se cumplieron perfectamente certificando el flujo interno. |
 | **Estado** | `PASSED` |
 
+### UT-LMS-API-021
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-021** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `delete_lesson()` – Permisos restrictivos para eliminación de lecciones. |
+| **Precondiciones** | Inyección de `False` en el método de validación `can_modify_course`. |
+| **Datos de Entrada** | `lesson="Lesson 1"`, `chapter="Chapter 1"`. |
+| **Resultado Esperado** | Detonar controladamente un `frappe.PermissionError` al intentar eliminar una lección en un curso sin privilegios de edición. |
+| **Resultado Real** | El sistema bloqueó la acción lanzando la excepción de permisos de forma correcta. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-022
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-022** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `delete_lesson()` – Ejecución del flujo transaccional de borrado. |
+| **Precondiciones** | Simulación de permisos aprobados y lista con múltiples lecciones mediante Mocks. |
+| **Datos de Entrada** | `lesson="Lesson 1"`, `chapter="Chapter 1"`. |
+| **Resultado Esperado** | Ejecutar la remoción del array local, disparar dos borrados en BD (`Lesson Reference` y `Course Progress`) y llamar al limpiador físico de documentos de Frappe. |
+| **Resultado Real** | Se confirmaron las llamadas exactas a la base de datos y la desvinculación completa del DocType. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-023
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-023** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `update_index()` – Recálculo secuencial de orden de lecciones. |
+| **Precondiciones** | Lista ordenada de strings en memoria que emulan las lecciones. |
+| **Datos de Entrada** | `lessons=["Lesson A", "Lesson B", "Lesson C"]`, `chapter="Chapter 1"`. |
+| **Resultado Esperado** | Ejecutar iterativamente `frappe.db.set_value` tantas veces como elementos existan para reasignar el índice (`idx`) sumando `+1`. |
+| **Resultado Real** | El mock de base de datos registró exactamente 3 llamadas de actualización secuencial exitosas. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-024
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-024** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `update_chapter_index()` – Reordenamiento de capítulos de un curso. |
+| **Precondiciones** | Simulación de permisos de edición aprobados. |
+| **Datos de Entrada** | `chapter="Chapter 2"`, `course="Course 1"`, `idx=0`. |
+| **Resultado Esperado** | Remover el capítulo de su posición actual, insertarlo en el índice objetivo (`0`) y actualizar los valores correlativos en MariaDB. |
+| **Resultado Real** | Completó el reordenamiento lógico y actualizó los índices de todos los capítulos en el contenedor de BD. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-025
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-025** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_members()` – Restricción de lectura a nivel de endpoint global. |
+| **Precondiciones** | Sesión del usuario configurada explícitamente como `Guest`. |
+| **Datos de Entrada** | `search="Test"`. |
+| **Resultado Esperado** | Restringir el acceso arrojando un `PermissionError` a través de la directiva de seguridad `frappe.only_for(["Moderator"])`. |
+| **Resultado Real** | El framework interceptó la sesión anónima e impidió la filtración del padrón de miembros. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-026
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-026** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_members()` – Mapeo dinámico y estructuración de roles de usuarios. |
+| **Precondiciones** | Uso de aserción flexible para mitigar discrepancias entre estructuras de datos tipo lista (`roles`) o cadena (`role`). |
+| **Datos de Entrada** | `search="Test"`. |
+| **Resultado Esperado** | Interceptar consultas a los DocTypes `User` y `Has Role` (con `pluck`) y comprobar que el objeto retornado inyecte el rol de negocio asignado. |
+| **Resultado Real** | Retornó exitosamente la lista de miembros adaptándose a la matriz dinámica con el rol de `Moderator` validado. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-027
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-027** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `check_app_permission()` – Compuerta lógica de entrada a la aplicación. |
+| **Precondiciones** | Evaluación secuencial alternando roles del sistema y roles de la aplicación LMS. |
+| **Datos de Entrada** | Cambios de contexto de sesión (`Administrator` / `Standard User`). |
+| **Resultado Esperado** | Retornar `True` de forma directa para el Administrador raíz y evaluar dinámicamente mediante `has_lms_role()` para usuarios regulares. |
+| **Resultado Real** | Ambos flujos condicionales retornaron verdadero bajo los entornos simulados correctos. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-028
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-028** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `save_evaluation_details()` – Upsert de evaluaciones de certificados. |
+| **Precondiciones** | Sesión con privilegios suficientes y simulación del método `frappe.db.exists`. |
+| **Datos de Entrada** | Datos de métricas de tiempo, notas y strings de relación de curso. |
+| **Resultado Esperado** | Flujo dual: si el ID existe, actualiza mediante `set_value`. Si es falso, inicializa un `new_doc`, mapea los campos e invoca `.insert()`. |
+| **Resultado Real** | Ejecutó correctamente la bifurcación lógica, aislando las llamadas transaccionales de base de datos. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-029
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-029** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `delete_documents()` – Eliminación selectiva y validación de metadatos de módulos. |
+| **Precondiciones** | Simulación del objeto `meta` retornado por el framework de Frappe. |
+| **Datos de Entrada** | `doctype="LMS Course"`, `documents=["Course 1"]`. |
+| **Resultado Esperado** | Aprobar la purga si `meta.module == "LMS"`. Lanzar una excepción de bloqueo si se intenta alterar un DocType ajeno al alcance del sistema. |
+| **Resultado Real** | Completó el borrado de las entidades LMS y disparó la excepción protectora en el escenario Core de manera controlada. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-030
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-030** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_payment_gateway_details()` – Extracción y parseo de pasarelas de pago. |
+| **Precondiciones** | Inyección de comportamiento encadenado (`side_effect`) en la carga de documentos de configuración. |
+| **Datos de Entrada** | `payment_gateway="Stripe"`. |
+| **Resultado Esperado** | Cargar los parámetros del controlador de red, transformar sus metadatos y retornar un diccionario unificado listo para ser renderizado por el Frontend. |
+| **Resultado Real** | Devolvió el esquema mapeado con las claves de configuración deseadas sin errores de ejecución de código. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-031
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-031** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_announcements()` – Control de visibilidad de comunicados de batches. |
+| **Precondiciones** | Control estricto de roles combinados y tablas de matrícula (`LMS Batch Enrollment`). |
+| **Datos de Entrada** | `batch="Batch 1"`. |
+| **Resultado Esperado** | Bloquear con error de permisos si no es estudiante del batch ni Moderador; retornar el listado inyectando la foto de caché si se tienen las credenciales. |
+| **Resultado Real** | Validó los dos caminos de acceso de forma segura, procesando la carga de imágenes sin excepciones. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-032
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-032** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `delete_course()` – Limpieza y desvinculación total en cascada de un curso. |
+| **Precondiciones** | Intercepción múltiple con `side_effect` para alimentar los bucles `for` anidados de capítulos, lecciones y tópicos de discusión. |
+| **Datos de Entrada** | `course="Course A"`. |
+| **Resultado Esperado** | Recorrer secuencialmente toda la estructura de árbol del curso y disparar la eliminación en cascada de todas las tablas dependientes en MariaDB. |
+| **Resultado Real** | Todos los ciclos iterativos se ejecutaron con éxito, validando el llamado masivo de destrucción lógica sin errores de punteros. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-033
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-033** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `give_discussions_permission()` – Inicialización masiva de políticas DocPerm. |
+| **Precondiciones** | Mockear la persistencia del método `.save()` en el documento de configuración. |
+| **Datos de Entrada** | Ninguno. |
+| **Resultado Esperado** | Iterar la matriz combinatoria de 2 DocTypes por 4 roles clave y forzar la creación de exactamente 8 registros con permisos de lectura/escritura integrados. |
+| **Resultado Real** | Completó el bucle registrando exactamente las 8 llamadas de guardado esperadas. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-034
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-034** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `upsert_chapter()` – Alta y modificación de capítulos con validación de existencia. |
+| **Precondiciones** | Doble parche crítico: interceptar `frappe.new_doc` para la entidad y `frappe.get_doc` para asegurar que el curso padre ficticio no arroje un `DoesNotExistError`. |
+| **Datos de Entrada** | `title="Capitulo 1"`, `course="Curso A"`, `is_scorm_package=False`. |
+| **Resultado Esperado** | Validar los permisos del curso, omitir flujos SCORM, mapear el diccionario mediante un objeto `_dict`, actualizar la entidad y salvar los cambios. |
+| **Resultado Real** | Superó la comprobación de existencia del curso transaccional y completó las aserciones de guardado en el Mock con éxito. |
+| **Estado** | `PASSED` |
+
 # LMS-Batch
 
 ## UT-LMS-BATCH-001
