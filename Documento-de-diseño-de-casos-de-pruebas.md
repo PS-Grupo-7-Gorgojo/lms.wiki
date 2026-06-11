@@ -322,6 +322,543 @@ Acciones: (A) Eliminar directamente, (B) Eliminar en cascada (capítulos/leccion
 ---
 
 
+# Casos de Prueba Funcionales para RF-002 - Gestión de Enrollments
+
+## CPF-0005: Creación de enrollment (inscripción de usuario a un curso)
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0005 |
+| **Funcionalidad** | Creación de enrollment |
+| **Descripción** | Verificar que se puede inscribir un usuario en un curso existente, especificando pago, imagen de miembro, lección actual, origen de batch, y opción de compra de certificado. Se validan campos obligatorios y relaciones. |
+| **Requisito Asociado** | RF-002.1 |
+| **Precondiciones** | Existencia de al menos un curso y un usuario en el sistema. Existencia de lecciones en el curso (para CurrentLesson). Existencia de batches (opcional). |
+| **Datos de Entrada** | Curso (selección), Usuario (selección), Payment (texto/status), MemberImage (URL/archivo), CurrentLesson (selección de lección del curso), Enrollment from Batch (selección de batch opcional), Purchased certificate (bool + selección de certificado). |
+| **Pasos de Ejecución** | 1. Acceder a la sección "Enrollments". 2. Hacer clic en "Añadir nuevo enrollment". 3. Seleccionar curso y usuario. 4. Completar demás campos. 5. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia, Análisis de valores límite, Tablas de decisión |
+| **Prioridad** | Alta |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-002-PE-001 | Course | Curso existente | Curso no seleccionado, curso inexistente |
+| RF-002-PE-002 | User | Usuario existente | Usuario no seleccionado, usuario inexistente |
+| RF-002-PE-003 | Payment | Texto no vacío (o estado válido) | Vacío, no aplica |
+| RF-002-PE-004 | CurrentLesson | Lección perteneciente al curso seleccionado | Lección de otro curso, lección no seleccionada |
+| RF-002-PE-005 | Enrollment from Batch | Batch existente o vacío (opcional) | Batch inexistente |
+| RF-002-PE-006 | Purchased certificate | true / false | - |
+
+### Análisis de valores límite (AVL)
+
+No se identifican valores límite numéricos en la creación de enrollment (los campos son mayormente referenciales). Se omiten tablas AVL.
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) El usuario ya está inscrito en el curso, (2) Se selecciona Purchased certificate = true, (3) Se selecciona Enrollment from Batch.  
+Acciones: (A) Permitir inscripción, (B) Mostrar error "Usuario ya inscrito", (C) Requerir selección de certificado válido, (D) Asociar automáticamente al batch.
+
+| ID | (1) | (2) | (3) | Acciones |
+|----|-----|-----|-----|----------|
+| RF-002-TD-001 | F | F | F | A (inscripción simple) |
+| RF-002-TD-002 | F | V | F | A + C (certificado comprado) |
+| RF-002-TD-003 | F | F | V | A + D (asociado a batch) |
+| RF-002-TD-004 | V | - | - | B (no permite reinscripción) |
+
+### Catálogo de pruebas (CPF-0005) - 6 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Curso existente, usuario no inscrito, sin certificado, sin batch | Enrollment creado correctamente | TD-001 |
+| P02 | Curso existente, usuario ya inscrito | Error: "El usuario ya está inscrito en este curso" | TD-004 |
+| P03 | Curso sin seleccionar | Error: "Debe seleccionar un curso" | PE-001 |
+| P04 | Usuario inexistente | Error: "Usuario no encontrado" | PE-002 |
+| P05 | CurrentLesson seleccionada de otro curso (no pertenece al curso actual) | Error: "La lección no pertenece al curso seleccionado" | PE-004 |
+| P06 | Purchased certificate=true, certificado válido seleccionado | Enrollment con certificado comprado, marca correspondiente | TD-002 |
+
+---
+
+## CPF-0006: Edición de enrollment (modificación y gestión de comentarios/TODOs)
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0006 |
+| **Funcionalidad** | Edición de enrollment |
+| **Descripción** | Verificar que se puede modificar un enrollment existente (cambiar Payment, CurrentLesson, etc.), así como añadir comentarios y asignar TODOs. |
+| **Requisito Asociado** | RF-002.2 |
+| **Precondiciones** | Existencia de un enrollment previamente creado. Usuario autenticado con permisos de edición. |
+| **Datos de Entrada** | Mismos que creación (editables): Payment, MemberImage, CurrentLesson, Enrollment from Batch, Purchased certificate; además: Comment (texto), TODO (descripción, fecha, asignado a). |
+| **Pasos de Ejecución** | 1. Ir a lista de enrollments. 2. Seleccionar uno y hacer clic en "Editar". 3. Modificar campos. 4. Agregar comentario. 5. Asignar TODO. 6. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia |
+| **Prioridad** | Alta |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-002-PE-007 | Comment | Texto hasta 500 caracteres | Vacío permitido? >500 caracteres |
+| RF-002-PE-008 | TODO description | Texto no vacío | Vacío |
+| RF-002-PE-009 | TODO due date | Fecha futura o presente | Fecha pasada (si se requiere futura) |
+
+### Catálogo de pruebas (CPF-0006) - 4 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Modificar CurrentLesson a otra lección del mismo curso | Enrollment actualizado con nueva lección actual | |
+| P02 | Cambiar Payment de "Pendiente" a "Completado" | Estado de pago actualizado | |
+| P03 | Agregar comentario "Necesita repasar módulo 2" | Comentario guardado y visible en el enrollment | |
+| P04 | Asignar TODO: "Revisar tarea", fecha 2025-12-31, a "Profesor A" | TODO creado y asociado al enrollment | |
+
+---
+
+## CPF-0007: Eliminación de enrollment
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0007 |
+| **Funcionalidad** | Eliminación de enrollment |
+| **Descripción** | Verificar que se puede eliminar una inscripción de un usuario en un curso, con confirmación previa. |
+| **Requisito Asociado** | RF-002.3 |
+| **Precondiciones** | Existencia de un enrollment activo. |
+| **Datos de Entrada** | Confirmación de eliminación (sí/no). |
+| **Pasos de Ejecución** | 1. Ir a lista de enrollments. 2. Seleccionar un enrollment. 3. Hacer clic en "Eliminar". 4. Confirmar o cancelar. |
+| **Técnicas de Prueba** | Tabla de decisión (confirmación) |
+| **Prioridad** | Alta |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) Usuario confirma eliminación.  
+Acciones: (A) Eliminar enrollment, (B) No eliminar.
+
+| ID | (1) | Acción |
+|----|-----|--------|
+| RF-002-TD-005 | V | A |
+| RF-002-TD-006 | F | B |
+
+### Catálogo de pruebas (CPF-0007) - 3 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Confirmar eliminación | Enrollment eliminado permanentemente | TD-005 |
+| P02 | Cancelar eliminación | Enrollment permanece sin cambios | TD-006 |
+| P03 | Eliminar enrollment que tiene historial de comentarios/TODOs | Los comentarios y TODOs se eliminan en cascada (o se desasocian) | Depende de regla de negocio |
+
+---
+
+## Resumen del requisito RF-002
+
+| CPF | Descripción | Pruebas |
+|-----|-------------|---------|
+| CPF-0005 | Creación de enrollment | 6 |
+| CPF-0006 | Edición de enrollment (comentarios, TODOs) | 4 |
+| CPF-0007 | Eliminación de enrollment | 3 |
+| **Total** | | **13** |
+
+---
+# Casos de Prueba Funcionales para RF-003 - Gestión de Reseñas de Cursos
+---
+
+## CPF-0008: Creación de reseña (calificación con estrellas y comentario)
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0008 |
+| **Funcionalidad** | Creación de reseña de curso |
+| **Descripción** | Verificar que un usuario (estudiante o administrador) puede añadir una calificación con 5 estrellas y un comentario (review) a un curso. Se validan campos obligatorios, rango de rating y longitud del comentario. |
+| **Requisito Asociado** | RF-003.1 |
+| **Precondiciones** | Usuario autenticado. Existencia de al menos un curso. El usuario debe haber finalizado el curso (depende de política) o tener permiso para reseñar. |
+| **Datos de Entrada** | Curso (selección), Rating (número entero 1-5), Review (texto, opcional o requerido según reglas). |
+| **Pasos de Ejecución** | 1. Acceder a la página del curso. 2. Ir a sección "Reseñas". 3. Seleccionar rating (estrellas). 4. Escribir review. 5. Enviar. |
+| **Técnicas de Prueba** | Partición de equivalencia, Análisis de valores límite, Tablas de decisión |
+| **Prioridad** | Media |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-003-PE-001 | Rating | 1, 2, 3, 4, 5 (enteros) | 0, negativo, >5, decimal, texto, vacío |
+| RF-003-PE-002 | Review (texto) | Texto de 1 a 500 caracteres | Vacío (si es requerido), >500 caracteres |
+| RF-003-PE-003 | Course | Curso existente | Curso no seleccionado, curso sin permiso para reseñar |
+
+### Análisis de valores límite (AVL)
+
+| ID | Campo | Límite inferior válido | Límite inferior no válido | Límite superior válido | Límite superior no válido |
+|----|-------|------------------------|---------------------------|------------------------|----------------------------|
+| RF-003-VL-001 | Rating | 1 | 0 | 5 | 6 |
+| RF-003-VL-002 | Review (longitud) | 1 carácter (si requerido) | 0 (vacío si requerido) | 500 caracteres | 501 caracteres |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) El usuario ya ha reseñado este curso, (2) El review (texto) es obligatorio según política, (3) Rating válido.  
+Acciones: (A) Crear reseña, (B) Error "Ya reseñaste este curso", (C) Error "Review requerido".
+
+| ID | (1) | (2) | (3) | Acciones |
+|----|-----|-----|-----|----------|
+| RF-003-TD-001 | F | F | V | A |
+| RF-003-TD-002 | F | V | V | A (si review no vacío), C (si review vacío) |
+| RF-003-TD-003 | V | - | - | B |
+| RF-003-TD-004 | F | - | F (rating inválido) | Error de rating |
+
+### Catálogo de pruebas (CPF-0008) - 6 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Curso existente, Rating=5, Review="Excelente curso" | Reseña creada correctamente | Válido |
+| P02 | Rating=0 | Error: "El rating debe ser entre 1 y 5" | VL-001 inferior no válido |
+| P03 | Rating=6 | Error: "El rating debe ser entre 1 y 5" | VL-001 superior no válido |
+| P04 | Rating=3.5 (decimal) | Error: "El rating debe ser un número entero" | PE-001 |
+| P05 | Review de 501 caracteres | Error: "El comentario no puede exceder 500 caracteres" | VL-002 |
+| P06 | Usuario ya reseñó el curso | Error: "Ya has reseñado este curso" | TD-003 |
+
+---
+
+## CPF-0009: Edición de reseña (modificación de rating y review, y añadir respuesta)
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0009 |
+| **Funcionalidad** | Edición de reseña |
+| **Descripción** | Verificar que el autor de la reseña o un administrador puede modificar el rating y el comentario, así como añadir una respuesta a la reseña. |
+| **Requisito Asociado** | RF-003.2 |
+| **Precondiciones** | Existencia de una reseña previa. Usuario autenticado como autor de la reseña o administrador. |
+| **Datos de Entrada** | Nuevo rating (1-5), nuevo review (texto), respuesta (texto). |
+| **Pasos de Ejecución** | 1. Acceder a la reseña creada. 2. Hacer clic en "Editar". 3. Modificar rating y/o review. 4. Añadir respuesta en campo adicional. 5. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia, Análisis de valores límite |
+| **Prioridad** | Media |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-003-PE-004 | New Rating | 1-5 | mismo que PE-001 |
+| RF-003-PE-005 | New Review | 1-500 caracteres | vacío, >500 |
+| RF-003-PE-006 | Response | 1-500 caracteres (opcional) | >500 |
+
+### Análisis de valores límite (AVL)
+
+| ID | Campo | Límite inf válido | Límite inf no válido | Límite sup válido | Límite sup no válido |
+|----|-------|-------------------|----------------------|-------------------|----------------------|
+| RF-003-VL-003 | New Review | 1 | 0 | 500 | 501 |
+| RF-003-VL-004 | Response | 1 | 0 (vacío permitido) | 500 | 501 |
+
+### Catálogo de pruebas (CPF-0009) - 4 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Cambiar rating de 5 a 4, review "Bueno" | Reseña actualizada correctamente | |
+| P02 | Nuevo review de 501 caracteres | Error: "Máximo 500 caracteres" | VL-003 |
+| P03 | Añadir respuesta "Gracias por tu comentario" | Respuesta guardada y visible junto a la reseña | |
+| P04 | Usuario no autorizado (ni autor ni admin) intenta editar | Error de permisos o botón de edición no visible | |
+
+---
+
+## CPF-0010: Eliminación de reseña
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0010 |
+| **Funcionalidad** | Eliminación de reseña |
+| **Descripción** | Verificar que el autor de la reseña o un administrador puede eliminar una reseña existente, con confirmación previa. |
+| **Requisito Asociado** | RF-003.3 |
+| **Precondiciones** | Existencia de una reseña. Usuario autenticado con permisos de eliminación (autor o admin). |
+| **Datos de Entrada** | Confirmación de eliminación (sí/no). |
+| **Pasos de Ejecución** | 1. Acceder a la reseña. 2. Hacer clic en "Eliminar". 3. Confirmar o cancelar. |
+| **Técnicas de Prueba** | Tabla de decisión |
+| **Prioridad** | Media |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) Usuario confirma eliminación.  
+Acciones: (A) Eliminar reseña, (B) No eliminar.
+
+| ID | (1) | Acción |
+|----|-----|--------|
+| RF-003-TD-005 | V | A |
+| RF-003-TD-006 | F | B |
+
+### Catálogo de pruebas (CPF-0010) - 3 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Confirmar eliminación | Reseña eliminada permanentemente | TD-005 |
+| P02 | Cancelar eliminación | Reseña permanece sin cambios | TD-006 |
+| P03 | Usuario no autorizado intenta eliminar | Error de permisos o botón de eliminar no visible | |
+
+---
+
+## Resumen del requisito RF-003
+
+| CPF | Descripción | Pruebas |
+|-----|-------------|---------|
+| CPF-0008 | Creación de reseña | 6 |
+| CPF-0009 | Edición de reseña (incluye respuesta) | 4 |
+| CPF-0010 | Eliminación de reseña | 3 |
+| **Total** | | **13** |
+
+---
+
+# Casos de Prueba Funcionales para RF-004 - Gestión de Batches
+
+---
+
+## CPF-0011: Creación de batch (cohorte o grupo de curso)
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0011 |
+| **Funcionalidad** | Creación de batch |
+| **Descripción** | Verificar que un administrador puede crear un batch con configuración de fechas, capacidad, instructores, medio, proveedor de conferencia, notificaciones, cursos asociados, etc. Se validan campos obligatorios, fechas coherentes y cupo. |
+| **Requisito Asociado** | RF-004.1 |
+| **Precondiciones** | Usuario autenticado como administrador. Existencia de cursos, instructores, plantillas de correo preconfiguradas (opcional). |
+| **Datos de Entrada** | title, published, start_date, end_date, allow_self_enrollment, start_time, end_time, timezone, seat_count, category, certification, evaluation, description, instructors, batch_details, medium (Online), confirmation_email_template, conferencing_provider, notification_sent, video_link, meta_image, courses (lista), batch_details_raw. |
+| **Pasos de Ejecución** | 1. Acceder a "Batches" → "Crear nuevo batch". 2. Completar el formulario. 3. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia, Análisis de valores límite, Tablas de decisión |
+| **Prioridad** | Alta |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-004-PE-001 | title | 1-100 caracteres | Vacío, >100 |
+| RF-004-PE-002 | start_date | Fecha <= end_date | Posterior a end_date, vacía |
+| RF-004-PE-003 | end_date | Fecha >= start_date | Anterior a start_date, vacía |
+| RF-004-PE-004 | seat_count | Entero positivo (1-9999) | 0, negativo, decimal, texto |
+| RF-004-PE-005 | timezone | Zona horaria válida | Vacío, inválida |
+| RF-004-PE-006 | medium | "Online" (u otros predefinidos) | Valor no permitido |
+| RF-004-PE-007 | courses | Lista de al menos 1 curso | Vacía |
+| RF-004-PE-008 | instructors | Lista de al menos 1 instructor | Vacía |
+
+### Análisis de valores límite (AVL)
+
+| ID | Campo | Límite inferior válido | Límite inferior no válido | Límite superior válido | Límite superior no válido |
+|----|-------|------------------------|---------------------------|------------------------|----------------------------|
+| RF-004-VL-001 | title | 1 carácter | 0 | 100 | 101 |
+| RF-004-VL-002 | seat_count | 1 | 0 | 9999 | 10000 |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) allow_self_enrollment = true, (2) seat_count > enrolled_count (cupo disponible), (3) published = true.  
+Acciones: (A) Permitir auto-inscripción, (B) Rechazar auto-inscripción, (C) Mostrar warning de cupo lleno.
+
+| ID | (1) | (2) | (3) | Acciones |
+|----|-----|-----|-----|----------|
+| RF-004-TD-001 | V | V | V | A |
+| RF-004-TD-002 | V | F | V | B + C |
+| RF-004-TD-003 | F | - | V | B (no auto-inscripción) |
+| RF-004-TD-004 | V | V | F | B (batch no publicado) |
+
+### Catálogo de pruebas (CPF-0011) - 6 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | title="Batch Python", start_date=2025-01-01, end_date=2025-01-31, seat_count=30, courses=[curso1], medium=Online | Batch creado correctamente | Válido |
+| P02 | title vacío | Error: "El título es requerido" | PE-001 |
+| P03 | start_date > end_date (2025-02-01, 2025-01-31) | Error: "La fecha de inicio debe ser anterior a la fecha de fin" | PE-002 |
+| P04 | seat_count=0 | Error: "El cupo debe ser al menos 1" | VL-002 |
+| P05 | allow_self_enrollment=true, seat_count=1, enrolled_count=1 (sin cupo) | Auto-inscripción no disponible, warning cupo lleno | TD-002 |
+| P06 | published=false | Batch no visible para auto-inscripción, aunque allow_self_enrollment=true | TD-004 |
+
+---
+
+## CPF-0012: Edición de batch
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0012 |
+| **Funcionalidad** | Edición de batch |
+| **Descripción** | Verificar que se puede modificar cualquier campo de un batch existente, incluyendo fechas, cupo, cursos, instructores, etc. Se aplican las mismas validaciones que en creación. |
+| **Requisito Asociado** | RF-004.2 |
+| **Precondiciones** | Existencia de un batch previamente creado. Usuario administrador. |
+| **Datos de Entrada** | Mismos que creación (cualquier campo editable). |
+| **Pasos de Ejecución** | 1. Acceder a lista de batches. 2. Seleccionar uno y hacer clic en "Editar". 3. Modificar campos. 4. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia (reutilizar PE de CPF-0011) |
+| **Prioridad** | Alta |
+
+### Catálogo de pruebas (CPF-0012) - 4 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Cambiar title de "Batch Python" a "Batch Python Avanzado" | Título actualizado correctamente | |
+| P02 | Reducir seat_count de 30 a 10, cuando ya hay 15 inscritos | Error: "El nuevo cupo no puede ser menor al número de inscritos actuales" o permitir con advertencia | Depende de regla |
+| P03 | Cambiar start_date a una fecha posterior a la original, pero sin conflictos | Fecha actualizada correctamente | |
+| P04 | Agregar un nuevo curso a la lista de courses | Curso asociado correctamente | |
+
+---
+
+## CPF-0013: Eliminación de batch
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0013 |
+| **Funcionalidad** | Eliminación de batch |
+| **Descripción** | Verificar que se puede eliminar un batch, manejando dependencias (enrollments de batch asociados). |
+| **Requisito Asociado** | RF-004.3 |
+| **Precondiciones** | Existencia de un batch con diferentes niveles de dependencias (sin enrollments, con enrollments). |
+| **Datos de Entrada** | Confirmación de eliminación (sí/no). |
+| **Pasos de Ejecución** | 1. Acceder a edición del batch. 2. Hacer clic en "Eliminar". 3. Confirmar o cancelar. |
+| **Técnicas de Prueba** | Tabla de decisión |
+| **Prioridad** | Alta |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) El batch tiene enrollments activos.  
+Acciones: (A) Eliminar batch (y enrollments en cascada), (B) Bloquear eliminación con advertencia.
+
+| ID | (1) | Acción |
+|----|-----|--------|
+| RF-004-TD-005 | F | A |
+| RF-004-TD-006 | V | B (o A con confirmación extra) |
+
+### Catálogo de pruebas (CPF-0013) - 3 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Eliminar batch sin enrollments, confirmar | Batch eliminado permanentemente | TD-005 |
+| P02 | Cancelar eliminación | Batch permanece sin cambios | |
+| P03 | Eliminar batch con enrollments activos | Bloquear o mostrar advertencia "Hay inscripciones activas, ¿desea eliminarlas también?" | TD-006 |
+
+---
+
+## Resumen del requisito RF-004
+
+| CPF | Descripción | Pruebas |
+|-----|-------------|---------|
+| CPF-0011 | Creación de batch | 6 |
+| CPF-0012 | Edición de batch | 4 |
+| CPF-0013 | Eliminación de batch | 3 |
+| **Total** | | **13** |
+
+---
+
+# Casos de Prueba Funcionales para RF-005 - Gestión de Enrollments de Batch
+
+---
+
+## CPF-0014: Creación de enrollment de batch (inscripción de un miembro a un batch)
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0014 |
+| **Funcionalidad** | Creación de enrollment de batch |
+| **Descripción** | Verificar que un administrador puede inscribir a un miembro en un batch específico, ingresando email, nombre, usuario, imagen, batch, pago, fuente y confirmación de envío de correo. Se validan campos obligatorios, formato de email y existencia de batch. |
+| **Requisito Asociado** | RF-005.1 |
+| **Precondiciones** | Usuario autenticado como administrador. Existencia de al menos un batch previamente creado. |
+| **Datos de Entrada** | email (string), member_name (string), member_username (string), member_image (URL/archivo), batch (selección), payment (texto/status), source (texto), confirmation_email_sent (boolean). |
+| **Pasos de Ejecución** | 1. Acceder a "Batch Enrollments". 2. Hacer clic en "Añadir nuevo enrollment". 3. Completar el formulario. 4. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia, Análisis de valores límite, Tablas de decisión |
+| **Prioridad** | Alta |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-005-PE-001 | email | Formato de correo válido (usuario@dominio.com) | Vacío, formato inválido (sin @, sin dominio), correo ya existente? (depende de reglas) |
+| RF-005-PE-002 | member_name | Cadena no vacía (1-100 caracteres) | Vacío |
+| RF-005-PE-003 | member_username | Cadena no vacía (1-50 caracteres), alfanumérico | Vacío, caracteres especiales no permitidos |
+| RF-005-PE-004 | batch | Batch existente | Batch no seleccionado, batch inexistente |
+| RF-005-PE-005 | payment | Texto no vacío (ej. "Completado", "Pendiente") | Vacío |
+| RF-005-PE-006 | source | Texto (opcional) | (sin clase inválida si es opcional) |
+| RF-005-PE-007 | confirmation_email_sent | true / false | - |
+
+### Análisis de valores límite (AVL)
+
+| ID | Campo | Límite inferior válido | Límite inferior no válido | Límite superior válido | Límite superior no válido |
+|----|-------|------------------------|---------------------------|------------------------|----------------------------|
+| RF-005-VL-001 | member_name | 1 carácter | 0 | 100 | 101 |
+| RF-005-VL-002 | member_username | 1 carácter | 0 | 50 | 51 |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) El email ya está inscrito en el mismo batch, (2) confirmation_email_sent = true, (3) batch tiene cupo disponible.  
+Acciones: (A) Crear enrollment, (B) Error "Miembro ya inscrito en este batch", (C) Enviar correo de confirmación, (D) Error "Cupo lleno".
+
+| ID | (1) | (2) | (3) | Acciones |
+|----|-----|-----|-----|----------|
+| RF-005-TD-001 | F | F | V | A |
+| RF-005-TD-002 | F | V | V | A + C |
+| RF-005-TD-003 | V | - | - | B |
+| RF-005-TD-004 | F | F | F | D |
+
+### Catálogo de pruebas (CPF-0014) - 6 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | email="alumno@ejemplo.com", member_name="Juan Perez", batch=existente, payment="Completado" | Enrollment creado correctamente | TD-001 |
+| P02 | email vacío | Error: "El email es requerido" | PE-001 |
+| P03 | email="correo_invalido" | Error: "Formato de email inválido" | PE-001 |
+| P04 | member_name de 101 caracteres | Error: "El nombre no puede exceder 100 caracteres" | VL-001 |
+| P05 | batch inexistente | Error: "Batch no encontrado" | PE-004 |
+| P06 | confirmation_email_sent=true | Enrollment creado y se envía correo de confirmación | TD-002 |
+
+---
+
+## CPF-0015: Edición de enrollment de batch
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0015 |
+| **Funcionalidad** | Edición de enrollment de batch |
+| **Descripción** | Verificar que se puede modificar un enrollment de batch existente (cambiar email, nombre, pago, fuente, etc.) y que se respetan las validaciones. |
+| **Requisito Asociado** | RF-005.2 |
+| **Precondiciones** | Existencia de un enrollment de batch creado previamente. Usuario administrador. |
+| **Datos de Entrada** | Mismos que creación (campos editables). |
+| **Pasos de Ejecución** | 1. Acceder a lista de enrollments de batch. 2. Seleccionar uno y hacer clic en "Editar". 3. Modificar campos. 4. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia (reutilizar PE de CPF-0014) |
+| **Prioridad** | Alta |
+
+### Catálogo de pruebas (CPF-0015) - 3 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Cambiar email a "nuevo@ejemplo.com" | Email actualizado correctamente | |
+| P02 | Cambiar payment de "Pendiente" a "Completado" | Estado de pago actualizado | |
+| P03 | Cambiar batch a otro batch existente | Enrollment movido al nuevo batch (verificar integridad) | |
+
+---
+
+## CPF-0016: Eliminación de enrollment de batch
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0016 |
+| **Funcionalidad** | Eliminación de enrollment de batch |
+| **Descripción** | Verificar que se puede eliminar la inscripción de un miembro de un batch, con confirmación previa. |
+| **Requisito Asociado** | RF-005.3 |
+| **Precondiciones** | Existencia de un enrollment de batch. |
+| **Datos de Entrada** | Confirmación de eliminación (sí/no). |
+| **Pasos de Ejecución** | 1. Acceder al enrollment. 2. Hacer clic en "Eliminar". 3. Confirmar o cancelar. |
+| **Técnicas de Prueba** | Tabla de decisión |
+| **Prioridad** | Alta |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) Usuario confirma eliminación.  
+Acciones: (A) Eliminar enrollment, (B) No eliminar.
+
+| ID | (1) | Acción |
+|----|-----|--------|
+| RF-005-TD-005 | V | A |
+| RF-005-TD-006 | F | B |
+
+### Catálogo de pruebas (CPF-0016) - 2 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Confirmar eliminación | Enrollment eliminado permanentemente | TD-005 |
+| P02 | Cancelar eliminación | Enrollment permanece sin cambios | TD-006 |
+
+---
+
+## Resumen del requisito RF-005
+
+| CPF | Descripción | Pruebas |
+|-----|-------------|---------|
+| CPF-0014 | Creación de enrollment de batch | 6 |
+| CPF-0015 | Edición de enrollment de batch | 3 |
+| CPF-0016 | Eliminación de enrollment de batch | 2 |
+| **Total** | | **11** |
+
+---
 
 
 
