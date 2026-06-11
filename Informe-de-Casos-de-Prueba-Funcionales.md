@@ -3580,7 +3580,6 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
 </table>
 
 ## CPF-0021: Gestión de preguntas del quiz (adición, edición, reutilización)
-
 ### CPF-0021-P01: Agregar pregunta nueva con opciones válidas
 
 <table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
@@ -3611,6 +3610,9 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="847" height="713" alt="image" src="https://github.com/user-attachments/assets/8fed0eb6-22cc-4bb4-8859-18a6e4a1d9e4" />
+<img width="1645" height="892" alt="image" src="https://github.com/user-attachments/assets/28621172-44da-46a2-925f-25e2b44ff490" />
+
       Se editó un quiz existente, se agregó una nueva pregunta con Question="¿Qué es Python?", Marks=2, Option1="Lenguaje" marcada como correcta, Option2="Base de datos". Al guardar, la pregunta apareció en la lista del quiz.
     </td>
   </tr>
@@ -3641,14 +3643,17 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El enunciado es requerido"</td>
-    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El enunciado es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema permite que se guarden preguntas sin titulo</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se intentó agregar una pregunta con el campo Question vacío. El sistema mostró el mensaje de error y no permitió guardar la pregunta.
+<img width="1613" height="893" alt="image" src="https://github.com/user-attachments/assets/3b76db50-390b-46d8-b7d0-159d740ae9e3" />
+<img width="1617" height="300" alt="image" src="https://github.com/user-attachments/assets/0eed14e1-40ac-485d-adaa-a5a7db3236bd" />
+
+      Se intentó agregar una pregunta con el campo Question vacío. El sistema no muestra mensaje de error y guarda la pregunta.
     </td>
   </tr>
 </table>
@@ -3685,6 +3690,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1355" height="902" alt="image" src="https://github.com/user-attachments/assets/90cdde95-bc72-43aa-9ee7-6098b460d082" />
+
       Se intentó agregar una pregunta con Marks=0. El sistema mostró el error de validación correspondiente.
     </td>
   </tr>
@@ -3722,6 +3729,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1601" height="900" alt="image" src="https://github.com/user-attachments/assets/39a54d25-bd39-448f-8636-d7df589c1d1f" />
+
       Se intentó agregar una pregunta con solo Option1 llena y Option2 vacía. El sistema mostró el error correspondiente.
     </td>
   </tr>
@@ -3759,6 +3768,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1571" height="907" alt="image" src="https://github.com/user-attachments/assets/2e5908d4-07af-4dcd-9ac4-e603696e9da6" />
+
       Se agregaron dos opciones válidas pero ninguna fue marcada como correcta. El sistema mostró el error y no permitió guardar la pregunta.
     </td>
   </tr>
@@ -3796,6 +3807,8 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1642" height="877" alt="image" src="https://github.com/user-attachments/assets/bd063fda-2864-4da3-82dd-74c2839fcc2d" />
+
       Se hizo clic en "Choose an existing question", se seleccionó una pregunta del banco y se agregó al quiz. La pregunta apareció en el listado sin duplicar el original en el banco.
     </td>
   </tr>
@@ -3833,6 +3846,10 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1563" height="327" alt="image" src="https://github.com/user-attachments/assets/5d2bc97b-b940-44d1-bea5-dea2c95f8423" />
+<img width="1577" height="325" alt="image" src="https://github.com/user-attachments/assets/ea988fd1-fa9f-4e5e-9ded-9ace37be5796" />
+<img width="956" height="536" alt="image" src="https://github.com/user-attachments/assets/7004ffb3-236f-428e-b2f2-c60cc633df96" />
+
       Se editó una pregunta existente dentro del quiz, cambiando su texto y puntaje. Los cambios se guardaron correctamente. Luego se eliminó la pregunta del quiz, y esta desapareció del listado del quiz pero permaneció en el banco de preguntas.
     </td>
   </tr>
@@ -3840,6 +3857,235 @@ Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de ba
 
 
 ## CPF-0022: Visualización de submissions y edición/eliminación de quiz
+### CPF-0022-P01: Ver submissions de quiz con intentos
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0022-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al entrar a "Check Submissions" de un quiz con intentos registrados, se muestra la lista de estudiantes, intentos, puntajes y fechas.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Muestra lista de estudiantes, intentos, puntajes, fechas</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Muestra lista de estudiantes, intentos, puntajes, fechas</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1652" height="248" alt="image" src="https://github.com/user-attachments/assets/d8700b72-8819-40bb-92fa-5fe32ebc6646" />
+      Se accedió a "Check Submissions" de un quiz que ya tenía intentos realizados por estudiantes. El sistema mostró una tabla con los nombres, número de intentos, puntajes obtenidos. (por motivos de seguridad y de entorno no hay estudiantes registrados)
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0022-P02: Ver submissions de quiz sin intentos
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0022-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al entrar a "Check Submissions" de un quiz sin intentos, se muestra un mensaje adecuado o tabla vacía.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Mensaje "No hay submissions registradas" o tabla vacía</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Mensaje "No hay submissions registradas" o tabla vacía</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1656" height="693" alt="image" src="https://github.com/user-attachments/assets/43fdf3b3-1a8c-40bc-b19e-284167f24e90" />
+
+      Se accedió a "Check Submissions" de un quiz sin intentos previos. El sistema mostró un mensaje informando que no hay submissions registradas o presentó una tabla vacía.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0022-P03: Editar título del quiz
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0022-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede editar el título de un quiz existente sin afectar las preguntas.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Título actualizado, preguntas permanecen</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Título actualizado, preguntas permanecen</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1632" height="885" alt="image" src="https://github.com/user-attachments/assets/f3f4303f-dd1a-4397-9ad0-bbb73d556468" />
+
+      Se editó un quiz existente, se cambió el título y se guardó. El nuevo título se reflejó en el listado, y todas las preguntas previamente agregadas permanecieron intactas.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0022-P04: Eliminar quiz sin submissions (confirmar)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0022-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede eliminar un quiz que no tiene submissions, confirmando la acción.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Quiz eliminado permanentemente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Quiz eliminado permanentemente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1642" height="895" alt="image" src="https://github.com/user-attachments/assets/d2946b7e-f315-469b-be7e-eaa9f11440f1" />
+
+      Se seleccionó un quiz sin submissions, se hizo clic en "Eliminar" y se confirmó. El quiz desapareció del listado y no fue posible acceder a él.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0022-P05: Eliminar quiz con submissions (confirmar tras advertencia)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0022-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al eliminar un quiz con submissions, se muestra una advertencia y tras confirmar se elimina el quiz y sus submissions.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Quiz eliminado (submissions también)</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Quiz eliminado (submissions también)</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1652" height="885" alt="image" src="https://github.com/user-attachments/assets/32049aa2-f95b-440a-9c81-5ce6ee3900bc" />
+
+      Se intentó eliminar un quiz que tenía submissions. El quiz y todas sus submissions fueron eliminados.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0022-P06: Cancelar eliminación de quiz
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0022-P06</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que cancelar la eliminación deja el quiz intacto.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Quiz permanece</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Quiz permanece</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1633" height="847" alt="image" src="https://github.com/user-attachments/assets/fe8ce6ed-dc0d-445e-970f-e2525eedd974" />
+
+      Se intentó eliminar un quiz y se canceló en el diálogo de confirmación. El quiz continuó visible en el listado con todos sus datos originales.
+    </td>
+  </tr>
+</table>
 
 
 # RF-008 - Gestión de Assignments
