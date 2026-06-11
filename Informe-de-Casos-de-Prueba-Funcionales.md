@@ -939,4 +939,8 @@ Se intentó guardar una lección con título de 141 caracteres. El sistema desac
     </td>
   </tr>
 </table>
-
+---
+# RF-002 - Gestión de Enrollments
+## CPF-0005 - Creación de enrollment
+## CPF-0006 - Edición de enrollment 
+## CPF-0007 - Eliminación de enrollment
