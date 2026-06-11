@@ -12,10 +12,10 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 |:---|:---|
 | Integración entre módulos de backend (1 al 13) | Frontend / UI (Vue.js) |
 | Interacciones con MariaDB y Redis reales | Pagos reales con Razorpay/Stripe |
-| Eventos internos de Frappe (`on_update`, `validate`, `on_trash`) | Zoom API (sin tests implementados) |
-| Hooks y schedulers (invocados directamente) | Scheduler en tiempo real (se prueba por invocación directa) |
+| Eventos internos de Frappe (`on_update`, `validate`, `on_trash`) | Zoom API |
+| Hooks y schedulers (invocados directamente) | Scheduler en tiempo real |
 | Flujos de API que involucran múltiples módulos | Pruebas E2E / Cypress / Playwright |
-| Importación/exportación de cursos | Google Calendar/Meet API (mockeado) |
+| Importación/exportación de cursos | Google Calendar/Meet API |
 | Badges y gamificación (como reacción a eventos) | |
 
 ### 1.3 Definiciones y referencias
