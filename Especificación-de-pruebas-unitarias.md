@@ -6254,6 +6254,62 @@
 | **Resultado Real** | Paginó, procesó y adaptó los diccionarios de salida correctamente al estándar requerido por la interfaz de usuario. |
 | **Estado** | `PASSED` |
 
+### UT-LMS-API-093
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-093** |
+| **Fecha de Ejecución** | 11/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_certification_categories()` – Extracción y filtrado polimórfico de categorías de certificación. |
+| **Precondiciones** | Mockear la respuesta del extractor masivo `frappe.get_all`, inyectando filas con datos parciales y duplicados. |
+| **Datos de Entrada** | Colección de diccionarios conteniendo títulos de cursos, títulos de batches vacíos, datos completamente nulos y nombres duplicados. |
+| **Resultado Esperado** | Recorrer el bucle evaluando la procedencia del nombre comercial. Filtrar registros completamente vacíos, omitir nombres ya existentes en el conjunto de duplicados (`seen`) y retornar un JSON limpio con llaves `label` y `value`. |
+| **Resultado Real** | El algoritmo aisló los datos basura y duplicados, reduciendo las 4 filas de entrada a exactamente 2 categorías únicas aprobadas. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-094
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-094** |
+| **Fecha de Ejecución** | 11/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `update_lesson_index()` – Enrutador y validador de reordenamiento de contenidos de cursos. |
+| **Precondiciones** | Controlar la barrera de seguridad del método `can_modify_course` y mockear las subrutinas de actualización de capítulos origen y destino. |
+| **Datos de Entrada** | Movimientos de lecciones entre capítulos diferentes y desplazamientos internos dentro del mismo capítulo físico. |
+| **Resultado Esperado** | Lanzar una excepción de tipo `PermissionError` si el usuario no es creador o moderador del curso. Si está autorizado, desviar el flujo al helper del capítulo origen y activar la subrutina de destino únicamente si la lección cambió de contenedor (`hasMoved`). |
+| **Resultado Real** | Bloqueó con éxito el acceso no autorizado y coordinó de forma exacta las llamadas a los métodos hijos según la ruta de movimiento. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-095
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-095** |
+| **Fecha de Ejecución** | 11/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `update_source_chapter()` – Gestión de punteros y remoción de índices en el capítulo de origen. |
+| **Precondiciones** | Aislar la función de persistencia global `update_index()` y mockear el borrado directo en base de datos. |
+| **Datos de Entrada** | Arrays de ordenamiento conteniendo listas de lecciones numéricas secuenciales y flags binarios de movimiento. |
+| **Resultado Esperado** | Remover la lección del arreglo de memoria. Si la lección va a otra carpeta, purgar la fila física en la tabla `Lesson Reference`. Si se mueve dentro del mismo capítulo, reinsertar el ID en la nueva posición (`idx`) invocando el regenerador de índices. |
+| **Resultado Real** | Procesó correctamente las alteraciones aritméticas en la lista y coordinó las órdenes de supresión física en base de datos según el escenario. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-096
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-096** |
+| **Fecha de Ejecución** | 11/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `update_target_chapter()` – Inserción y recalibración de posiciones en el capítulo de destino. |
+| **Precondiciones** | Interceptación del inicializador del DocType secundario `Lesson Reference` mediante el comando `frappe.new_doc`. |
+| **Datos de Entrada** | `lesson="L2"`, `chapter="Chap2"`, `idx=1`. |
+| **Resultado Esperado** | Cargar el orden actual de contenidos, inyectar el nuevo ID en el índice de destino mediante la función `.insert()`, instanciar la entidad hija con sus llaves de metadatos correspondientes, guardarla físicamente y mandar a reindexar la colección completa. |
+| **Resultado Real** | Completó exitosamente la inserción matemática en la lista y disparó la creación del documento con los punteros relacionales correctos. |
+| **Estado** | `PASSED` |
+
 # LMS-Batch
 
 ## UT-LMS-BATCH-001
