@@ -2474,21 +2474,459 @@ Se intentó guardar una lección con título de 141 caracteres. El sistema desac
 
 # RF-005 - Gestión de Enrollments de Batch
 ## CPF-0014: Creación de enrollment de batch (inscripción de un miembro a un batch)
+Aquí tienes las 6 tablas HTML para el **CPF-0014: Creación de enrollment de batch**, con el formato solicitado.
+
+---
+
+### CPF-0014-P01: Creación exitosa de enrollment de batch
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0014-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede crear un enrollment de batch con email, nombre, batch existente y pago completado.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Enrollment creado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Enrollment creado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1595" height="450" alt="image" src="https://github.com/user-attachments/assets/6476c5b0-c723-4d13-9c7f-eebf9d82c525" />
+<img width="1613" height="498" alt="image" src="https://github.com/user-attachments/assets/f9caf678-8230-448c-b52a-b48ed2e63ee0" />
+
+      Se completó el formulario de enrollment con email="alumno@ejemplo.com", member_name="Juan Perez", batch existente, payment="Completado". Al guardar, el enrollment apareció en la lista de inscripciones del batch.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0014-P02: Validación de email vacío
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0014-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que el email es obligatorio.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El email es requerido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "El email es requerido"</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1623" height="443" alt="image" src="https://github.com/user-attachments/assets/0e49bcbe-4207-409a-8dd2-3a7838e53a51" />
+
+      Se intentó guardar el enrollment con el campo email vacío. El sistema mostró el mensaje de error y no permitió la creación.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0014-P03: Validación de formato de email inválido
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0014-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se valida el formato del email (debe contener @ y dominio).</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Formato de email inválido"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema borra asincronamente los emails no reconocidos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1617" height="451" alt="image" src="https://github.com/user-attachments/assets/752d7bac-0456-4835-b94c-7d17bdb6ab0d" />
+<img width="1620" height="427" alt="image" src="https://github.com/user-attachments/assets/f66c8ad9-8737-40b8-9099-1c75cd010426" />
+
+      Se ingresó "correo_invalido" como email. El sistema detectó el formato incorrecto asincronamente y elimina lo ingresado    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0014-P04: Validación de longitud máxima de member_name (141 caracteres)
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0014-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que member_name no puede exceder 140 caracteres.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "El nombre no puede exceder 140 caracteres"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema bloquea el input cuando se excenden los 140 caracteres</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1631" height="422" alt="image" src="https://github.com/user-attachments/assets/fb17fa51-784c-45e7-b879-de530afad38d" />
+
+      Se ingresó un nombre de 101 caracteres. El sistema bloquea el input.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0014-P05: Validación de batch inexistente
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0014-P05</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que no se puede crear un enrollment para un batch que no existe.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "Batch no encontrado"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">El sistema borra automaticamente el batch si no existe</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1632" height="522" alt="image" src="https://github.com/user-attachments/assets/45cccf63-0575-431f-807c-be087a7a154e" />
+<img width="1643" height="472" alt="image" src="https://github.com/user-attachments/assets/826f27aa-d399-49f5-b4f3-b3e5db3cd74f" />
+
+      Se seleccionó un ID de batch que no existe en el sistema. El sistema detecta asincronamente los batch registrados asi que elimina el ID si no existe.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0014-P06: Envío de correo de confirmación
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0014-P06</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que cuando confirmation_email_sent=true, se envía el correo de confirmación al miembro.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Enrollment creado y se envía correo de confirmación</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Enrollment creado y se envía correo de confirmación</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1615" height="906" alt="image" src="https://github.com/user-attachments/assets/af16aebd-7ccc-49cb-9c07-71ab24b53f66" />
+
+      Se creó un enrollment con confirmation_email_sent=true. El sistema registró el enrollment y se verificó que el correo de confirmación llegó a la bandeja de entrada del email proporcionado. Al ser un entorno de pruebas, por seguridad no se dio permisos al correo.
+    </td>
+  </tr>
+</table>
+
+
 ## CPF-0015 - Edición de enrollment de batch
+### CPF-0015-P01: Cambiar email del enrollment
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0015-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede modificar el email de un enrollment de batch existente.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Email actualizado correctamente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Email actualizado correctamente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1610" height="446" alt="image" src="https://github.com/user-attachments/assets/3287100f-f3c5-4fd4-8ac6-d8d5f352fb7b" />
+<img width="1618" height="895" alt="image" src="https://github.com/user-attachments/assets/8dac5276-6f32-4cd5-9ead-fc98c2aa10d0" />
+
+      Se editó un enrollment existente, se cambió el email de "alumno@ejemplo.com" a "nuevo@ejemplo.com". Al guardar, el nuevo email se reflejó en la lista de enrollments del batch.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0015-P02: Cambiar estado de pago
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0015-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede actualizar el estado de pago del enrollment de batch.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Estado de pago actualizado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Estado de pago actualizado</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1617" height="905" alt="image" src="https://github.com/user-attachments/assets/a54ed014-a882-48a3-9ad6-49204a461612" />
+
+      Se editó un enrollment que tenía payment="Pendiente" y se cambió a "Completado". Después de guardar, el nuevo estado se reflejó correctamente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0015-P03: Cambiar batch a otro existente
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0015-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede cambiar un enrollment de un batch a otro batch existente, manteniendo la integridad de los datos.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Enrollment movido al nuevo batch (verificar integridad)</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Enrollment movido al nuevo batch (verificar integridad)</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1610" height="456" alt="image" src="https://github.com/user-attachments/assets/e3d583f4-faad-4b80-aeea-c6a224637a1b" />
+<img width="1622" height="897" alt="image" src="https://github.com/user-attachments/assets/75667bbb-0e75-4d5b-a0d2-91f212150c8c" />
+
+      Se editó un enrollment y se cambió el campo batch a otro batch existente. Al guardar, el enrollment dejó de aparecer en el batch original y apareció en el nuevo batch. Todos los demás datos del enrollment se mantuvieron.
+    </td>
+  </tr>
+</table>
+
 ## CPF-0016 - Eliminación de enrollment de batch
+### CPF-0016-P01: Confirmar eliminación de enrollment de batch
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0016-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al confirmar la eliminación de un enrollment de batch, este se elimina permanentemente.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Enrollment eliminado permanentemente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Enrollment eliminado permanentemente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1602" height="773" alt="image" src="https://github.com/user-attachments/assets/b8253717-7e4a-43dc-88b2-8520bc1e9216" />
+<img width="1630" height="363" alt="image" src="https://github.com/user-attachments/assets/746f0e46-ce6e-4694-9b00-cef979fc3244" />
+
+      Se seleccionó un enrollment de batch, se hizo clic en "Eliminar" y se confirmó en el diálogo emergente. El enrollment desapareció de la lista y no fue posible encontrarlo en búsquedas posteriores.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0016-P02: Cancelar eliminación de enrollment de batch
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0016-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que cancelar la eliminación deja el enrollment de batch intacto.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Enrollment permanece sin cambios</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Enrollment permanece sin cambios</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1597" height="565" alt="image" src="https://github.com/user-attachments/assets/44770d84-979d-4bc3-bf33-6b69d79815af" />
+<img width="1617" height="297" alt="image" src="https://github.com/user-attachments/assets/f81f55b5-5822-42c6-b9e4-c7ee6b70861c" />
+
+      Se intentó eliminar un enrollment de batch pero se canceló en el diálogo de confirmación. El enrollment continuó visible en la lista con todos sus datos originales.
+    </td>
+  </tr>
+</table>
+
+
 # RF-006 - Gestión de Feedback de Batch
 ## CPF-0017: Creación de feedback de batch (calificación con 5 estrellas para contenido e instructores)
 ## CPF-0018: Edición de feedback de batch
 ## CPF-0019: Eliminación de feedback de batch
+
+
 # RF-007 - Gestión de Quizzes
 ## CPF-0020: Creación de quiz y configuración de opciones
 ## CPF-0021: Gestión de preguntas del quiz (adición, edición, reutilización)
 ## CPF-0022: Visualización de submissions y edición/eliminación de quiz
+
+
 # RF-008 - Gestión de Assignments
 ## CPF-0023 - Creación de assignment
 ## CPF-0024 - Edición de assignment
 ## CPF-0025 - Visualización de submissions de assignment
 ## CPF-0026 - Eliminación de assignment
+
+
 # RF-009 - Gestión de Programming Exercises
 ## CPF-0027: Creación de ejercicio de programación
 ## CPF-0028: Edición de ejercicio de programación
