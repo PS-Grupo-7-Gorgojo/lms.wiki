@@ -5750,6 +5750,244 @@
 | **Resultado Real** | Validó de forma correcta cada una de las bifurcaciones de control, confirmando las llamadas de inserción, borrado y vaciado de memoria caché del framework. |
 | **Estado** | `PASSED` |
 
+### UT-LMS-API-054
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-054** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `capture_user_persona()` – Envío y registro de encuestas de perfil de usuario. |
+| **Precondiciones** | Controlar la petición HTTP externa `make_post_request` y simular una respuesta exitosa del servidor central de Frappe. |
+| **Datos de Entrada** | String con formato JSON `{"data": "test"}` bajo el contexto de un usuario administrador. |
+| **Resultado Esperado** | Parsear y serializar la respuesta, realizar el POST externo, validar el mensaje y actualizar el parámetro `persona_captured` a `True` en LMS Settings. |
+| **Resultado Real** | El mock interceptó el POST simulado y confirmó la actualización de la bandera única de configuración en la base de datos. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-055
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-055** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_meta_info()` – Recuperación selectiva de etiquetas meta SEO de la ruta web. |
+| **Precondiciones** | Simulación del método `frappe.db.exists` para las llaves compuestas de rutas de la aplicación. |
+| **Datos de Entrada** | `type="courses"`, `route="course1"`. |
+| **Resultado Esperado** | Flujo dual: Retornar un arreglo vacío si la ruta no existe en el sistema. Devolver el listado de campos (`name`, `key`, `value`) si el registro es encontrado. |
+| **Resultado Real** | Validó correctamente ambos caminos lógicos sin interactuar con las tablas físicas de producción de MariaDB. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-056
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-056** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `update_meta_info()` – Sincronización y persistencia de meta tags en cascada. |
+| **Precondiciones** | Mockear la secuencia de existencia de registros (`side_effect`) y aislar las funciones de limpieza de HTML. |
+| **Datos de Entrada** | Matriz de diccionarios conteniendo etiquetas con valores nuevos, valores modificados y valores vacíos para eliminación. |
+| **Resultado Esperado** | Actualizar con `set_value` si la etiqueta existe y trae datos; borrar con `delete` si el valor viene vacío; e invocar la creación si el registro es nuevo. |
+| **Resultado Real** | El test coordinó con éxito las llamadas de actualización, eliminación y creación según el estado de cada diccionario de entrada. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-057
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-057** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `validate_meta_tags()` – Sanitización de inyecciones de código HTML en textos SEO. |
+| **Precondiciones** | Mockear la función utilitaria `strip_html_tags` nativa de Frappe. |
+| **Datos de Entrada** | Una cadena de texto plana inválida y un diccionario con la estructura `[{"value": "<b>bold</b>"}]`. |
+| **Resultado Esperado** | Lanzar una excepción si la entrada no es una lista de Python y remover de forma segura cualquier etiqueta HTML de los valores de los metadatos. |
+| **Resultado Real** | Capturó el error de tipo estructurado y procesó la limpieza del texto plano simulado de forma exitosa. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-058
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-058** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Métodos:** `create_meta()` y `create_meta_tag()` – Inicialización de registros meta. |
+| **Precondiciones** | Parchear el inicializador de documentos del framework `frappe.new_doc`. |
+| **Datos de Entrada** | Diccionarios con propiedades básicas de claves y valores SEO. |
+| **Resultado Esperado** | Construir las instancias correspondientes a `Website Route Meta` o `Website Meta Tag`, inyectar los valores y ejecutar la persistencia `.insert()`. |
+| **Resultado Real** | Se confirmaron las llamadas exactas de inserción en el sistema de base de datos simulado. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-059
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-059** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `validate_meta_data_permissions()` – Matriz de control de acceso para SEO. |
+| **Precondiciones** | Manipulación de la respuesta del método central de obtención de roles `frappe.get_roles`. |
+| **Datos de Entrada** | Contextos de tipos de metadatos (`courses` / `batches`) evaluados contra perfiles de alumnos y profesores. |
+| **Resultado Esperado** | Denegar el acceso con una excepción si un estudiante intenta cambiar datos; permitir el paso si el usuario tiene el rol específico requerido para el área. |
+| **Resultado Real** | Interceptó de forma correcta los perfiles no autorizados y validó el acceso de los creadores de cursos y evaluadores. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-060
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-060** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `create_programming_exercise_submission()` – Enrutador de entregas de código de alumnos. |
+| **Precondiciones** | Parchear los métodos internos de creación y actualización de código del módulo de programación. |
+| **Datos de Entrada** | Parámetros de envío con el flag `"new"` y flags con IDs de entregas previas (`"Sub1"`). |
+| **Resultado Esperado** | Desviar el flujo transaccional hacia la creación de una nueva entrega si es la primera vez, o hacia la actualización si ya existe un intento previo. |
+| **Resultado Real** | El enrutador procesó de forma exacta ambas bifurcaciones del condicional `if/else`. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-061
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-061** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `make_new_exercise_submission()` – Registro e inserción de código fuente con pruebas. |
+| **Precondiciones** | Mockear la función de procesamiento de estado de casos de prueba `get_exercise_status`. |
+| **Datos de Entrada** | `exercise="Ex1"`, `code="print(1)"`, `test_cases=[{"input": "1"}]`. |
+| **Resultado Esperado** | Instanciar el documento de entrega, asociarlo al usuario en sesión, iterar y adjuntar los casos de prueba provistos, calcular el estado y persistir con `.insert()`. |
+| **Resultado Real** | Se completó la estructura del documento simulado y se validaron las inserciones y anexos de las tablas hijas. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-062
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-062** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `update_exercise_submission()` – Actualización segura e indexación de intentos de código. |
+| **Precondiciones** | Validación de pertenencia del documento y control del método `frappe.db.set_value`. |
+| **Datos de Entrada** | Identificadores de entregas pertenecientes al usuario en sesión y un escenario de ataque de suplantación. |
+| **Resultado Esperado** | Lanzar un `PermissionError` si el usuario en sesión intenta modificar el código de otro alumno. Permitir el cambio, invocar el refresco de casos de prueba y actualizar el registro si es el propietario. |
+| **Resultado Real** | Bloqueó con éxito el intento de intrusión y procesó la actualización del código propio de forma transparente. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-063
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-063** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_exercise_status()` – Reductor lógico de estados de casos de prueba de programación. |
+| **Precondiciones** | Evaluación mediante arrays lógicos y la función nativa `all()` de Python. |
+| **Datos de Entrada** | Colecciones de casos de prueba vacías, colecciones exitosas `["Passed", "Passed"]` y colecciones mixtas. |
+| **Resultado Esperado** | Devolver `"Failed"` ante arreglos vacíos o si al menos un caso de prueba falló. Devolver `"Passed"` única y estrictamente si el 100% de los casos fueron exitosos. |
+| **Resultado Real** | Resolvió de manera exacta los tres escenarios de la tabla de verdad del calificador automático. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-064
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-064** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `update_test_cases()` – Purga y reconstrucción de resultados de compilación. |
+| **Precondiciones** | Mockear la eliminación masiva de base de datos e interceptar el inicializador del DocType secundario. |
+| **Datos de Entrada** | `submission="Sub1"`, `test_cases=[{"input": "1", "output": "1"}]`. |
+| **Resultado Esperado** | Ejecutar un `frappe.db.delete` para limpiar los resultados anteriores de la entrega y recorrer el bucle insertando las nuevas filas de respuesta. |
+| **Resultado Real** | Se validó la limpieza de la tabla hija y la inserción ordenada de las nuevas métricas del compilador. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-065
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-065** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `track_video_watch_duration()` – Control de concurrencia y guardado del tiempo de reproducción. |
+| **Precondiciones** | Evitar la inyección de tipos usando la validación estricta de listas del framework de Frappe / Pydantic. |
+| **Datos de Entrada** | Estructuras de listas con tiempos de reproducción superiores e inferiores al registro almacenado en MariaDB. |
+| **Resultado Esperado** | Si el tiempo nuevo supera al guardado, actualizar mediante `set_value`. Si es menor, ignorar el paquete. Si el registro no existe, llamar al inicializador. |
+| **Resultado Real** | El test validó de forma correcta las tres condiciones de tiempo de reproducción, bloqueando la sobreescritura de tiempos menores. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-066
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-066** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `track_new_watch_time()` – Inicialización de registros de retención de video. |
+| **Precondiciones** | Parchear el creador de documentos e inyectar el usuario activo en el contexto global de la sesión. |
+| **Datos de Entrada** | `lesson="Less1"`, `video={"source": "v1", "watch_time": 10}`. |
+| **Resultado Esperado** | Crear una nueva entidad de tipo `LMS Video Watch Duration`, mapear sus campos clave, asociarla al alumno e invocar el método `.save()`. |
+| **Resultado Real** | Confirmó la instanciación e inyección correcta de la sesión del alumno, completando la persistencia. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-067
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-067** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_course_progress_distribution()` – Extracción estadística de avances de alumnos. |
+| **Precondiciones** | Mockear el método de seguridad `can_modify_course` y la recolección masiva de la columna `progress`. |
+| **Datos de Entrada** | Identificador de curso evaluado bajo contextos de profesores autorizados y usuarios ajenos. |
+| **Resultado Esperado** | Detonar un `PermissionError` si el usuario no tiene permisos de edición del curso. Retornar el promedio y la matriz agrupada por rangos si está autorizado. |
+| **Resultado Real** | Protegió la información confidencial de las métricas y estructuró el JSON de respuesta para el profesor de manera íntegra. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-068
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-068** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_average_course_progress()` – Cálculo flotante del promedio de avance. |
+| **Precondiciones** | Mockear los ajustes de precisión del sistema `float_precision` provistos por Frappe. |
+| **Datos de Entrada** | Arreglos de progresos vacíos y colecciones numéricas discretas `[10, 20, 30]`. |
+| **Resultado Esperado** | Retornar `0` de forma segura ante listas vacías para evitar errores de división por cero (`ZeroDivisionError`). Calcular el promedio aritmético exacto en escenarios normales. |
+| **Resultado Real** | Evitó el fallo aritmético y procesó el promedio flotante bajo la precisión configurada de forma exacta. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-069
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-069** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_progress_distribution()` – Clasificador por rangos de aprendizaje. |
+| **Precondiciones** | Uso de comprensiones de listas (*list comprehensions*) con condicionales matemáticos rígidos. |
+| **Datos de Entrada** | Un listado de avance de alumnos conteniendo los valores límite exactos: `[10, 40, 70, 100]`. |
+| **Resultado Esperado** | Clasificar y contabilizar los elementos de forma precisa en 4 buckets específicos: Inicial (0-30%), En Progreso (30-60%), Avanzado (60-99%) y Completado (100%). |
+| **Resultado Real** | Agrupó cada porcentaje en su respectiva categoría, arrojando un conteo de exactamente 1 elemento por rango. |
+| **Estado** | `PASSED` |
+
+### UT-LMS-API-070
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-API-070** |
+| **Fecha de Ejecución** | 10/06/2026 |
+| **Autor/Tester** | AUT-0007 |
+| **Objeto de Prueba** | **Método:** `get_pwa_manifest()` – Generador dinámico del manifiesto de la aplicación progresiva. |
+| **Precondiciones** | Parchear la clase de respuesta HTTP `Response` de Werkzeug/Frappe y desviar la consulta de rutas locales. |
+| **Datos de Entrada** | Parámetros del sistema simulando el nombre de la aplicación y la ruta de la imagen del banner. |
+| **Resultado Esperado** | Compilar un diccionario con las especificaciones estándar de una PWA (nombre, descripción, iconos maskables, `start_url`), serializarlo a JSON y retornar una respuesta HTTP con código `200` y tipo de contenido `application/manifest+json`. |
+| **Resultado Real** | El mock interceptó el constructor de la respuesta y comprobó la consistencia de las llaves del manifiesto y las cabeceras HTTP de forma exitosa. |
+| **Estado** | `PASSED` |
+
 # LMS-Batch
 
 ## UT-LMS-BATCH-001
