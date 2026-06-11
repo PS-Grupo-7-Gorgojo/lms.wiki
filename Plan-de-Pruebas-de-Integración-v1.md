@@ -53,7 +53,7 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 | Herramienta | Uso |
 |:---|:---|
 | `bench run-tests` | Ejecutor principal de pruebas |
-| `unitest` | Framework de pruebas (vía Frappe) |
+| `unittest` | Framework de pruebas (vía Frappe) |
 | `unittest.mock.patch` | Mockeo de servicios externos (Google Calendar/Meet) |
 | `coverage.py` + codecov | Medición y reporte de cobertura |
 | Docker / Docker Compose | Aislamiento de servicios (MariaDB, Redis) |
