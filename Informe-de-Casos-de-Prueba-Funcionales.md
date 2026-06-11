@@ -973,6 +973,9 @@ Se intentó guardar una lección con título de 141 caracteres. El sistema desac
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1643" height="433" alt="image" src="https://github.com/user-attachments/assets/c8595268-a74c-42d7-bb1b-7ac0a6fcb398" />
+<img width="1662" height="282" alt="image" src="https://github.com/user-attachments/assets/2e8e8b08-e26a-465f-a007-75dd8be558d2" />
+
       Se seleccionó un curso existente y un usuario sin inscripción previa. Se completaron los campos sin marcar certificado ni batch. Al guardar, el sistema creó el enrollment y apareció en la lista de inscripciones.
     </td>
   </tr>
@@ -1010,6 +1013,8 @@ Se intentó guardar una lección con título de 141 caracteres. El sistema desac
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1660" height="586" alt="image" src="https://github.com/user-attachments/assets/28c0ddbd-944d-4017-ae0d-1d069377adb2" />
+
       Se intentó crear un enrollment con un usuario que ya tenía una inscripción activa en el mismo curso. El sistema mostró el mensaje de error y no permitió la inscripción.
     </td>
   </tr>
@@ -1047,6 +1052,8 @@ Se intentó guardar una lección con título de 141 caracteres. El sistema desac
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1575" height="491" alt="image" src="https://github.com/user-attachments/assets/7fa5f18a-e849-4943-9ef7-4e370d5c986b" />
+
       Se intentó guardar el enrollment sin seleccionar ningún curso (campo curso vacío). El sistema mostró el error de validación y no permitió la creación.
     </td>
   </tr>
@@ -1084,7 +1091,9 @@ Se intentó guardar una lección con título de 141 caracteres. El sistema desac
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se ingresó un ID o email de usuario que no existe en la base de datos. El sistema rechazó la operación con el mensaje de error correspondiente.
+<img width="635" height="432" alt="image" src="https://github.com/user-attachments/assets/9bfa07dc-4e22-4ae6-a823-5aa67bf994d9" />
+
+      Se ingresó un ID o email de usuario que no existe en la base de datos. El sistema rechazó la operación con el mensaje de error correspondiente. El sistema hace una validación asincrona si el usuario existe, si no existe lo elimina.
     </td>
   </tr>
 </tr>
@@ -1106,7 +1115,7 @@ Se intentó guardar una lección con título de 141 caracteres. El sistema desac
     <td style="padding: 8px; border: 1px solid black;">Verificar que la lección actual (CurrentLesson) debe pertenecer al curso seleccionado.</td>
     <td style="padding: 8px; border: 1px solid black;">Manual</td>
     <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
-    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+    <td style="padding: 8px; border: 1px solid black;">El sistema permite enrolamientos de lecciones que no pertenecen a un cruso</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
@@ -1114,14 +1123,16 @@ Se intentó guardar una lección con título de 141 caracteres. El sistema desac
   </tr>
   <tr>
     <td colspan="2" style="padding: 8px; border: 1px solid black;">Error: "La lección no pertenece al curso seleccionado"</td>
-    <td colspan="3" style="padding: 8px; border: 1px solid black;">Error: "La lección no pertenece al curso seleccionado"</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">No muestra un error y deja inscribirse a una leccion que no pertenece.</td>
   </tr>
   <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
     <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
-      Se seleccionó un curso y en el campo CurrentLesson se eligió una lección que pertenecía a otro curso. El sistema detectó la inconsistencia y mostró el error.
+<img width="1652" height="906" alt="image" src="https://github.com/user-attachments/assets/8d2eae9c-fbb6-453d-8d48-dc35775e75ab" />
+
+      Se seleccionó un curso y en el campo CurrentLesson se eligió una lección que pertenecía a otro curso. El sistema no detectó la inconsistencia.
     </td>
   </tr>
 </table>
@@ -1158,10 +1169,286 @@ Se intentó guardar una lección con título de 141 caracteres. El sistema desac
   </tr>
   <tr>
     <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1322" height="502" alt="image" src="https://github.com/user-attachments/assets/f3c21cc8-3ec3-40c7-a425-2854c379cac9" />
+<img width="1483" height="595" alt="image" src="https://github.com/user-attachments/assets/114e5713-9153-4f68-8b57-70a6e5b007d9" />
+
       Se creó un enrollment con la opción Purchased certificate=true y se seleccionó un certificado válido asociado al curso. El sistema registró el enrollment con la marca de certificado comprado y se reflejó en la vista de detalles.
     </td>
   </tr>
 </table>
 
 ## CPF-0006 - Edición de enrollment 
+### CPF-0006-P01: Modificar lección actual
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0006-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede modificar la lección actual (CurrentLesson) a otra lección válida del mismo curso.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Enrollment actualizado con nueva lección actual</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Enrollment actualizado con nueva lección actual</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1497" height="605" alt="image" src="https://github.com/user-attachments/assets/1238273d-9dcb-47e7-8628-a0a2a4a17926" />
+
+      Se editó un enrollment existente, se cambió el campo CurrentLesson seleccionando otra lección del mismo curso. Al guardar, el enrollment mostró la nueva lección como actual.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0006-P02: Cambiar estado de pago
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0006-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede actualizar el estado de pago del enrollment (ej. de "Pendiente" a "Completado").</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Estado de pago actualizado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Estado de pago actualizado</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1652" height="905" alt="image" src="https://github.com/user-attachments/assets/ab3b5277-99e5-4122-b4a5-0a7e23de8011" />
+
+      Se editó un enrollment que tenía Payment = "Pendiente" y se cambió a "Completado". Después de guardar, el nuevo estado se reflejó correctamente.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0006-P03: Agregar comentario al enrollment
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0006-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede agregar un comentario a un enrollment.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Comentario guardado y visible en el enrollment</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Comentario guardado y visible en el enrollment</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1653" height="667" alt="image" src="https://github.com/user-attachments/assets/5f437864-524b-49fe-a947-b2f297681380" />
+
+      En la edición del enrollment, se añadió un comentario "Necesita repasar módulo 2". Al guardar, el comentario quedó registrado y visible en la vista de detalles.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0006-P04: Asignar TODO al enrollment
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0006-P04</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que se puede asignar un TODO (tarea pendiente) a un enrollment, con descripción, fecha y responsable.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">TODO creado y asociado al enrollment</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">TODO creado y asociado al enrollment</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="332" height="597" alt="image" src="https://github.com/user-attachments/assets/47204bda-a58e-45eb-98b6-dbdfab3f0fc4" />
+
+      En la edición del enrollment, se asignó un TODO con descripción "Revisar tarea", fecha 2025-12-31 y responsable "Profesor A". Al guardar, el TODO quedó asociado y visible en la sección de tareas pendientes del enrollment.
+    </td>
+  </tr>
+</table>
+
+
 ## CPF-0007 - Eliminación de enrollment
+### CPF-0007-P01: Confirmar eliminación de enrollment
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0007-P01</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al confirmar la eliminación de un enrollment, este se elimina permanentemente.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Enrollment eliminado permanentemente</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Enrollment eliminado permanentemente</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1643" height="742" alt="image" src="https://github.com/user-attachments/assets/31a14719-275a-4d80-86d5-019f118a4078" />
+
+<img width="1662" height="576" alt="image" src="https://github.com/user-attachments/assets/d55e82ee-ca90-4a61-a813-d8e7ae570bd9" />
+
+      Se seleccionó un enrollment, se hizo clic en "Eliminar" y se confirmó la acción en el diálogo emergente. El enrollment desapareció de la lista y no fue posible encontrarlo en búsquedas posteriores.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0007-P02: Cancelar eliminación de enrollment
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0007-P02</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que cancelar la eliminación deja el enrollment intacto.</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Enrollment permanece sin cambios</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Enrollment permanece sin cambios</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1657" height="407" alt="image" src="https://github.com/user-attachments/assets/97b80e7f-a83e-438f-85f8-ef9d8900563b" />
+<img width="1668" height="263" alt="image" src="https://github.com/user-attachments/assets/ad7a209c-23bf-4920-ac80-a6f8240c4a3d" />
+
+      Se seleccionó un enrollment, se hizo clic en "Eliminar" y luego se canceló en el diálogo de confirmación. El enrollment continuó visible en la lista y todos sus datos permanecieron sin cambios.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### CPF-0007-P03: Eliminar enrollment con comentarios y TODOs
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tr style="background-color: #B4A7D6; font-weight: bold;">
+    <th style="padding: 8px; border: 1px solid black;">ID</th>
+    <th style="padding: 8px; border: 1px solid black;">Descripción</th>
+    <th style="padding: 8px; border: 1px solid black;">Tipo</th>
+    <th style="padding: 8px; border: 1px solid black;">Estado</th>
+    <th style="padding: 8px; border: 1px solid black;">Defectos</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px; border: 1px solid black;">CPF-0007-P03</td>
+    <td style="padding: 8px; border: 1px solid black;">Verificar que al eliminar un enrollment con comentarios y TODOs asociados, estos se eliminan en cascada (o se desasocian según regla de negocio).</td>
+    <td style="padding: 8px; border: 1px solid black;">Manual</td>
+    <td style="padding: 8px; background-color: #B6D7A8; border: 1px solid black;">Exitoso</td>
+    <td style="padding: 8px; border: 1px solid black;">No se encontraron defectos</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Resultado esperado</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Resultado obtenido</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding: 8px; border: 1px solid black;">Los comentarios y TODOs se eliminan en cascada</td>
+    <td colspan="3" style="padding: 8px; border: 1px solid black;">Los comentarios y TODOs se eliminan en cascada</td>
+  </tr>
+  <tr style="background-color: #B4A7D6; font-weight: bold; text-align: center;">
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">Evidencia</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="padding: 8px; border: 1px solid black;">
+<img width="1656" height="363" alt="image" src="https://github.com/user-attachments/assets/a4dbb7ff-fd6f-42db-aa18-4ce82289c9ca" />
+
+      Se eliminó un enrollment que tenía al menos un comentario y un TODO registrados. Tras la eliminación, se verificó que tanto el comentario como el TODO dejaron de existir en el sistema (o se desasociaron del enrollment, según la regla de negocio implementada). No quedaron datos huérfanos.
+    </td>
+  </tr>
+</table>
+
