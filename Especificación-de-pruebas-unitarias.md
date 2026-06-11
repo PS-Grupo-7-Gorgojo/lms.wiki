@@ -1598,6 +1598,134 @@
 | Resultado Real | PENDIENTE |
 | Estado | POR EJECUTAR |
 
+# LMS Certificate Request
+
+## UT-LMS-CRQ-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRQ-001** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCertificateRequest.set_evaluator()` – Asigna automáticamente el evaluador y su nombre completo si el campo está vacío. |
+| **Precondiciones** | Entorno de pruebas transaccional aislado. Uso de `unittest.mock.patch` para interceptar la función externa `get_evaluator` y la utilidad de Frappe `get_fullname`. |
+| **Datos de Entrada** | Instancia de documento `LMS Certificate Request` inicializada con `evaluator = None`. El mock de `get_evaluator` retorna `"evaluador_asignado@ejemplo.com"` y el de `get_fullname` retorna `"Evaluador Asignado"`. |
+| **Resultado Esperado** | Tras la ejecución, las propiedades del documento mutan correctamente: `self.doc.evaluator` es igual a `"evaluador_asignado@ejemplo.com"` y `self.doc.evaluator_name` cambia a `"Evaluador Asignado"`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-CRQ-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRQ-002** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCertificateRequest.validate_unavailability()` – Lanza un error controlado si la fecha seleccionada coincide con los días de indisponibilidad del evaluador. |
+| **Precondiciones** | Aislamiento del framework mediante parches. Se intercepta la llamada al método de base de datos `frappe.db.get_value` apuntando al DocType `"Course Evaluator"`. |
+| **Datos de Entrada** | El mock de base de datos devuelve una estructura con el rango vacacional del evaluador: `unavailable_from = "2026-06-10"` y `unavailable_to = "2026-06-20"`. Se define la fecha de la solicitud en `"2026-06-15"`. |
+| **Resultado Esperado** | La fecha colisiona directamente con el periodo de ausencia del evaluador, por lo que la transacción se interrumpe lanzando la excepción `frappe.ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-CRQ-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRQ-003** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCertificateRequest.validate_slot()` – Bloquea el guardado de la cita si el bloque de horas ya fue reservado por otro participante de la plataforma. |
+| **Precondiciones** | Intercepción de la capa de persistencia. Se fuerza el retorno de la comprobación existencial `frappe.db.exists` a un valor afirmativo. |
+| **Datos de Entrada** | `frappe.db.exists` responde `True` simulando la presencia previa en el sistema de un registro con el mismo evaluador, fecha y hora de inicio (`start_time`), pero para un usuario diferente. |
+| **Resultado Esperado** | El método intercepta el cruce de horarios en la agenda y levanta de forma estricta un `frappe.ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-CRQ-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRQ-004** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCertificateRequest.validate_if_existing_requests()` – Deniega la creación de la cita si el estudiante registra solicitudes futuras o pendientes en el mismo periodo. |
+| **Precondiciones** | Entorno controlado mediante mocks. Se emula el listado general `frappe.get_all` y la lectura de datos unitaria `frappe.db.get_value`. |
+| **Datos de Entrada** | El mock de `frappe.get_all` retorna un array poblado con un objeto de solicitud pendiente a futuro: `date = "2026-06-20"`, `start_time = "10:00:00"` vinculada a `"otro-curso"`. |
+| **Resultado Esperado** | El motor recorre el iterador de solicitudes activas, encuentra el conflicto de fechas y frena la operación arrojando un `frappe.ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-CRQ-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRQ-005** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCertificateRequest.validate_evaluation_end_date()` – Impide la programación de la cita si la fecha de la solicitud supera el límite de evaluaciones del lote (Batch). |
+| **Precondiciones** | Mockeo selectivo de accesos al ORM a través de `frappe.db.get_value` consultando la tabla del esquema `"LMS Batch"`. |
+| **Datos de Entrada** | El mock del sistema retorna que la fecha límite establecida para el Batch (`evaluation_end_date`) es el `"2026-06-01"`. Se configura la fecha de la instancia en `"2026-06-15"`. |
+| **Resultado Esperado** | Al superar la tolerancia cronológica del lote escolar, el validador detiene el guardado y lanza un `frappe.ValidationError`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-CRQ-006
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRQ-006** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCertificateRequest.validate_timezone()` – Asigna automáticamente el huso horario global del sistema en caso de recibir un parámetro nulo. |
+| **Precondiciones** | Uso y simulación de la utilidad nativa del núcleo de Frappe `get_system_timezone()`. |
+| **Datos de Entrada** | Instancia de prueba configurada forzando la propiedad del documento `timezone = None`. |
+| **Resultado Esperado** | Tras la validación, el campo del documento se actualiza automáticamente guardando la cadena del servidor devuelta por `get_system_timezone()`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-CRQ-007
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRQ-007** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Método:** `LMSCertificateRequest.send_notification()` – Valida el flujo logístico de envío de correos si el sistema cuenta con un canal SMTP saliente activo. |
+| **Precondiciones** | Se parcha el gestor de caché mediante `frappe.get_cached_value` para simular un servidor de correos configurado y se mockea la API de mensajería `frappe.sendmail`. |
+| **Datos de Entrada** | `frappe.get_cached_value` devuelve `"Default Email Account"` (parámetro condicional válido). |
+| **Resultado Esperado** | Se confirma mediante aserción booleana (`mock_sendmail.called`) que el método de despacho de correos fue invocado con éxito con sus respectivos argumentos de plantilla. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-CRQ-008
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRQ-008** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función Global (Satélite):** `schedule_evals()` – Verifica la tarea automatizada (Cron) que extrae solicitudes pendientes para encolar sus eventos en el calendario de Google. |
+| **Precondiciones** | Entorno controlado con parches para `frappe.db.get_single_value` (retorna `True`), `frappe.get_all` y el método satélite de comunicación externa `setup_calendar_event`. |
+| **Datos de Entrada** | El mock de consultas de base de datos de Frappe devuelve una solicitud pendiente: `name = "REQ-00001"`. |
+| **Resultado Esperado** | La rutina mapea el listado y delega la operación invocando a `setup_calendar_event("REQ-00001")`, verificado mediante `assert_called_once_with`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
+## UT-LMS-CRQ-009
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRQ-009** |
+| **Fecha de Ejecución** | `PENDIENTE` |
+| **Autor/Tester** | AUT-0001 |
+| **Objeto de Prueba** | **Función Global (Satélite):** `mark_eval_as_completed()` – Verifica el Cron encargado de cambiar el estado a completado de las citas cuya fecha ya expiró. |
+| **Precondiciones** | Mockeo total de accesos de lectura y escritura en el ORM utilizando `frappe.get_all` y `frappe.db.set_value`. |
+| **Datos de Entrada** | `frappe.get_all` simula retornar una solicitud antigua que ya pasó en el tiempo: `name = "REQ-OLD"`, `date = "2026-01-01"`, `end_time = "10:00:00"`. |
+| **Resultado Esperado** | La lógica temporal detecta el desfase y ejecuta de forma asíncrona la mutación en base de datos invocando a `frappe.db.set_value` con los parámetros `("LMS Certificate Request", "REQ-OLD", "status", "Completed")`. |
+| **Resultado Real** | |
+| **Estado** | `POR EJECUTAR` |
+
 ### Utils
 
 ## UT-UTILS-001
