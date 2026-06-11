@@ -860,6 +860,689 @@ Acciones: (A) Eliminar enrollment, (B) No eliminar.
 
 ---
 
+# Casos de Prueba Funcionales para RF-006 - Gestión de Feedback de Batch
+	
+---
+
+## CPF-0017: Creación de feedback de batch (calificación con 5 estrellas para contenido e instructores)
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0017 |
+| **Funcionalidad** | Creación de feedback de batch |
+| **Descripción** | Verificar que un miembro de un batch puede calificar con 5 estrellas los aspectos de "content" (contenido) e "instructors" (instructores), asignando un valor de 1 a 5 a cada uno, seleccionando el member y el batch, y opcionalmente agregar un comentario (feedback). Se validan rangos de calificación, existencia de relaciones, y unicidad (un miembro solo puede dar un feedback por batch). |
+| **Requisito Asociado** | RF-006.1 |
+| **Precondiciones** | Usuario autenticado como miembro del batch. Existencia de un batch con miembros inscritos. El miembro debe tener permiso para dejar feedback (usualmente después de finalizar el batch). |
+| **Datos de Entrada** | member (selección del usuario actual o administrador), batch (selección), content_rating (entero 1-5), instructors_rating (entero 1-5), feedback (texto opcional, hasta 500 caracteres). |
+| **Pasos de Ejecución** | 1. Acceder a la sección "Feedback del batch". 2. Seleccionar el batch. 3. Calificar content (estrellas). 4. Calificar instructors (estrellas). 5. Escribir comentario opcional. 6. Enviar. |
+| **Técnicas de Prueba** | Partición de equivalencia, Análisis de valores límite, Tablas de decisión |
+| **Prioridad** | Media |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-006-PE-001 | content_rating | 1, 2, 3, 4, 5 (enteros) | 0, negativo, >5, decimal, texto, vacío |
+| RF-006-PE-002 | instructors_rating | 1, 2, 3, 4, 5 (enteros) | 0, negativo, >5, decimal, texto, vacío |
+| RF-006-PE-003 | feedback (texto) | 1-500 caracteres (opcional) | >500 caracteres |
+| RF-006-PE-004 | member | Miembro existente | Miembro no perteneciente al batch, miembro no seleccionado |
+| RF-006-PE-005 | batch | Batch existente | Batch no seleccionado, batch inexistente |
+
+### Análisis de valores límite (AVL)
+
+| ID | Campo | Límite inferior válido | Límite inferior no válido | Límite superior válido | Límite superior no válido |
+|----|-------|------------------------|---------------------------|------------------------|----------------------------|
+| RF-006-VL-001 | content_rating | 1 | 0 | 5 | 6 |
+| RF-006-VL-002 | instructors_rating | 1 | 0 | 5 | 6 |
+| RF-006-VL-003 | feedback (longitud) | 1 (si se ingresa) | 0 (vacío permitido) | 500 | 501 |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) El miembro ya ha dejado feedback para este batch, (2) content_rating válido, (3) instructors_rating válido.  
+Acciones: (A) Crear feedback, (B) Error "Ya has dejado feedback para este batch", (C) Error de rating inválido.
+
+| ID | (1) | (2) | (3) | Acciones |
+|----|-----|-----|-----|----------|
+| RF-006-TD-001 | F | V | V | A |
+| RF-006-TD-002 | F | F | - | C (content inválido) |
+| RF-006-TD-003 | F | - | F | C (instructors inválido) |
+| RF-006-TD-004 | V | - | - | B |
+
+### Catálogo de pruebas (CPF-0017) - 6 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | member=usuario1, batch=batch1, content_rating=5, instructors_rating=4, feedback="Excelente" | Feedback creado correctamente | TD-001 |
+| P02 | content_rating=0 | Error: "La calificación de contenido debe ser entre 1 y 5" | VL-001 |
+| P03 | instructors_rating=6 | Error: "La calificación de instructores debe ser entre 1 y 5" | VL-002 |
+| P04 | feedback de 501 caracteres | Error: "El comentario no puede exceder 500 caracteres" | VL-003 |
+| P05 | member ya dejó feedback para ese batch | Error: "Ya has enviado feedback para este batch" | TD-004 |
+| P06 | member no pertenece al batch seleccionado | Error: "El miembro no está inscrito en este batch" | PE-004 |
+
+---
+
+## CPF-0018: Edición de feedback de batch
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0018 |
+| **Funcionalidad** | Edición de feedback de batch |
+| **Descripción** | Verificar que el autor del feedback o un administrador puede modificar las calificaciones (content_rating, instructors_rating) y el comentario (feedback). No debe permitir cambiar el member o el batch. |
+| **Requisito Asociado** | RF-006.2 |
+| **Precondiciones** | Existencia de un feedback previamente creado. Usuario autenticado como autor del feedback o administrador. |
+| **Datos de Entrada** | Nuevo content_rating (1-5), nuevo instructors_rating (1-5), nuevo feedback (texto). |
+| **Pasos de Ejecución** | 1. Acceder al feedback existente. 2. Hacer clic en "Editar". 3. Modificar ratings y/o comentario. 4. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia, Análisis de valores límite (reutilizar tablas de CPF-0017) |
+| **Prioridad** | Media |
+
+### Catálogo de pruebas (CPF-0018) - 3 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Cambiar content_rating de 5 a 3, instructors_rating de 4 a 5, feedback="Mejorado" | Feedback actualizado correctamente | |
+| P02 | Cambiar content_rating a 0 | Error: "La calificación debe ser entre 1 y 5" | |
+| P03 | Usuario no autorizado (ni autor ni admin) intenta editar | Error de permisos o botón de edición no visible | |
+
+---
+
+## CPF-0019: Eliminación de feedback de batch
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0019 |
+| **Funcionalidad** | Eliminación de feedback de batch |
+| **Descripción** | Verificar que el autor o un administrador puede eliminar un feedback existente, con confirmación previa. |
+| **Requisito Asociado** | RF-006.3 |
+| **Precondiciones** | Existencia de un feedback. |
+| **Datos de Entrada** | Confirmación de eliminación (sí/no). |
+| **Pasos de Ejecución** | 1. Acceder al feedback. 2. Hacer clic en "Eliminar". 3. Confirmar o cancelar. |
+| **Técnicas de Prueba** | Tabla de decisión |
+| **Prioridad** | Media |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) Usuario confirma eliminación.  
+Acciones: (A) Eliminar feedback, (B) No eliminar.
+
+| ID | (1) | Acción |
+|----|-----|--------|
+| RF-006-TD-005 | V | A |
+| RF-006-TD-006 | F | B |
+
+### Catálogo de pruebas (CPF-0019) - 2 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Confirmar eliminación | Feedback eliminado permanentemente | TD-005 |
+| P02 | Cancelar eliminación | Feedback permanece sin cambios | TD-006 |
+
+---
+
+## Resumen del requisito RF-006
+
+| CPF | Descripción | Pruebas |
+|-----|-------------|---------|
+| CPF-0017 | Creación de feedback | 6 |
+| CPF-0018 | Edición de feedback | 3 |
+| CPF-0019 | Eliminación de feedback | 2 |
+| **Total** | | **11** |
+
+---
+
+# Casos de Prueba Funcionales para RF-007 - Gestión de Quizzes
+
+---
+
+## CPF-0020: Creación de quiz y configuración de opciones
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0020 |
+| **Funcionalidad** | Creación de quiz y configuración de opciones avanzadas |
+| **Descripción** | Verificar que un administrador puede crear un quiz con título, intentos máximos, duración, puntaje total, porcentaje de aprobación, y activar opciones como mostrar respuestas, historial de envíos, mezclar preguntas y penalización por respuestas incorrectas. Se validan campos obligatorios, rangos numéricos y coherencia de valores. |
+| **Requisito Asociado** | RF-007.1, RF-007.2 |
+| **Precondiciones** | Usuario autenticado como administrador o instructor con permisos. Existencia de un curso (opcional, según contexto). |
+| **Datos de Entrada** | Title (requerido), Maximum Attempts (entero ≥0, 0 = ilimitado), Duration (minutos, entero ≥0, 0 = sin límite), Total Marks (entero ≥0), Passing Percentage (entero 0-100, requerido), Show Answers (bool), Show Submission History (bool), Shuffle Questions (bool), Enable Negative Marking (bool). |
+| **Pasos de Ejecución** | 1. Acceder a "Quizzes" → "Crear nuevo quiz". 2. Completar campos obligatorios. 3. Configurar opciones avanzadas. 4. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia, Análisis de valores límite, Tablas de decisión |
+| **Prioridad** | Alta |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-007-PE-001 | Title | Cadena 1-100 caracteres | Vacío, >100 |
+| RF-007-PE-002 | Maximum Attempts | Entero ≥0 (0=ilimitado) | Negativo, decimal, texto |
+| RF-007-PE-003 | Duration (minutos) | Entero ≥0 (0=sin límite) | Negativo, decimal, texto |
+| RF-007-PE-004 | Total Marks | Entero ≥0 | Negativo, decimal, texto |
+| RF-007-PE-005 | Passing Percentage | Entero 0-100 | <0, >100, decimal, texto |
+
+### Análisis de valores límite (AVL)
+
+| ID | Campo | Límite inf válido | Límite inf no válido | Límite sup válido | Límite sup no válido |
+|----|-------|-------------------|----------------------|-------------------|----------------------|
+| RF-007-VL-001 | Title | 1 carácter | 0 | 100 | 101 |
+| RF-007-VL-002 | Maximum Attempts | 0 (ilimitado) | -1 | 999 (asumido) | 1000 |
+| RF-007-VL-003 | Duration | 0 (sin límite) | -1 | 1440 (asumido 24h) | 1441 |
+| RF-007-VL-004 | Total Marks | 0 | -1 | 9999 | 10000 |
+| RF-007-VL-005 | Passing Percentage | 0% | -1 | 100% | 101 |
+
+### Tablas de decisión (TD) – opciones de configuración
+
+Condiciones: (1) Show Answers = true, (2) Show Submission History = true, (3) Enable Negative Marking = true.  
+Acciones: (A) Mostrar respuestas correctas tras intento, (B) Mostrar historial de intentos, (C) Restar puntos por respuestas incorrectas.
+
+| ID | (1) | (2) | (3) | Acciones |
+|----|-----|-----|-----|----------|
+| RF-007-TD-001 | V | V | V | A+B+C |
+| RF-007-TD-002 | V | F | F | A |
+| RF-007-TD-003 | F | V | F | B |
+| RF-007-TD-004 | F | F | V | C |
+| RF-007-TD-005 | F | F | F | Ninguna |
+
+### Catálogo de pruebas (CPF-0020) - 6 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Title="Examen Final", MaxAttempts=3, Duration=60, TotalMarks=100, PassingPercentage=70 | Quiz creado correctamente | Válido |
+| P02 | Title vacío | Error: "El título es requerido" | PE-001 |
+| P03 | Title=101 caracteres | Error: "Máximo 100 caracteres" | VL-001 |
+| P04 | PassingPercentage=101 | Error: "Debe estar entre 0 y 100" | VL-005 |
+| P05 | MaximumAttempts=-1 | Error: "No puede ser negativo" | VL-002 |
+| P06 | ShowAnswers=true, ShowSubmissionHistory=true, EnableNegativeMarking=true | Opciones guardadas correctamente, afectarán ejecución del quiz | TD-001 |
+
+---
+
+## CPF-0021: Gestión de preguntas del quiz (adición, edición, reutilización)
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0021 |
+| **Funcionalidad** | Adición y gestión de preguntas dentro de un quiz |
+| **Descripción** | Verificar que se pueden agregar preguntas nuevas o existentes al quiz, con tipo (opción múltiple), puntaje, opciones (mínimo 2), explicación, marcado de respuesta correcta. También probar la reutilización de preguntas desde un banco y la edición/eliminación de preguntas dentro del quiz. |
+| **Requisito Asociado** | RF-007.3, RF-007.4, RF-007.6 (edición de preguntas) |
+| **Precondiciones** | Existencia de un quiz previamente creado. Usuario administrador. Banco de preguntas con al menos una pregunta existente (para RF-007.4). |
+| **Datos de Entrada** | Pregunta nueva: Question (texto), Marks (entero >0), Type (obligatorio, ej. "Multiple Choice"), Choices: Option 1 (requerido), Option 2 (requerido), Option 3 (opcional), Option 4 (opcional), cada Option con Explanation (opcional) y Correct Answer (marcar si es correcta). Para pregunta existente: selección de pregunta del banco. |
+| **Pasos de Ejecución** | 1. Editar un quiz. 2. Ir a sección "Questions". 3. Hacer clic en "Add Question". 4. Completar formulario o seleccionar existente. 5. Guardar. 6. Editar o eliminar pregunta del quiz. |
+| **Técnicas de Prueba** | Partición de equivalencia, Análisis de valores límite, Tablas de decisión |
+| **Prioridad** | Alta |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-007-PE-006 | Question text | 1-500 caracteres | Vacío, >500 |
+| RF-007-PE-007 | Marks | Entero ≥1 | 0, negativo, decimal, texto |
+| RF-007-PE-008 | Options (cantidad) | Mínimo 2 opciones (Option1 y Option2 llenas) | Menos de 2 opciones |
+| RF-007-PE-009 | Correct Answer | Al menos una opción marcada como correcta | Ninguna opción correcta |
+| RF-007-PE-010 | Explanation | Hasta 500 caracteres (opcional) | >500 (si se llena) |
+
+### Análisis de valores límite (AVL)
+
+| ID | Campo | Límite inf válido | Límite inf no válido | Límite sup válido | Límite sup no válido |
+|----|-------|-------------------|----------------------|-------------------|----------------------|
+| RF-007-VL-006 | Question text | 1 | 0 | 500 | 501 |
+| RF-007-VL-007 | Marks | 1 | 0 | 100 (asumido) | 101 |
+| RF-007-VL-008 | Explanation | 1 (si se ingresa) | 0 (vacío válido) | 500 | 501 |
+
+### Tablas de decisión (TD)
+
+Condiciones para agregar nueva pregunta: (1) Al menos dos opciones llenas, (2) Al menos una opción marcada como correcta, (3) Marks > 0.  
+Acciones: (A) Agregar pregunta al quiz, (B) Error "Se requieren al menos dos opciones", (C) Error "Debe seleccionar la respuesta correcta", (D) Error "El puntaje debe ser mayor a cero".
+
+| ID | (1) | (2) | (3) | Acción |
+|----|-----|-----|-----|--------|
+| RF-007-TD-006 | V | V | V | A |
+| RF-007-TD-007 | F | - | - | B |
+| RF-007-TD-008 | V | F | - | C |
+| RF-007-TD-009 | V | V | F | D |
+
+### Catálogo de pruebas (CPF-0021) - 7 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Pregunta nueva: "¿Qué es Python?", Marks=2, Option1="Lenguaje" correcta, Option2="Base de datos" | Pregunta agregada correctamente | TD-006 |
+| P02 | Question vacío | Error: "El enunciado es requerido" | PE-006 |
+| P03 | Marks=0 | Error: "El puntaje debe ser mayor a cero" | TD-009 |
+| P04 | Solo Option1 llena (sin Option2) | Error: "Se requieren al menos dos opciones" | TD-007 |
+| P05 | Ninguna opción marcada como correcta | Error: "Debe seleccionar la respuesta correcta" | TD-008 |
+| P06 | Seleccionar "Choose an existing question" y elegir una pregunta del banco | Pregunta existente agregada al quiz (sin duplicar) | RF-007.4 |
+| P07 | Editar pregunta del quiz (cambiar texto o puntaje) y eliminar pregunta | Cambios guardados o pregunta removida del quiz (sin eliminar del banco) | |
+
+---
+
+## CPF-0022: Visualización de submissions y edición/eliminación de quiz
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0022 |
+| **Funcionalidad** | Visualización de intentos y gestión global del quiz |
+| **Descripción** | Verificar que el administrador puede ver los envíos (submissions) de los estudiantes, incluyendo intentos, puntajes y fechas. También probar la edición completa del quiz (cambiar título, opciones, preguntas) y la eliminación del quiz con confirmación. |
+| **Requisito Asociado** | RF-007.5, RF-007.6 |
+| **Precondiciones** | Existencia de un quiz con al menos una pregunta. Al menos un estudiante ha realizado un intento (para probar submissions). |
+| **Datos de Entrada** | N/A para visualización. Para edición: mismos campos que CPF-0020 y CPF-0021. Para eliminación: confirmación sí/no. |
+| **Pasos de Ejecución** | 1. Ir al listado de quizzes. 2. Seleccionar un quiz. 3. Hacer clic en "Check Submissions". 4. Ver tabla de intentos. 5. Volver y hacer clic en "Edit" para modificar. 6. Hacer clic en "Delete" y confirmar. |
+| **Técnicas de Prueba** | Partición de equivalencia (para visualización no aplica), Tablas de decisión (eliminación) |
+| **Prioridad** | Alta |
+
+### Tablas de decisión (TD) – eliminación de quiz
+
+Condiciones: (1) El quiz tiene submissions registradas, (2) Usuario confirma eliminación.  
+Acciones: (A) Eliminar quiz y todas sus preguntas (las preguntas del banco no se eliminan si son reutilizadas), (B) Mostrar advertencia antes de eliminar, (C) No eliminar.
+
+| ID | (1) | Confirmación | Acción |
+|----|-----|--------------|--------|
+| RF-007-TD-010 | F | V | A (eliminación directa) |
+| RF-007-TD-011 | V | V | B + A (advertencia y luego eliminar) |
+| RF-007-TD-012 | - | F | C |
+
+### Catálogo de pruebas (CPF-0022) - 4 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Entrar a "Check Submissions" de un quiz con intentos | Muestra lista de estudiantes, intentos, puntajes, fechas | |
+| P02 | Entrar a "Check Submissions" de un quiz sin intentos | Mensaje "No hay submissions registradas" o tabla vacía | |
+| P03 | Editar título del quiz y guardar | Título actualizado, preguntas permanecen | |
+| P04 | Eliminar quiz sin submissions: confirmar | Quiz eliminado permanentemente | TD-010 |
+| P05 | Eliminar quiz con submissions: confirmar tras advertencia | Quiz eliminado (submissions también) | TD-011 |
+| P06 | Cancelar eliminación | Quiz permanece | TD-012 |
+
+**Nota:** CPF-0022 incluye 5 pruebas (suma 5, no excede el límite total).
+
+---
+
+## Resumen del requisito RF-007
+
+| CPF | Descripción | Pruebas |
+|-----|-------------|---------|
+| CPF-0020 | Creación de quiz y opciones | 6 |
+| CPF-0021 | Gestión de preguntas (nuevas, existentes, edición) | 7 |
+| CPF-0022 | Submissions, edición y eliminación global | 5 |
+| **Total** | | **18** |
+
+---
+
+# Casos de Prueba Funcionales para RF-008 - Gestión de Assignments
+
+---
+
+## CPF-0023: Creación de assignment
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0023 |
+| **Funcionalidad** | Creación de assignment (tarea) |
+| **Descripción** | Verificar que un administrador o instructor puede crear un assignment con título, tipo de entrega (ej. PDF, texto, archivo), curso asociado y enunciado (question). Se validan campos obligatorios, formato de tipo de entrega y longitud de título y enunciado. |
+| **Requisito Asociado** | RF-008.1 |
+| **Precondiciones** | Usuario autenticado con permisos de creación de assignments. Existencia de al menos un curso. |
+| **Datos de Entrada** | Title (requerido), Submission Type (requerido, ej. "PDF", "Text", "File Upload"), Course (selección), Question (requerido). |
+| **Pasos de Ejecución** | 1. Acceder a "Assignments" → "Crear nuevo assignment". 2. Completar título. 3. Seleccionar tipo de entrega. 4. Seleccionar curso. 5. Escribir enunciado. 6. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia, Análisis de valores límite, Tablas de decisión |
+| **Prioridad** | Alta |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-008-PE-001 | Title | Cadena 1-100 caracteres | Vacío, >100 |
+| RF-008-PE-002 | Submission Type | Valor predefinido (PDF, Text, File Upload, etc.) | Vacío, valor no permitido |
+| RF-008-PE-003 | Course | Curso existente | Curso no seleccionado, curso inexistente |
+| RF-008-PE-004 | Question | Cadena 1-1000 caracteres | Vacío, >1000 |
+
+### Análisis de valores límite (AVL)
+
+| ID | Campo | Límite inferior válido | Límite inferior no válido | Límite superior válido | Límite superior no válido |
+|----|-------|------------------------|---------------------------|------------------------|----------------------------|
+| RF-008-VL-001 | Title | 1 carácter | 0 | 100 | 101 |
+| RF-008-VL-002 | Question | 1 carácter | 0 | 1000 | 1001 |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) Title no vacío, (2) Submission Type seleccionado, (3) Course seleccionado, (4) Question no vacío.  
+Acciones: (A) Guardar assignment, (B) Error de campo faltante.
+
+| ID | (1) | (2) | (3) | (4) | Acción |
+|----|-----|-----|-----|-----|--------|
+| RF-008-TD-001 | V | V | V | V | A |
+| RF-008-TD-002 | F | - | - | - | B (Title requerido) |
+| RF-008-TD-003 | - | F | - | - | B (Submission Type requerido) |
+| RF-008-TD-004 | - | - | F | - | B (Course requerido) |
+| RF-008-TD-005 | - | - | - | F | B (Question requerido) |
+
+### Catálogo de pruebas (CPF-0023) - 6 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Title="Tarea 1", Submission Type="PDF", Course="Curso Python", Question="Explica las variables" | Assignment creado correctamente | TD-001 |
+| P02 | Title vacío | Error: "El título es requerido" | PE-001 |
+| P03 | Title de 101 caracteres | Error: "Máximo 100 caracteres" | VL-001 |
+| P04 | Submission Type vacío | Error: "El tipo de entrega es requerido" | TD-003 |
+| P05 | Course no seleccionado | Error: "Debe seleccionar un curso" | TD-004 |
+| P06 | Question vacío | Error: "El enunciado es requerido" | TD-005 |
+
+---
+
+## CPF-0024: Edición de assignment
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0024 |
+| **Funcionalidad** | Edición de assignment |
+| **Descripción** | Verificar que se puede modificar un assignment existente (título, tipo de entrega, curso, enunciado) y que las validaciones se aplican igual que en creación. |
+| **Requisito Asociado** | RF-008.1 (edición) |
+| **Precondiciones** | Existencia de un assignment previamente creado. Usuario con permisos de edición. |
+| **Datos de Entrada** | Mismos que creación (campos editables). |
+| **Pasos de Ejecución** | 1. Acceder a lista de assignments. 2. Seleccionar uno y hacer clic en "Editar". 3. Modificar campos. 4. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia (reutilizar tablas de CPF-0023) |
+| **Prioridad** | Alta |
+
+### Catálogo de pruebas (CPF-0024) - 3 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Cambiar título de "Tarea 1" a "Tarea 1 revisada" | Título actualizado correctamente | |
+| P02 | Cambiar Submission Type de "PDF" a "Text" | Tipo de entrega actualizado | |
+| P03 | Cambiar Question a nuevo enunciado (válido) | Enunciado actualizado | |
+
+---
+
+## CPF-0025: Visualización de submissions de assignment
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0025 |
+| **Funcionalidad** | Visualización de entregas (submissions) |
+| **Descripción** | Verificar que el administrador o instructor puede ver la lista de entregas realizadas por los estudiantes para un assignment, incluyendo datos como estudiante, fecha de entrega, archivo adjunto (si aplica), estado de calificación (opcional). |
+| **Requisito Asociado** | RF-008.2 |
+| **Precondiciones** | Existencia de un assignment con al menos una entrega registrada (o ninguna). Usuario autenticado con permisos de visualización. |
+| **Datos de Entrada** | Ninguno (acción de navegación). |
+| **Pasos de Ejecución** | 1. Acceder al listado de assignments. 2. Seleccionar un assignment. 3. Hacer clic en "Check Submissions". |
+| **Técnicas de Prueba** | Partición de equivalencia (para estado de submissions) |
+| **Prioridad** | Media |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-008-PE-005 | Estado de submissions | Con entregas, sin entregas | - |
+
+### Catálogo de pruebas (CPF-0025) - 3 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Assignment con entregas registradas | Muestra tabla con lista de estudiantes, fechas, archivos | |
+| P02 | Assignment sin entregas | Mensaje "No hay entregas" o tabla vacía | |
+| P03 | Usuario sin permisos intenta acceder | Error de permisos o botón no visible | |
+
+---
+
+## CPF-0026: Eliminación de assignment (opcional, según buenas prácticas de gestión)
+
+**Nota:** Aunque RF-008 no menciona explícitamente eliminación, se asume que es parte de la gestión completa. Se incluye por consistencia con otros RF.
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0026 |
+| **Funcionalidad** | Eliminación de assignment |
+| **Descripción** | Verificar que un administrador puede eliminar un assignment, manejando dependencias (submissions existentes). |
+| **Requisito Asociado** | RF-008 (implícito) |
+| **Precondiciones** | Existencia de un assignment (con o sin submissions). |
+| **Datos de Entrada** | Confirmación de eliminación (sí/no). |
+| **Pasos de Ejecución** | 1. Editar assignment. 2. Hacer clic en "Eliminar". 3. Confirmar o cancelar. |
+| **Técnicas de Prueba** | Tabla de decisión |
+| **Prioridad** | Alta |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) El assignment tiene submissions.  
+Acciones: (A) Eliminar assignment (y submissions en cascada o advertir), (B) Bloquear eliminación.
+
+| ID | (1) | Acción |
+|----|-----|--------|
+| RF-008-TD-006 | F | A (eliminación directa) |
+| RF-008-TD-007 | V | A con advertencia (o B según política) |
+
+### Catálogo de pruebas (CPF-0026) - 3 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Eliminar assignment sin submissions, confirmar | Assignment eliminado | TD-006 |
+| P02 | Eliminar assignment con submissions, confirmar | Assignment eliminado (submissions también) o advertencia previa | TD-007 |
+| P03 | Cancelar eliminación | Assignment permanece | |
+
+---
+
+## Resumen del requisito RF-008
+
+| CPF | Descripción | Pruebas |
+|-----|-------------|---------|
+| CPF-0023 | Creación de assignment | 6 |
+| CPF-0024 | Edición de assignment | 3 |
+| CPF-0025 | Visualización de submissions | 3 |
+| CPF-0026 | Eliminación de assignment | 3 |
+| **Total** | | **15** |
+
+---
+
+# Casos de Prueba Funcionales para RF-009 - Gestión de Programming Exercises
+
+---
+
+## CPF-0027: Creación de ejercicio de programación
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0027 |
+| **Funcionalidad** | Creación de ejercicio de programación |
+| **Descripción** | Verificar que un administrador o instructor puede crear un ejercicio de programación con título, lenguaje (ej. Python, JavaScript), enunciado del problema, y casos de prueba (input / expected output). Se pueden agregar múltiples filas de casos de prueba. Se validan campos obligatorios, longitud de campos, y al menos un caso de prueba. |
+| **Requisito Asociado** | RF-009.1 |
+| **Precondiciones** | Usuario autenticado con permisos. Lenguajes predefinidos disponibles en el sistema. |
+| **Datos de Entrada** | Title (requerido), Language (requerido), Test Cases: lista de pares (Input, Expected Output) - al menos 1 fila, Problem Statement (requerido). |
+| **Pasos de Ejecución** | 1. Acceder a "Programming Exercises" → "Create New". 2. Completar título. 3. Seleccionar lenguaje. 4. Agregar al menos un caso de prueba (Input/Output). 5. Escribir enunciado. 6. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia, Análisis de valores límite, Tablas de decisión |
+| **Prioridad** | Alta |
+
+### Partición de equivalencia (PE)
+
+| ID | Campo | Clase válida | Clases no válidas |
+|----|-------|--------------|-------------------|
+| RF-009-PE-001 | Title | Cadena 1-100 caracteres | Vacío, >100 |
+| RF-009-PE-002 | Language | Lenguaje soportado (Python, JavaScript, etc.) | Vacío, lenguaje no soportado |
+| RF-009-PE-003 | Problem Statement | Cadena 1-2000 caracteres | Vacío, >2000 |
+| RF-009-PE-004 | Test Cases | Al menos 1 fila con Input y Expected Output | 0 filas, fila con Input vacío, fila con Expected Output vacío |
+
+### Análisis de valores límite (AVL)
+
+| ID | Campo | Límite inferior válido | Límite inferior no válido | Límite superior válido | Límite superior no válido |
+|----|-------|------------------------|---------------------------|------------------------|----------------------------|
+| RF-009-VL-001 | Title | 1 carácter | 0 | 100 | 101 |
+| RF-009-VL-002 | Problem Statement | 1 carácter | 0 | 2000 | 2001 |
+| RF-009-VL-003 | Número de test cases | 1 caso | 0 casos | 50 (asumido) | 51 |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) Title no vacío, (2) Language seleccionado, (3) Problem Statement no vacío, (4) Al menos 1 test case completo.  
+Acciones: (A) Guardar ejercicio, (B) Error de campo faltante.
+
+| ID | (1) | (2) | (3) | (4) | Acción |
+|----|-----|-----|-----|-----|--------|
+| RF-009-TD-001 | V | V | V | V | A |
+| RF-009-TD-002 | F | - | - | - | B (Title) |
+| RF-009-TD-003 | - | F | - | - | B (Language) |
+| RF-009-TD-004 | - | - | F | - | B (Problem Statement) |
+| RF-009-TD-005 | - | - | - | F | B (Test Cases: al menos uno) |
+
+### Catálogo de pruebas (CPF-0027) - 6 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Title="Suma dos números", Language="Python", ProblemStatement="Escribe una función que sume...", TestCases: [(1,2,"3"), (0,0,"0")] | Ejercicio creado correctamente | TD-001 |
+| P02 | Title vacío | Error: "El título es requerido" | PE-001 |
+| P03 | Language vacío | Error: "Debe seleccionar un lenguaje" | TD-003 |
+| P04 | Problem Statement vacío | Error: "El enunciado es requerido" | TD-004 |
+| P05 | Test Cases sin filas (0 casos) | Error: "Debe agregar al menos un caso de prueba" | TD-005 |
+| P06 | Title de 101 caracteres | Error: "Máximo 100 caracteres" | VL-001 |
+
+---
+
+## CPF-0028: Edición de ejercicio de programación
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0028 |
+| **Funcionalidad** | Edición de ejercicio de programación |
+| **Descripción** | Verificar que se puede modificar un ejercicio existente: cambiar título, lenguaje, enunciado, agregar/editar/eliminar casos de prueba. Las validaciones son las mismas que en creación. |
+| **Requisito Asociado** | RF-009.2 |
+| **Precondiciones** | Existencia de un ejercicio de programación. Usuario con permisos de edición. |
+| **Datos de Entrada** | Mismos que creación (campos editables). |
+| **Pasos de Ejecución** | 1. Lista de ejercicios. 2. Seleccionar uno → "Edit". 3. Modificar campos. 4. Guardar. |
+| **Técnicas de Prueba** | Partición de equivalencia (reutilizar tablas CPF-0027) |
+| **Prioridad** | Alta |
+
+### Catálogo de pruebas (CPF-0028) - 3 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Cambiar título a "Suma avanzada" | Título actualizado | |
+| P02 | Agregar nuevo caso de prueba (Input=5, Output=7) | Caso agregado correctamente | |
+| P03 | Eliminar un caso de prueba existente | Caso removido de la lista | |
+
+---
+
+## CPF-0029: Eliminación de ejercicio de programación
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0029 |
+| **Funcionalidad** | Eliminación de ejercicio de programación |
+| **Descripción** | Verificar que se puede eliminar un ejercicio, manejando dependencias (submissions existentes). |
+| **Requisito Asociado** | RF-009.3 |
+| **Precondiciones** | Ejercicio existente (con o sin submissions). |
+| **Datos de Entrada** | Confirmación sí/no. |
+| **Pasos de Ejecución** | 1. Editar ejercicio. 2. "Delete". 3. Confirmar. |
+| **Técnicas de Prueba** | Tabla de decisión |
+| **Prioridad** | Alta |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) El ejercicio tiene submissions.  
+Acciones: (A) Eliminar ejercicio (y submissions en cascada), (B) Mostrar advertencia y solicitar confirmación extra.
+
+| ID | (1) | Acción |
+|----|-----|--------|
+| RF-009-TD-006 | F | A (eliminación directa) |
+| RF-009-TD-007 | V | A con advertencia previa |
+
+### Catálogo de pruebas (CPF-0029) - 2 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Eliminar ejercicio sin submissions, confirmar | Ejercicio eliminado | TD-006 |
+| P02 | Eliminar ejercicio con submissions, confirmar tras advertencia | Ejercicio y submissions eliminados | TD-007 |
+
+---
+
+## CPF-0030: Prueba del ejercicio (Test this Exercise)
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0030 |
+| **Funcionalidad** | Prueba de ejercicio (Test this Exercise) |
+| **Descripción** | Verificar que durante la creación/edición, el administrador puede ejecutar el código del ejercicio contra los casos de prueba definidos para validar su correcto funcionamiento. El sistema debe mostrar los resultados (éxito/fallo) para cada caso de prueba. |
+| **Requisito Asociado** | RF-009.4 |
+| **Precondiciones** | Ejercicio en estado de edición (nuevo o existente) con al menos un caso de prueba y código de solución provisional (o el código que el administrador escribe en el editor). El administrador ha escrito una solución de ejemplo. |
+| **Datos de Entrada** | Código de solución (texto) en el editor integrado. |
+| **Pasos de Ejecución** | 1. Crear/editar ejercicio. 2. Escribir código de ejemplo en el editor. 3. Hacer clic en "Test this Exercise". 4. Observar resultados. |
+| **Técnicas de Prueba** | Partición de equivalencia (resultados posibles), Tablas de decisión (combinación de código vs casos) |
+| **Prioridad** | Alta |
+
+### Partición de equivalencia (PE)
+
+| ID | Clase de código | Resultado esperado |
+|----|-----------------|--------------------|
+| RF-009-PE-005 | Código correcto que pasa todos los test cases | Todos los test cases: "Pass" |
+| RF-009-PE-006 | Código incorrecto que falla algunos casos | Casos fallidos marcados como "Fail" |
+| RF-009-PE-007 | Código con error de sintaxis | Mensaje de error de compilación/ejecución |
+| RF-009-PE-008 | Código vacío | Mensaje "No se proporcionó código" |
+
+### Tablas de decisión (TD)
+
+Condiciones: (1) Código sintácticamente correcto, (2) Código pasa todos los test cases.  
+Acciones: (A) Mostrar "Pass" en todos, (B) Mostrar "Fail" en los que fallan, (C) Mostrar error de sintaxis.
+
+| ID | (1) | (2) | Acción |
+|----|-----|-----|--------|
+| RF-009-TD-008 | V | V | A |
+| RF-009-TD-009 | V | F | B |
+| RF-009-TD-010 | F | - | C |
+
+### Catálogo de pruebas (CPF-0030) - 4 pruebas
+
+| ID | Datos de entrada (código de ejemplo) | Resultado Esperado | Obs |
+|----|--------------------------------------|--------------------|-----|
+| P01 | Código que suma correctamente (pasa todos los casos) | Todos los test cases: verde "Pass" | TD-008 |
+| P02 | Código que falla en un caso específico | Ese test case muestra "Fail", otros "Pass" | TD-009 |
+| P03 | Código con error de sintaxis (ej. falta dos puntos) | Mensaje de error, no se ejecutan test cases | TD-010 |
+| P04 | Editor vacío, hacer clic en "Test" | Mensaje: "Escribe código antes de probar" | PE-008 |
+
+---
+
+## CPF-0031: Visualización de submissions y ejecución de código
+
+| Campo | Valor |
+|-------|-------|
+| **ID** | CPF-0031 |
+| **Funcionalidad** | Visualización de submissions y ejecución de código desde vista de envíos |
+| **Descripción** | Verificar que el administrador (y el estudiante, según permisos) puede ver la lista de submissions de un ejercicio, con detalles del código enviado, resultados de test cases, etc. Además, debe poder hacer clic en "Run" para ejecutar el código desde la vista de submissions (útil para depuración o revisión). |
+| **Requisito Asociado** | RF-009.5, RF-009.6 |
+| **Precondiciones** | Existencia de un ejercicio con al menos una submission de un estudiante. El usuario tiene permisos para ver submissions (instructor o admin). |
+| **Datos de Entrada** | Ninguno para visualización; para ejecución: hacer clic en "Run" sobre un submission existente. |
+| **Pasos de Ejecución** | 1. Ir al listado de ejercicios. 2. Seleccionar uno. 3. "Check Submission". 4. Ver tabla de envíos. 5. Seleccionar un envío y hacer clic en "Run". |
+| **Técnicas de Prueba** | Partición de equivalencia (estados de submission), Tablas de decisión (ejecución sobre código guardado) |
+| **Prioridad** | Alta |
+
+### Partición de equivalencia (PE)
+
+| ID | Estado de submission | Contenido esperado |
+|----|----------------------|--------------------|
+| RF-009-PE-009 | Envío con código correcto | Todos los test cases pasan |
+| RF-009-PE-010 | Envío con código incorrecto | Algunos casos fallan |
+| RF-009-PE-011 | Envío con error de sintaxis | Mensaje de error compilación |
+
+### Tablas de decisión (TD)
+
+Para acción "Run" sobre un submission existente:  
+(1) El código del submission es sintácticamente correcto, (2) Se ejecuta contra test cases guardados.  
+Acciones: (A) Mostrar resultados de test cases (Pass/Fail), (B) Mostrar error.
+
+| ID | (1) | Acción |
+|----|-----|--------|
+| RF-009-TD-011 | V | A |
+| RF-009-TD-012 | F | B |
+
+### Catálogo de pruebas (CPF-0031) - 4 pruebas
+
+| ID | Datos de entrada | Resultado Esperado | Obs |
+|----|------------------|--------------------|-----|
+| P01 | Ver submissions de ejercicio con al menos 1 envío | Muestra tabla con estudiante, fecha, estado, opción "Run" | |
+| P02 | Ejercicio sin submissions | Mensaje "No hay submissions" | |
+| P03 | Hacer clic en "Run" sobre un submission con código correcto | Se ejecuta código, muestra resultados de test cases (Pass/Fail) | TD-011 |
+| P04 | Hacer clic en "Run" sobre un submission con error sintaxis | Muestra mensaje de error (no ejecuta test cases) | TD-012 |
+
+---
+
+## Resumen del requisito RF-009
+
+| CPF | Descripción | Pruebas |
+|-----|-------------|---------|
+| CPF-0027 | Creación de ejercicio | 6 |
+| CPF-0028 | Edición de ejercicio | 3 |
+| CPF-0029 | Eliminación de ejercicio | 2 |
+| CPF-0030 | Prueba del ejercicio (Test this Exercise) | 4 |
+| CPF-0031 | Submissions y ejecución de código | 4 |
+| **Total** | | **19** |
+
+---
 
 
 ## 5. Matriz de trazabilidad de requisitos (RTM)
