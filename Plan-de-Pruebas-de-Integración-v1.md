@@ -39,13 +39,13 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 
 | Rol | Identificador | Responsabilidades |
 |:---|:---|:---|
-| **Test Lead** | Huamani Ollachica, David Alfredo | Gestión general, coordinación con Sprints de desarrollo, mitigación de riesgos, comunicación con el Docente, aprobación de entregables y reportes de cobertura (Codecov). |
-| **Test Analyst** | Alvarez Choque, Miguel Angel
-<br>Villafuerte Quispe, Alexander| Análisis de requisitos y reglas de negocio de Frappe, documentación y seguimiento de defectos en GitHub, ejecución de pruebas exploratorias sobre DocTypes. |
-| **Test Architect** | Huayhua Hillpa, Yourdyy Yossimar
-<br>Quispe Flores, Marco Ramiro | Diseño de infraestructura de pruebas, selección de herramientas (pytest, Docker, frappe.tests), establecimiento de estándares técnicos y supervisión técnica. |
-| **Test Design** | Cuno Salazar, Eduardo Joel
-<br>Quispe Saavedra, Dennis Javier | Automatización de casos de prueba con pytest, diseño de fixtures (usuarios simulados, inscripciones falsas), configuración de datos de entrada y salidas esperadas. |
+| **Test Lead** | `Huamani Ollachica, David Alfredo` | Gestión general, coordinación con Sprints de desarrollo, mitigación de riesgos, comunicación con el Docente, aprobación de entregables y reportes de cobertura (Codecov). |
+| **Test Analyst** | `Alvarez Choque, Miguel Angel`
+<br>`Villafuerte Quispe, Alexander` | Análisis de requisitos y reglas de negocio de Frappe, documentación y seguimiento de defectos en GitHub, ejecución de pruebas exploratorias sobre DocTypes. |
+| **Test Architect** | `Huayhua Hillpa, Yourdyy Yossimar`
+<br>`Quispe Flores, Marco Ramiro` | Diseño de infraestructura de pruebas, selección de herramientas (pytest, Docker, frappe.tests), establecimiento de estándares técnicos y supervisión técnica. |
+| **Test Design** | `Cuno Salazar, Eduardo Joel`
+<br>`Quispe Saavedra, Dennis Javier` | Automatización de casos de prueba con pytest, diseño de fixtures (usuarios simulados, inscripciones falsas), configuración de datos de entrada y salidas esperadas. |
 
 ---
 
