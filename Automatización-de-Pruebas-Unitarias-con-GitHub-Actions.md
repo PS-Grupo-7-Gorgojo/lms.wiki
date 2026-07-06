@@ -46,10 +46,10 @@ Esta configuracion garantiza lo siguiente:
 
 ## 5. Workflow
 
-El siguiente [workflow](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/develop/.github/workflows/ci.yml)  instala el entorno necesario para Frappe LMS, configura los servicios requeridos, instala la app `lms`, ejecuta las pruebas unitarias con cobertura y sube el reporte `coverage.xml` como artefacto.
+El siguiente [workflow](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/.github/workflows/pipeline.yml) instala el entorno necesario para Frappe LMS, configura los servicios requeridos, instala la app `lms`, ejecuta las pruebas unitarias con cobertura y sube el reporte `coverage.xml` como artefacto. Además, en la rama `main` gestiona la compilación y el despliegue automático a producción (detallados en la sección de [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)).
 
 ```yaml
-name: Server Tests
+name: CI/CD Pipeline
 
 on:
   push:
@@ -62,8 +62,8 @@ on:
       - develop
 
 jobs:
-  tests:
-    name: Server Tests
+  unit-tests:
+    name: Server Unit Tests
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -90,11 +90,7 @@ jobs:
           - 3306:3306
         env:
           MYSQL_ROOT_PASSWORD: root
-        options: >-
-          --health-cmd="mysqladmin ping"
-          --health-interval=5s
-          --health-timeout=2s
-          --health-retries=3
+        options: --health-cmd="mysqladmin ping" --health-interval=5s --health-timeout=2s --health-retries=3
 
     steps:
       - name: Checkout repository
@@ -177,7 +173,7 @@ jobs:
 
   coverage:
     name: Coverage Wrap Up
-    needs: tests
+    needs: unit-tests
     runs-on: ubuntu-latest
 
     steps:
@@ -190,7 +186,7 @@ jobs:
           name: server-coverage
 
       - name: Upload coverage data to Codecov
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v6.0.2
         with:
           name: Server
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -200,21 +196,23 @@ jobs:
 
 ## 6. Explicacion tecnica del workflow
 
-El workflow se divide en dos jobs principales:
+El workflow de CI/CD se divide en jobs condicionales. En el ámbito de pruebas continuas, cuenta con dos jobs principales:
 
 | Job | Depende de | Funcion |
 | --- | --- | --- |
-| `tests` | Ninguno | Levanta el entorno de Frappe LMS, instala dependencias, crea el sitio de pruebas y ejecuta la suite unitaria con cobertura. |
-| `coverage` | `tests` | Descarga el artefacto de cobertura y lo envia a Codecov para registrar el reporte historico. |
+| `unit-tests` | Ninguno | Levanta el entorno de Frappe LMS, instala dependencias, crea el sitio de pruebas y ejecuta la suite unitaria con cobertura. |
+| `coverage` | `unit-tests` | Descarga el artefacto de cobertura y lo envia a Codecov para registrar el reporte historico. |
 
-### 6.1 Job `tests`
+*Nota: Los jobs `build` y `deploy` que se activan solo para la rama `main` están documentados en [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado).*
 
-El job `tests` construye el ambiente completo de pruebas para Frappe LMS.
+### 6.1 Job `unit-tests`
+
+El job `unit-tests` construye el ambiente completo de pruebas para Frappe LMS.
 
 | Elemento | Descripcion |
 | --- | --- |
 | `runs-on: ubuntu-latest` | Ejecuta el pipeline en una maquina Linux administrada por GitHub. |
-| `fail-fast: false` | Evita cancelar matrices futuras si una ejecucion falla. Aunque actualmente hay una sola configuracion, mantiene el workflow preparado para ampliarse. |
+| `fail-fast: false` | Evita cancelar matrices de ejecución si un job falla. |
 | `redis-cache` | Servicio Redis usado por Frappe para cache. |
 | `redis-queue` | Servicio Redis usado para colas de trabajos. |
 | `redis-socketio` | Servicio Redis usado por funcionalidades en tiempo real. |
@@ -333,32 +331,32 @@ Este comando:
 
 | Step | Job | Funcion dentro del pipeline |
 | --- | --- | --- |
-| `Checkout repository` | `tests` | Descarga el codigo fuente del repositorio en el runner. |
-| `Setup Python` | `tests` | Instala la version de Python requerida por Bench y Frappe. |
-| `Setup Node` | `tests` | Instala Node.js para compilar assets. |
-| `Setup cache for Bench` | `tests` | Restaura o guarda el entorno Bench para acelerar ejecuciones futuras. |
-| `Install Bench` | `tests` | Instala `frappe-bench` mediante `pip3`. |
-| `Initialize Bench` | `tests` | Crea o recupera el directorio `frappe-bench`. |
-| `Add payments app to Bench` | `tests` | Instala la aplicacion `payments`, requerida por funcionalidades de monetizacion. |
-| `Add LMS app to Bench` | `tests` | Instala la app `lms` desde `$GITHUB_WORKSPACE`. |
-| `Create Bench site` | `tests` | Crea el sitio temporal `frappe.local`. |
-| `Install LMS app` | `tests` | Registra la app LMS dentro del sitio de pruebas. |
-| `Setup requirements` | `tests` | Instala dependencias de desarrollo del entorno Frappe. |
-| `Block endpoints` | `tests` | Configura `block_endpoints` para reducir llamadas no deseadas. |
-| `Allow tests` | `tests` | Habilita `allow_tests` para permitir la ejecucion de pruebas. |
-| `Build assets` | `tests` | Compila recursos requeridos por el proyecto. |
-| `Run unit tests` | `tests` | Ejecuta `bench run-tests --app lms --coverage`. |
-| `Upload coverage artifact` | `tests` | Publica `coverage.xml` como artefacto de GitHub Actions. |
+| `Checkout repository` | `unit-tests` | Descarga el codigo fuente del repositorio en el runner. |
+| `Setup Python` | `unit-tests` | Instala la version de Python requerida por Bench y Frappe. |
+| `Setup Node` | `unit-tests` | Instala Node.js para compilar assets. |
+| `Setup cache for Bench` | `unit-tests` | Restaura o guarda el entorno Bench para acelerar ejecuciones futures. |
+| `Install Bench` | `unit-tests` | Instala `frappe-bench` mediante `pip3`. |
+| `Initialize Bench` | `unit-tests` | Crea o recupera el directorio `frappe-bench`. |
+| `Add payments app to Bench` | `unit-tests` | Instala la aplicacion `payments`, requerida por funcionalidades de monetizacion. |
+| `Add LMS app to Bench` | `unit-tests` | Instala la app `lms` desde `$GITHUB_WORKSPACE`. |
+| `Create Bench site` | `unit-tests` | Crea el sitio temporal `frappe.local`. |
+| `Install LMS app` | `unit-tests` | Registra la app LMS dentro del sitio de pruebas. |
+| `Setup requirements` | `unit-tests` | Instala dependencias de desarrollo del entorno Frappe. |
+| `Block endpoints` | `unit-tests` | Configura `block_endpoints` para reducir llamadas no deseadas. |
+| `Allow tests` | `unit-tests` | Habilita `allow_tests` para permitir la ejecucion de pruebas. |
+| `Build assets` | `unit-tests` | Compila recursos requeridos por el proyecto. |
+| `Run unit tests` | `unit-tests` | Ejecuta `bench run-tests --app lms --coverage`. |
+| `Upload coverage artifact` | `unit-tests` | Publica `coverage.xml` como artefacto de GitHub Actions. |
 | `Checkout repository` | `coverage` | Descarga el repositorio para el job de cobertura. |
 | `Download coverage artifact` | `coverage` | Recupera el artefacto `server-coverage`. |
 | `Upload coverage data to Codecov` | `coverage` | Envia el reporte de cobertura a Codecov usando `CODECOV_TOKEN`. |
 
 ## 7. Job de cobertura
 
-El job `coverage` depende del job `tests`:
+El job `coverage` depende del job `unit-tests`:
 
 ```yaml
-needs: tests
+needs: unit-tests
 ```
 
 Esto significa que solo se ejecuta cuando las pruebas terminan correctamente.

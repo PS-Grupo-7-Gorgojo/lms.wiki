@@ -264,7 +264,7 @@ Configuracion recomendada:
 | --- | --- |
 | Require a pull request before merging | Activado para `main` y `develop`. |
 | Require status checks to pass before merging | Activado. |
-| Required checks | `Server Tests` y `Coverage Wrap Up`. |
+| Required checks | `Server Unit Tests` y `Coverage Wrap Up`. |
 
 ## 13. Cierre de ramas
 

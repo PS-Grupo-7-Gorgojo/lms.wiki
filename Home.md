@@ -43,6 +43,9 @@ Explora las siguientes secciones de nuestro proyecto, enfocado exclusivamente en
 3. **[Módulos del proyecto (Project modules)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Módulos-del-proyecto)**
    *Documentación de los módulos hallados en la aplicacion.*
 4. **[Automatización de Pruebas Unitarias con GitHub Actions](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Automatizaci%C3%B3n-de-Pruebas-Unitarias-con-GitHub-Actions)**
-   *Configuración del workflow de CI/CD, eventos de ejecución automática, pruebas unitarias, reportes de cobertura y evidencias generadas por GitHub Actions.*
+   *Configuración del workflow de integración continua, ejecución de pruebas de servidor y reportes de cobertura en Codecov.*
 5. **[Estrategia de Ramificación y Pull Requests](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Estrategia-de-Ramificaci%C3%B3n-y-Pull-Requests)**
    *Nomenclatura oficial de ramas, proceso de integración, reglas de Peer Review y criterios de aprobación para Pull Requests.*
+6. **[Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)**
+   *Detalles del despliegue en GCP, Docker y el flujo unificado del pipeline de CI/CD.*
+
