@@ -402,9 +402,3 @@ Al finalizar los ciclos de pruebas del sistema y aceptación, se deben entregar 
 2.  **Reporte Headless de Cypress:** Archivos de reporte generados de forma automática durante la ejecución en consola (videos de fallos y capturas de pantalla de aserciones fallidas).
 3.  **Matriz de Validación de Roles (UAT):** Tabla firmada y validada por los dueños de producto simulando los flujos de estudiante, instructor, tutor y administrador.
 4.  **Bitácora de Errores e Incidencias (Bug Log):** Registro en el gestor de issues del proyecto que clasifique las fallas de integración encontradas por nivel de severidad y prioridad de atención.
-
----
-
-## 13. Cronograma y Fases Logísticas
-
-Las pruebas de sistema y aceptación se ejecutan de manera secuencial tras la finalización de los desarrollos de cada funcionalidad crítica en la rama de integración.
