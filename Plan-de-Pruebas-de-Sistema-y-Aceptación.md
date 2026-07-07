@@ -1,4 +1,4 @@
-# Plan de Pruebas de Sistema y Aceptación: Frappe LMS
+# Plan de Pruebas de Sistema y Aceptación
 
 Este documento detalla el **Plan de Pruebas de Sistema y Aceptación** para el proyecto **Frappe LMS** (Learning Management System).
 
