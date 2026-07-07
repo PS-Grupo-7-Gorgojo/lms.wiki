@@ -143,7 +143,7 @@ El framework Frappe utiliza el sistema de Roles y Permisos en cascada. Las prueb
 *   Las variables de configuración de Cypress (como `testUser` y `adminPassword` en `cypress.config.js`) deben estar correctamente configuradas para el entorno objetivo.
 
 ### 8.2. Criterios de Salida
-*   El 100% de las pruebas automatizadas de Cypress en [`cypress/e2e/`](file:///C:/Users/OFICINA/Documents/Git/mquispeflores/lms/cypress/e2e) deben culminar con estado "Passed".
+*   El 100% de las pruebas automatizadas de Cypress en `cypress/e2e/` deben culminar con estado "Passed".
 *   Todos los flujos de aceptación críticos descritos en este documento deben haber sido ejecutados exitosamente, registrando el comportamiento esperado en la interfaz y en la base de datos.
 *   No deben existir defectos reportados de prioridad "Bloqueante" o "Crítica" sin resolver.
 
