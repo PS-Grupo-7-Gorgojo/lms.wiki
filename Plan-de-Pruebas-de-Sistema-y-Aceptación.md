@@ -398,7 +398,7 @@ Para declarar un escenario como aprobado para el despliegue a producción, se de
 
 Al finalizar los ciclos de pruebas del sistema y aceptación, se deben entregar los siguientes insumos en el repositorio de documentación del proyecto:
 
-1.  **Bitácora de Ejecución de Pruebas de Sistema:** Registro con el estado (Pasó/Falló) de cada escenario de Cypress y manual, incluyendo marcas de tiempo y el build de compilación probado.
-2.  **Reporte Headless de Cypress:** Archivos de reporte generados de forma automática durante la ejecución en consola (videos de fallos y capturas de pantalla de aserciones fallidas).
+1.  **Informe de Ejecución de Pruebas de Sistema:** Registro con el estado (Pasó/Falló) de cada escenario de Cypress y manual, incluyendo marcas de tiempo y el build de compilación probado.
+2.  **Reporte Headless de Cypress:** Archivos de reporte generados de forma automática durante la ejecución en consola (capturas de pantalla de aserciones fallidas).
 3.  **Matriz de Validación de Roles (UAT):** Tabla firmada y validada por los dueños de producto simulando los flujos de estudiante, instructor, tutor y administrador.
-4.  **Bitácora de Errores e Incidencias (Bug Log):** Registro en el gestor de issues del proyecto que clasifique las fallas de integración encontradas por nivel de severidad y prioridad de atención.
+4.  **Informe de Errores e Incidencias (Bug Log):** Registro en el gestor de issues del proyecto que clasifique las fallas de integración encontradas por nivel de severidad y prioridad de atención.
