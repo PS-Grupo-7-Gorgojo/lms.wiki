@@ -1,103 +1,87 @@
 # Despliegue CI/CD Automatizado
 
-Este documento describe la solución técnica implementada para el despliegue automático del proyecto **Frappe LMS** en el entorno de producción. Se unificaron los procesos de Integración Continua (CI) y Despliegue Continuo (CD) en un único pipeline automatizado a través de GitHub Actions, utilizando contenedores Docker y la herramienta **Dokploy** instalada en un servidor de Google Cloud Platform (GCP).
+Este documento describe detalladamente la solución técnica implementada para la automatización del flujo de integración continua (CI) y despliegue continuo (CD) del proyecto **Frappe LMS** en producción. 
+
+El pipeline unifica las fases de ejecución de pruebas unitarias, análisis de cobertura, compilación de imágenes Docker y despliegue automático en caliente en el servidor de Google Cloud Platform (GCP) a través de la herramienta **Dokploy**.
+
+La plataforma de producción desplegada es accesible en la siguiente dirección:
+*   **URL del Proyecto:** [https://gorgojo-lms.duckdns.org/](https://gorgojo-lms.duckdns.org/)
 
 ---
 
-## 1. Infraestructura y Servidor de Producción
+## 1. Diagrama de Flujo Completo del CI/CD
 
-El sistema se encuentra alojado en la nube de Google Cloud Platform bajo la siguiente especificación de hardware y ubicación:
-
-*   **Proveedor:** Google Cloud Platform (GCP)
-*   **Tipo de Instancia:** `e2-custom-4-6144`
-*   **Recursos:**
-    *   **CPU:** 4 vCPUs (procesadores virtuales)
-    *   **Memoria RAM:** 6 GB
-    *   **Almacenamiento:** 50 GB
-*   **Zona de Disponibilidad:** `southamerica-west1-b`
-
-### Orquestador de Despliegue: Dokploy
-En la máquina virtual se instaló **Dokploy**, un panel de control autohospedado para desplegar aplicaciones de forma sencilla y eficiente mediante Docker. Dokploy se encarga de recibir los triggers de despliegue, gestionar los ciclos de vida de los contenedores de producción y proveer un proxy inverso seguro para enrutar el tráfico web hacia el contenedor principal del LMS.
-
----
-
-## 2. Flujo Unificado del Pipeline CI/CD
-
-El flujo está configurado en el archivo [pipeline.yml](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/.github/workflows/pipeline.yml). 
-
-El pipeline corre de forma condicional: **ejecuta la suite de pruebas para cualquier Pull Request o Push hacia `develop` o `main`, pero solo ejecuta la compilación de imágenes y despliegue a producción en caso de un push directo o merge a la rama `main`**.
+El siguiente gráfico ilustra la interacción entre el desarrollador, el pipeline de GitHub Actions, el registro de imágenes de GitHub (GHCR) y el servidor de producción con Dokploy:
 
 ```mermaid
 flowchart TD
-    A[Cambio en Repositorio] -->|Push/PR a develop o main| B(Job: unit-tests)
-    B -->|Pruebas exitosas| C(Job: coverage)
-    C -->|Envío de cobertura a Codecov| D{¿Es Push a main?}
-    D -->|No| E[Fin del Pipeline - CI completado]
-    D -->|Sí| F(Job: build)
-    F -->|Construye Dockerfile y sube a GHCR| G(Job: deploy)
-    G -->|Llamada POST Webhook Dokploy| H[Dokploy actualiza contenedores en GCP]
+    Trigger[Push / PR a develop o main] --> Job_Tests[Job 1: Server Unit Tests]
+    Job_Tests -->|Pruebas exitosas| Job_Coverage[Job 2: Coverage Wrap Up]
+    Job_Coverage -->|Envío de reporte| Codecov([Servicio Codecov])
+    
+    Job_Tests -->|¿Push a main?| Dec_Main{¿Es push a main?}
+    Dec_Main -->|Sí| Job_Build[Job 3: Build & Push Image]
+    Dec_Main -->|No| End_CI[Fin del Pipeline - CI]
+
+    Job_Build -->|Publica imagen lms:stable| GHCR[(GitHub Registry - GHCR)]
+    Job_Build -->|Build exitoso| Job_Deploy[Job 4: Trigger Deploy]
+    
+    Job_Deploy -->|Llamada Webhook POST| Dokploy[Dokploy en GCP]
+    Dokploy -->|Descarga imagen lms:stable| GHCR
+    Dokploy -->|Recrea contenedor y corre bench migrate| Prod_App([Producción: gorgojo-lms.duckdns.org])
 ```
-
-### Trabajos (Jobs) del Pipeline
-
-1.  **`unit-tests` (Server Unit Tests):**
-    *   **Objetivo:** Levantar un entorno temporal en GitHub con MariaDB y servicios de Redis para ejecutar las pruebas de servidor del LMS.
-    *   **Resultado:** Generación del reporte de cobertura `coverage.xml`.
-2.  **`coverage` (Coverage Wrap Up):**
-    *   **Objetivo:** Descargar el reporte de la fase de pruebas y subirlo de forma segura a Codecov usando un token de autenticación.
-3.  **`build` (Build & Push Docker Image):**
-    *   **Objetivo:** Compilar el entorno de producción del LMS utilizando la especificación de [Dockerfile](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/docker/Dockerfile).
-    *   **Condición:** Solo se ejecuta si el evento es un `push` en la rama `main`.
-    *   **Resultado:** Publicación de la imagen en **GitHub Container Registry (GHCR)** con las etiquetas `ghcr.io/ps-grupo-7-gorgojo/lms:main` y `ghcr.io/ps-grupo-7-gorgojo/lms:stable`.
-4.  **`deploy` (Trigger Deploy):**
-    *   **Objetivo:** Ejecutar la actualización en el servidor GCP.
-    *   **Condición:** Solo se ejecuta tras finalizar `build` exitosamente en la rama `main`.
-    *   **Acción:** Envía una solicitud HTTP `POST` al Webhook secreto provisto por Dokploy (`secrets.DOKPLOY_WEBHOOK_URL`).
 
 ---
 
-## 3. Especificación de Contenedores y Dockerización
+## 2. Detalle de los Trabajos (Jobs) y Pasos del Pipeline
 
-El despliegue en producción está estructurado modularmente para desacoplar el servidor de base de datos, el almacenamiento en caché y la lógica de negocio de Frappe.
+El pipeline configurado en `.github/workflows/pipeline.yml` se ejecuta bajo demandas específicas y se divide en 4 etapas o trabajos principales:
 
-### 3.1 [Dockerfile](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/docker/Dockerfile)
-Este archivo compila la imagen base para el servicio del LMS.
-*   **Base:** `frappe/bench:latest`.
-*   **Inicialización:** Inicializa una instancia limpia de `frappe-bench` sin los archivos de configuración nativos de Redis (para delegar la configuración a la red de Docker).
-*   **Instalación:** Descarga la app de pagos `payments` y la app `lms` desde la rama `main` del repositorio oficial.
-*   **Preparación:** Remueve procesos innecesarios del `Procfile` de Bench (como watch y redis locales), ajusta los hosts para conectarse a los contenedores independientes `mariadb` y `redis`, compila los assets del frontend (`bench build`) y los respalda en `/home/frappe/assets_backup`.
+### Etapa 1: `unit-tests` (Server Unit Tests)
+Es la primera línea de defensa. Se ejecuta ante cualquier Pull Request o Push que tenga como destino las ramas `main` o `develop`.
+*   **Servicios auxiliares en memoria:** Levanta contenedores aislados de **Redis** (caché, colas y socketio) y **MariaDB 10.3** dentro de la máquina temporal del runner para emular el entorno real del servidor.
+*   **Runtimes:** Configura Python en la versión `3.14` y Node.js en la versión `24`.
+*   **Gestión de Caché:** Restaura o crea un archivo comprimido de `frappe-bench` en el directorio del runner de GitHub. Esto ahorra hasta un 70% del tiempo de instalación de dependencias en ejecuciones recurrentes.
+*   **Preparación de aplicaciones:** Descarga el repositorio de soporte de pagos de Frappe (`payments`) y clona localmente la aplicación `lms` correspondiente al commit bajo prueba.
+*   **Instalación y Configuración del sitio de pruebas:** Crea un sitio virtual temporal denominado `frappe.local`, instala las aplicaciones, deshabilita endpoints de comunicación externa para aislar las pruebas y compila los componentes de front-end.
+*   **Ejecución:** Lanza el comando de consola `bench --site frappe.local run-tests --app lms --coverage`.
+*   **Salida de artefactos:** Si las pruebas pasan exitosamente, genera el reporte en formato XML y lo publica en los artefactos de la ejecución bajo el nombre de `server-coverage`.
 
-### 3.2 [Docker Compose](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/docker/docker-compose.yml)
-Define la topología de red y arranque de los servicios del servidor:
+### Etapa 2: `coverage` (Coverage Wrap Up)
+Se ejecuta de manera secuencial inmediatamente después de que el trabajo `unit-tests` finaliza de manera satisfactoria.
+*   **Descarga:** Descarga el artefacto de cobertura `server-coverage.xml` del almacenamiento temporal de GitHub Actions.
+*   **Publicación:** Utiliza la acción oficial de Codecov para subir los datos de cobertura al dashboard del proyecto en Codecov, requiriendo el token secreto configurado en el repositorio.
 
-*   **`mariadb` (imagen `mariadb:10.8`):** Base de datos optimizada en codificación de caracteres `utf8mb4` y colación `utf8mb4_unicode_ci` exigida por Frappe. Sus datos persisten en el volumen `mariadb-data`.
-*   **`redis` (imagen `redis:alpine`):** Maneja de forma unificada la caché, la cola de tareas en segundo plano y las conexiones de WebSockets.
-*   **`frappe` (imagen `ghcr.io/ps-grupo-7-gorgojo/lms:stable`):** El contenedor de la aplicación. Su flujo de inicio realiza las siguientes acciones automáticas:
-    1.  Espera a que el puerto de MariaDB (3306) esté disponible en la red interna.
-    2.  Actualiza y copia los assets del backend al volumen montado `/home/frappe/frappe-bench/sites/assets`.
-    3.  **Primer arranque:** Si no existe el directorio del sitio `lms.localhost`, inicializa un nuevo sitio con `bench new-site`, instala `payments` e `lms`, habilita el modo desarrollador y establece el sitio por defecto.
-    4.  **Arranques posteriores (Actualizaciones):** Si el sitio ya existe, ejecuta automáticamente `bench --site lms.localhost migrate` para actualizar DocTypes y aplicar cambios en el esquema de la base de datos sin pérdida de información.
-    5.  Inicia el servidor web mediante `bench start`.
+### Etapa 3: `build` (Build & Push Docker Image)
+Este trabajo se activa de forma condicional. **Solo se ejecuta si el pipeline se detonó por un Push directo o por la aprobación y fusión (merge) de un Pull Request hacia la rama `main`**.
+*   **Preparación:** Inicializa el compilador optimizado de imágenes multi-plataforma Docker Buildx.
+*   **Autenticación:** Inicia sesión en el registro de contenedores de GitHub (GHCR) mediante las credenciales temporales automáticas del pipeline (`GITHUB_TOKEN`).
+*   **Compilación:** Ejecuta la compilación de la imagen del contenedor de producción a partir de la especificación técnica en `docker/Dockerfile`. Este paso inicializa la estructura de bench, descarga la rama `main` más reciente de la aplicación LMS y precompila todos los assets de front-end.
+*   **Publicación:** Sube la imagen Docker resultante a GHCR asignándole el tag de la rama correspondiente (ej. `main`) y la etiqueta `stable`, la cual sirve como indicador para la actualización en el servidor.
+
+### Etapa 4: `deploy` (Trigger Deploy)
+Es el paso final del pipeline y depende directamente del éxito de la compilación de la imagen (`build`). Al igual que el paso anterior, solo se ejecuta en la rama `main`.
+*   **Acción:** Realiza una petición HTTP `POST` a través de un comando `curl` a la URL secreta y segura del webhook expuesta en el panel de administración de Dokploy.
+*   **Impacto:** El webhook actúa como un disparador en el servidor GCP de producción para que Dokploy inicie la descarga de la nueva imagen, recree el contenedor y aplique los cambios.
+
+---
+
+## 3. Comportamiento del Arranque en el Servidor (CD en Dokploy)
+
+Cuando Dokploy recibe la señal del webhook y recrea el contenedor de la aplicación `frappe` utilizando la imagen con etiqueta `stable`, se ejecuta una secuencia interna automatizada de puesta en marcha:
+
+1.  **Validación de MariaDB:** El script de arranque realiza una espera activa (polling) comprobando si el puerto 3306 del contenedor `mariadb` de base de datos está listo para aceptar conexiones en la red interna de Docker.
+2.  **Copia de Assets:** Se copian de manera recursiva todos los assets estáticos del front-end precompilados en la compilación de la imagen hacia el volumen montado persistente `lms-sites/assets`. Esto evita inconsistencias de visualización y asegura que el proxy inverso pueda servir los recursos estáticos actualizados.
+3.  **Evaluación del Sitio:**
+    *   **Si es la primera ejecución:** Inicializa el sitio `lms.localhost` de manera limpia instalando `payments` y `lms`, y asocia la base de datos MariaDB de producción.
+    *   **Si el sitio ya existe:** Ejecuta el comando `bench --site lms.localhost migrate`. Esto aplica migraciones sobre la base de datos de producción (modificaciones de DocTypes, agregación de campos o actualización de registros de sistema) de forma segura y controlada sin interferir con los datos de producción existentes.
+4.  **Ejecución:** Inicia el servidor web en producción mediante la directiva `bench start`.
 
 ---
 
 ## 4. Configuración de Secretos en el Repositorio
 
-Para que el pipeline funcione de forma correcta y segura, se configuraron las siguientes credenciales en los secretos de GitHub (`Settings -> Secrets and variables -> Actions`):
+Para resguardar las credenciales sensibles del pipeline, se configuraron los siguientes secretos en GitHub (`Settings -> Secrets and variables -> Actions`):
 
-| Secreto | Uso |
-| --- | --- |
-| `CODECOV_TOKEN` | Permite autenticar el job de cobertura para subir los datos de `coverage.xml` al dashboard de Codecov. |
-| `GITHUB_TOKEN` | Generado automáticamente por GitHub Actions. Se utiliza para autenticar la compilación de la imagen en GitHub Container Registry (GHCR). |
-| `DOKPLOY_WEBHOOK_URL` | URL única e inaccesible al público generada por Dokploy. Sirve para indicarle al servidor GCP que inicie la descarga de la nueva imagen `stable` y realice la recreación/migración del contenedor del LMS. |
-
----
-
-## 5. Procedimiento Operativo de Despliegue
-
-De acuerdo a la estrategia de trabajo colaborativo del equipo:
-
-1.  **Fase de Integración:** Todo el código nuevo se trabaja en ramas `feature/*` y se integra mediante Pull Requests hacia la rama `develop`. El pipeline ejecuta las pruebas unitarias y reporta cobertura.
-2.  **Fase de Liberación a Producción:** Una vez que la rama `develop` es declarada estable, se abre un Pull Request hacia la rama `main`.
-3.  **Despliegue:** Al aprobar e integrar el PR en `main`, el pipeline de GitHub Actions se activa, corre los tests por última vez, compila la imagen Docker, la publica en GHCR y detona el Webhook de Dokploy.
-4.  **Aplicación de cambios:** Dokploy descarga la imagen, levanta el nuevo contenedor de la aplicación en GCP, ejecuta las migraciones de base de datos mediante `bench migrate` y reinicia el servicio web del LMS de manera transparente.
+*   `CODECOV_TOKEN`: Clave de vinculación para enviar los datos de cobertura del job `coverage` al dashboard de Codecov.
+*   `DOKPLOY_WEBHOOK_URL`: Dirección HTTP única generada en la configuración de la aplicación dentro del panel Dokploy en GCP. Sirve para indicarle al servidor que inicie la actualización de la imagen Docker en producción.
