@@ -64,7 +64,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-| ![prueba integracioon tipo A](url) |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 #### 3.1.2. INT-002: Cambiar gateway de pagos de Razorpay a Stripe
 
 | Escenario | Estado | Defectos |
@@ -77,7 +77,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 #### 3.1.3. INT-003: Crear jerarquía completa de curso (Course → Chapter → Lesson)
 
 | Escenario | Estado | Defectos |
@@ -90,8 +90,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-|  |
-
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 #### 3.1.4. INT-004: Asignar múltiples instructores a un curso
 
 | Escenario | Estado | Defectos |
@@ -104,7 +103,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 
 #### 3.1.5. INT-005: Estudiante se matricula en curso público
 
@@ -118,7 +117,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 
 #### 3.1.6. INT-006: Registro automático de progreso al matricularse
 
@@ -132,7 +131,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 
 #### 3.1.7. INT-007: Quiz embebido en lección con nota reprobatoria
 
@@ -146,7 +145,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 #### 3.1.8. INT-008: Autoevaluación de ejercicio de programación con casos de prueba
 
 | Escenario | Estado | Defectos |
@@ -159,7 +158,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 
 #### 3.1.9. INT-009: Emisión automática de certificado al completar 100% del curso
 
@@ -173,7 +172,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 #### 3.1.10. INT-010: Solicitud manual de certificado para cursos sin autocompletado
 
 | Escenario | Estado | Defectos |
@@ -186,7 +185,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 
 #### 3.1.11. INT-011: Generación de link de pago para curso pago
 
