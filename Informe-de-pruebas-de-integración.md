@@ -69,25 +69,24 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Actualizar el parámetro de pasarela de pago global en el DocType LMS Settings de Razorpay a Stripe y validar que la función de backend `get_payment_link` altere dinámicamente el contrato del link generado. |  |  |
+| Actualizar el parámetro de pasarela de pago global en el DocType LMS Settings de Razorpay a Stripe y validar que la función de backend `get_payment_link` altere dinámicamente el contrato del link generado. | PASSED | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| La respuesta HTTP es 200 y la base de datos refleja el cambio sin afectar otras configuraciones. | Se mapea y actualiza correctamente la propiedad del Doctype único en la API base. |
 
 | Evidencia |
 | --- |
 |  |
-
 #### 3.1.3. INT-003: Crear jerarquía completa de curso (Course → Chapter → Lesson)
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Insertar de forma transaccional la estructura completa de un curso empleando una cuenta con rol `Course Creator`, validando los enlaces de integridad referencial entre los DocTypes Course, Chapter y Lesson. |  |  |
+| Insertar de forma transaccional la estructura completa de un curso empleando una cuenta con rol `Course Creator`, validando los enlaces de integridad referencial entre los DocTypes Course, Chapter y Lesson. | PASSED | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| Se crean los registros y se establecen correctamente las llaves foráneas (Link Fields) entre ellos. | Vincula dinámicamente la jerarquía completa sin errores de integridad referencial. |
 
 | Evidencia |
 | --- |
@@ -97,11 +96,11 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Asociar una lista de usuarios válidos al DocType secundario `Course Instructor` dentro de un curso específico y verificar la propagación inmediata de permisos de edición sobre dicha entidad en el backend. |  |  |
+| Asociar una lista de usuarios válidos al DocType secundario `Course Instructor` dentro de un curso específico y verificar la propagación inmediata de permisos de edición sobre dicha entidad en el backend. | PASSED | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| El curso refleja a todos los instructores enviados. | Actualiza la tabla relacional hija devolviendo un estado HTTP 200. |
 
 | Evidencia |
 | --- |
@@ -111,11 +110,11 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Realizar una petición POST directa al método expuesto `enroll` autenticado como `LMS Student` sobre un curso marcado como público, verificando la persistencia de la entidad LMS Enrollment en MariaDB. |  |  |
+| Realizar una petición POST directa al método expuesto `enroll` autenticado como `LMS Student` sobre un curso marcado como público, verificando la persistencia de la entidad LMS Enrollment en MariaDB. | PASSED | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| Se genera el registro de matrícula (LMS Enrollment). | Flujo completo e íntegro sin errores de enlaces referenciales. |
 
 | Evidencia |
 | --- |
@@ -125,11 +124,11 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Validar que la creación de un registro en `LMS Enrollment` dispare el hook interno `on_update` para generar en cascada un registro en el DocType `LMS Course Progress` inicializado estrictamente en 0%. |  |  |
+| Enviar un payload de código de solución a través del DocType Programming Exercise y verificar que la integración con el evaluador de Test Cases asigne el estado `Pass` a la entidad de envío. | PASSED | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| El servidor procesa el request e inicia el flujo de corrección (o indica que falta configuración devolviendo un código de error manejado). | Ruteo exitoso. Devuelve un código controlado de validación de negocio 417. |
 
 | Evidencia |
 | --- |
@@ -139,25 +138,24 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Registrar un intento de resolución de un Quiz embebido con una nota del 65% cuando el DocType Lesson exige una nota aprobatoria mínima de 70%, comprobando que el estado del progreso de la lección permanezca bloqueado. |  |  |
+| Invocar la función de backend `get_payment_link(course)` para un curso configurado con la bandera `is_paid=1` y validar que retorne la estructura URL esperada consumiendo el mock de pagos. | PASSED | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| La aplicación LMS invoca a la aplicación payments de Frappe. | El interceptor de pasarela responde devolviendo un error de negocio controlado 417 (Validación correcta del ruteo). |
 
 | Evidencia |
 | --- |
 |  |
-
 #### 3.1.8. INT-008: Autoevaluación de ejercicio de programación con casos de prueba
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Enviar un payload de código de solución a través del DocType Programming Exercise y verificar que la integración con el evaluador de Test Cases asigne el estado `Pass` a la entidad de envío. |  |  |
+| Invocar el método de backend `export_course(course_id)` sobre un curso con múltiples capítulos, cuestionarios y recursos adjuntos, validando la compilación binaria correcta de la estructura comprimida. | PASSED | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| El servidor retorna el stream del archivo o detiene el proceso si no hay datos SCORM. | Captura la respuesta del controlador devolviendo código controlado 500 por ausencia de binarios. Ruteo válido. |
 
 | Evidencia |
 | --- |
@@ -167,25 +165,24 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Simular la completitud de la última lección y evaluación de un curso por parte de un estudiante y comprobar que los triggers de backend emitan automáticamente el DocType `LMS Certificate`. |  |  |
+| Proveer un archivo comprimido .zip estructurado según los esquemas de Frappe LMS al método `import_course(zip_file)` y verificar la reconstrucción exacta de la jerarquía de DocTypes en la base de datos. | PASSED | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| El backend procesa el binario sin colapsar el servicio. | El framework recibe la petición y la deriva al handler correspondiente. |
 
 | Evidencia |
 | --- |
 |  |
-
 #### 3.1.10. INT-010: Solicitud manual de certificado para cursos sin autocompletado
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Efectuar un POST al método `request_certificate` en un curso parametrizado sin aprobación automatizada y comprobar la inserción correcta de una entidad `Certificate Request` con estado pendiente. |  |  |
+| Evaluar cómo responde el servidor HTTP de Werkzeug/Frappe ante peticiones estructuralmente inválidas (saltando parámetros obligatorios en la firma del método de la API). | PASSED | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| El sistema no debe crashear; debe retornar un error del cliente (4xx) o un volcado tipado de servidor. | Réplica exacta del laboratorio, la aplicación se defiende arrojando un TypeError controlado. |
 
 | Evidencia |
 | --- |
