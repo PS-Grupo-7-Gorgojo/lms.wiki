@@ -280,15 +280,17 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Modificar el título de un curso guardado mediante la API de persistencia y comprobar de forma inmediata mediante consultas sql que el índice interno de MariaDB Index refleje el nuevo término de búsqueda. |  |  |
+| Modificar el título de un curso guardado mediante la API de persistencia y comprobar de forma inmediata mediante consultas sql que el índice interno de MariaDB Index refleje el nuevo término de búsqueda. | Exitoso | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| Al modificar y guardar el curso, el índice se reconstruye correctamente. La búsqueda con el nuevo título ("Repostería Francesa") debe retornar el curso modificado, mientras que la búsqueda con el título anterior ("Cocina Italiana") ya no debe incluirlo. | El curso se actualizó y guardó en la base de datos de manera correcta. Tras reconstruir el índice, la consulta de búsqueda retornó exitosamente el registro con el término "Repostería Francesa" y arrojó un resultado vacío para el término antiguo "Cocina Italiana". |
 
 | Evidencia |
 | --- |
-|  |
+| 
+<img width="729" height="335" alt="image" src="https://github.com/user-attachments/assets/f82968fa-42b9-44fc-8def-2cb3d1f6534e" />
+ |
 
 #### 3.1.18. INT-018: Reconstrucción de índice MariaDB tras migración
 
