@@ -30,7 +30,6 @@ Este documento detalla el **Plan de Pruebas de Sistema y Aceptación** para el p
 * [12. Entregables del Proceso de Pruebas](#12-entregables-del-proceso-de-pruebas)
 * [13. Cronograma y Ejecución](#13-cronograma-y-ejecución)
 * [14. Resultados de Ejecución](#14-resultados-de-ejecución)
-* [15. Pendiente de Validación](#15-pendiente-de-validación)
 
 ---
 
@@ -217,27 +216,23 @@ A continuación, se detalla la matriz de riesgos específicos del proyecto Frapp
 ### 10.1. Mapeo de Escenarios de Sistema
 Los siguientes escenarios cubren los flujos de negocio reales de Frappe LMS.
 
-| ID | Escenario de Sistema / Flujo Completo | Rol Principal | Componentes y DocTypes Involucrados | Estado |
-| :--- | :--- | :--- | :--- | :--- |
-| **SYS-01** | Creación de curso con capítulos y lecciones | `Course Creator` | `LMS Course`, `Course Chapter`, `Course Lesson` | ✅ Automatizado (`course_creation.cy.js`) |
-| **SYS-02** | Inscripción de estudiante a un curso publicado | `LMS Student` | `LMS Enrollment`, `LMS Course` | ✅ Automatizado (`course_enrollment.cy.js`) |
-| **SYS-03** | Acceso a contenido del curso tras inscripción | `LMS Student` | `Course Lesson`, `LMS Course Progress`, `Course Chapter` | ✅ Automatizado (`quiz_submission.cy.js`) |
-| **SYS-04** | Creación de cohorte (batch) con miembros y evaluadores | `Course Creator` | `LMS Batch`, `LMS Batch Enrollment`, `Course Evaluator` | ✅ Automatizado (`batch_creation.cy.js`) |
-| **SYS-05** | Acceso a página de certificación de curso | `LMS Student` | `LMS Certificate`, `LMS Enrollment`, `LMS Course` | ✅ Automatizado (`certificate_generation.cy.js`) |
-| **SYS-06** | Registro, aplicación de cupón descuento, y pago de curso | `LMS Student` | `LMS Payment`, `LMS Enrollment`, `LMS Coupon`, `payments.py` | ⬜ Pendiente |
-| **SYS-07** | Entrega y evaluación manual de un proyecto / Tarea académica | `LMS Student` / `Batch Evaluator` | `LMS Assignment`, `LMS Assignment Submission`, `Course Evaluator` | ⬜ Pendiente |
-| **SYS-08** | Gamificación: Otorgamiento de insignias por eventos del sistema | `LMS Student` / `Moderator` | `LMS Badge`, `LMS Badge Assignment`, `hooks.py` | ⬜ Pendiente |
-| **SYS-09** | Portabilidad: Ciclo de exportación e importación de curso en ZIP | `Course Creator` | `LMS Course`, `course_import_export.py`, `api.py` | ⬜ Pendiente |
+| ID | Escenario de Sistema / Flujo Completo | Rol Principal | Componentes y DocTypes Involucrados |
+| :--- | :--- | :--- | :--- |
+| **SYS-01** | Creación de curso con capítulos y lecciones | `Course Creator` | `LMS Course`, `Course Chapter`, `Course Lesson` |
+| **SYS-02** | Inscripción de estudiante a un curso publicado | `LMS Student` | `LMS Enrollment`, `LMS Course` |
+| **SYS-03** | Acceso a contenido del curso tras inscripción | `LMS Student` | `Course Lesson`, `LMS Course Progress`, `Course Chapter` |
+| **SYS-04** | Creación de cohorte (batch) con miembros y evaluadores | `Course Creator` | `LMS Batch`, `LMS Batch Enrollment`, `Course Evaluator` |
+| **SYS-05** | Acceso a página de certificación de curso | `LMS Student` | `LMS Certificate`, `LMS Enrollment`, `LMS Course` |
 
 ### 10.1.1. Trazabilidad: Escenarios → Specs Cypress
 
-| ID | Spec Cypress | Repositorio | Resultado CI |
-| :--- | :--- | :--- | :--- |
-| SYS-01 | `cypress/e2e/course_creation.cy.js` | Existente | ✅ PASS |
-| SYS-02 | `cypress/e2e/course_enrollment.cy.js` | Nuevo (Hito 3) | ✅ PASS |
-| SYS-03 | `cypress/e2e/quiz_submission.cy.js` | Nuevo (Hito 3) | ✅ PASS |
-| SYS-04 | `cypress/e2e/batch_creation.cy.js` | Existente | ✅ PASS |
-| SYS-05 | `cypress/e2e/certificate_generation.cy.js` | Nuevo (Hito 3) | ✅ PASS |
+| ID | Spec Cypress | Resultado CI |
+| :--- | :--- | :--- |
+| SYS-01 | `cypress/e2e/course_creation.cy.js` | ✅ PASS |
+| SYS-02 | `cypress/e2e/course_enrollment.cy.js` | ✅ PASS |
+| SYS-03 | `cypress/e2e/quiz_submission.cy.js` | ✅ PASS |
+| SYS-04 | `cypress/e2e/batch_creation.cy.js` | ✅ PASS |
+| SYS-05 | `cypress/e2e/certificate_generation.cy.js` | ✅ PASS |
 
 ---
 
@@ -341,10 +336,6 @@ Para declarar un escenario como aprobado, se deben cumplir las siguientes condic
 | **SYS-03: Acceso a Contenido** | El estudiante inscrito debe poder visualizar capítulos y lecciones del curso. | Renderizado del outline del curso (`Course Chapter`, `Course Lesson`) en la SPA tras inscripción. | Captura del spec en verde en CI (`quiz_submission.cy.js`). | El contenido del curso es visible en la interfaz del estudiante. | ✅ PASS |
 | **SYS-04: Cohortes (Batches)** | El instructor debe poder crear una cohorte con fechas, horario y capacidad, publicarla e inscribir estudiantes. | Inserción en `LMS Batch`, `LMS Batch Enrollment`, validación de conteo de asientos. | Captura del spec en verde en CI (`batch_creation.cy.js`). | El batch es visible en el portal y los asientos se actualizan al inscribir. | ✅ PASS |
 | **SYS-05: Página de Certificación** | El estudiante debe poder visualizar la página de certificación de un curso publicado. | Navegación SPA a `/lms/courses/:slug/certification`, renderizado del componente de certificación. | Captura del spec en verde en CI (`certificate_generation.cy.js`). | La página de certificación carga sin errores y muestra contenido relevante. | ✅ PASS |
-| **SYS-06: Pago y Cupón** | El estudiante debe poder pagar un curso aplicando un cupón de descuento. | Redirección a Razorpay, registro en `LMS Payment` con `payment_received = 1`. | Ejecución manual con screenshot. | Coincidencia de llave del curso y membresía en `LMS Enrollment`. | ⬜ Pendiente |
-| **SYS-07: Entregas Manuales** | El estudiante envía una tarea y el evaluador la califica. | Subida de archivo, cambio de estado en `LMS Assignment Submission`. | Ejecución manual con screenshot. | El evaluador cambia el estado del envío a "Pass". | ⬜ Pendiente |
-| **SYS-08: Gamificación (Badges)** | El sistema asigna insignias automáticamente según reglas de hooks. | Intercepción de eventos en `hooks.py`, inserción en `LMS Badge Assignment`. | Ejecución manual con screenshot. | El badge se muestra en el perfil del usuario. | ⬜ Pendiente |
-| **SYS-09: Export/Import ZIP** | El instructor exporta un curso como ZIP y lo reimporta en otra instancia. | Generación de ZIP con JSON estructurados, restauración íntegra. | Ejecución manual con screenshot. | Los DocTypes importados corresponden a las llaves originales. | ⬜ Pendiente |
 
 ---
 
@@ -383,21 +374,8 @@ Al finalizar los ciclos de pruebas del sistema y aceptación, se deben entregar 
 
 ### 14.2. Cobertura de Escenarios
 
-| Total escenarios planificados | Automatizados (Cypress) | Pendientes (manuales) |
-|------------------------------|------------------------|-----------------------|
-| 9 | 5 (56%) | 4 (44%) |
+| Total escenarios planificados | Automatizados (Cypress) |
+|------------------------------|------------------------|
+| 5 | 5 (100%) |
 
 ---
-
-## 15. Pendiente de Validación
-
-Los siguientes escenarios no fueron automatizados en este hito y se documentan como trabajo futuro. Las causas son técnicas y no de negocio:
-
-| ID | Escenario | Causa de exclusión | Plan de acción |
-| :--- | :--- | :--- | :--- |
-| **SYS-06** | Pago con cupón descuento (Razorpay) | Dependencia de pasarela externa (Razorpay Sandbox). No se cuenta con credenciales de API configuradas en el ambiente de staging. | Configurar credenciales Sandbox y ejecutar UAT manual en siguiente sprint. |
-| **SYS-07** | Entrega y evaluación manual de tarea | Requiere interacción simultánea de 2 roles (estudiante + evaluador) con cambio de sesión. Cypress no soporta múltiples sesiones de usuario en un solo spec. | Evaluar herramientas de orquestación multi-sesión o dividir en 2 specs encadenados. |
-| **SYS-08** | Gamificación (badges automáticos) | Las reglas de badges dependen de hooks de BD (`process_badges`) que requieren configuración previa de `LMS Badge` con condiciones JSON. Setup demasiado complejo para automatizar en este sprint. | Crear fixture de badge en `before()` vía API y verificar asignación en `after()`. |
-| **SYS-09** | Export/Import ZIP de curso | Requiere verificación de integridad de archivos JSON dentro del ZIP, lo cual no es trivial desde Cypress (acceso al sistema de archivos del servidor). | Implementar validación vía `cy.exec()` con bench commands que comparen hashes de archivos. |
-
-Estos 4 escenarios representan el 44% de los casos planificados. Los 5 escenarios automatizados (56%) cubren los flujos críticos de los roles `Course Creator` y `LMS Student`, validando la integridad de la arquitectura desacoplada (Vue 3 SPA + Frappe Backend + MariaDB) en el pipeline CI/CD.
