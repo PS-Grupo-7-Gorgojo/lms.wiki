@@ -71,7 +71,7 @@ El despliegue en producción se maneja de manera automatizada al hacer merge a l
 
 *   **Dockerfile (`docker/Dockerfile`):** Define cómo empaquetar la aplicación y compilar los recursos del front-end.
 *   **Docker Compose (`docker/docker-compose.yml`):** Define la red y arranque del sitio vinculando MariaDB y Redis en producción.
-*   **Pipeline de GitHub Actions (`pipeline.yml`):** Corre las pruebas de servidor, publica la imagen Docker en GitHub Container Registry (GHCR) y activa el webhook de Dokploy.
+*   **Pipeline de GitHub Actions (`pipeline.yml`):** Corre las pruebas de servidor (unitarias y de integración), publica la imagen Docker en GitHub Container Registry (GHCR) y activa el webhook de Dokploy.
 
 > [!TIP]
 > Los detalles y el código completo de los archivos de configuración (`pipeline.yml`, `Dockerfile` y `docker-compose.yml`) se encuentran registrados minuciosamente en la página de la wiki:

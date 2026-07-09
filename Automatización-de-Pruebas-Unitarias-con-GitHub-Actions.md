@@ -62,8 +62,8 @@ on:
       - develop
 
 jobs:
-  unit-tests:
-    name: Server Unit Tests
+  tests-suite:
+    name: Server Tests Suite
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -165,6 +165,12 @@ jobs:
         working-directory: /home/runner/frappe-bench
         run: bench --site frappe.local run-tests --app lms --coverage
 
+      - name: Run integration tests
+        working-directory: /home/runner/frappe-bench
+        env:
+          RUN_INTEGRATION_TESTS: "1"
+        run: bench --site frappe.local run-tests --app lms --module lms.lms.tests.integration
+
       - name: Upload coverage artifact
         uses: actions/upload-artifact@v4
         with:
@@ -173,7 +179,7 @@ jobs:
 
   coverage:
     name: Coverage Wrap Up
-    needs: unit-tests
+    needs: tests-suite
     runs-on: ubuntu-latest
 
     steps:
@@ -200,14 +206,14 @@ El workflow de CI/CD se divide en jobs condicionales. En el ámbito de pruebas c
 
 | Job | Depende de | Funcion |
 | --- | --- | --- |
-| `unit-tests` | Ninguno | Levanta el entorno de Frappe LMS, instala dependencias, crea el sitio de pruebas y ejecuta la suite unitaria con cobertura. |
-| `coverage` | `unit-tests` | Descarga el artefacto de cobertura y lo envia a Codecov para registrar el reporte historico. |
+| `tests-suite` | Ninguno | Levanta el entorno de Frappe LMS, instala dependencias, crea el sitio de pruebas y ejecuta las suites unitarias y de integración. |
+| `coverage` | `tests-suite` | Descarga el artefacto de cobertura y lo envia a Codecov para registrar el reporte historico. |
 
 *Nota: Los jobs `build` y `deploy` que se activan solo para la rama `main` están documentados en [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado).*
 
-### 6.1 Job `unit-tests`
+### 6.1 Job `tests-suite`
 
-El job `unit-tests` construye el ambiente completo de pruebas para Frappe LMS.
+El job `tests-suite` construye el ambiente completo de pruebas para Frappe LMS.
 
 | Elemento | Descripcion |
 | --- | --- |
@@ -331,32 +337,33 @@ Este comando:
 
 | Step | Job | Funcion dentro del pipeline |
 | --- | --- | --- |
-| `Checkout repository` | `unit-tests` | Descarga el codigo fuente del repositorio en el runner. |
-| `Setup Python` | `unit-tests` | Instala la version de Python requerida por Bench y Frappe. |
-| `Setup Node` | `unit-tests` | Instala Node.js para compilar assets. |
-| `Setup cache for Bench` | `unit-tests` | Restaura o guarda el entorno Bench para acelerar ejecuciones futures. |
-| `Install Bench` | `unit-tests` | Instala `frappe-bench` mediante `pip3`. |
-| `Initialize Bench` | `unit-tests` | Crea o recupera el directorio `frappe-bench`. |
-| `Add payments app to Bench` | `unit-tests` | Instala la aplicacion `payments`, requerida por funcionalidades de monetizacion. |
-| `Add LMS app to Bench` | `unit-tests` | Instala la app `lms` desde `$GITHUB_WORKSPACE`. |
-| `Create Bench site` | `unit-tests` | Crea el sitio temporal `frappe.local`. |
-| `Install LMS app` | `unit-tests` | Registra la app LMS dentro del sitio de pruebas. |
-| `Setup requirements` | `unit-tests` | Instala dependencias de desarrollo del entorno Frappe. |
-| `Block endpoints` | `unit-tests` | Configura `block_endpoints` para reducir llamadas no deseadas. |
-| `Allow tests` | `unit-tests` | Habilita `allow_tests` para permitir la ejecucion de pruebas. |
-| `Build assets` | `unit-tests` | Compila recursos requeridos por el proyecto. |
-| `Run unit tests` | `unit-tests` | Ejecuta `bench run-tests --app lms --coverage`. |
-| `Upload coverage artifact` | `unit-tests` | Publica `coverage.xml` como artefacto de GitHub Actions. |
+| `Checkout repository` | `tests-suite` | Descarga el codigo fuente del repositorio en el runner. |
+| `Setup Python` | `tests-suite` | Instala la version de Python requerida por Bench y Frappe. |
+| `Setup Node` | `tests-suite` | Instala Node.js para compilar assets. |
+| `Setup cache for Bench` | `tests-suite` | Restaura o guarda el entorno Bench para acelerar ejecuciones futures. |
+| `Install Bench` | `tests-suite` | Instala `frappe-bench` mediante `pip3`. |
+| `Initialize Bench` | `tests-suite` | Crea o recupera el directorio `frappe-bench`. |
+| `Add payments app to Bench` | `tests-suite` | Instala la aplicacion `payments`, requerida por funcionalidades de monetizacion. |
+| `Add LMS app to Bench` | `tests-suite` | Instala la app `lms` desde `$GITHUB_WORKSPACE`. |
+| `Create Bench site` | `tests-suite` | Crea el sitio temporal `frappe.local`. |
+| `Install LMS app` | `tests-suite` | Registra la app LMS dentro del sitio de pruebas. |
+| `Setup requirements` | `tests-suite` | Instala dependencias de desarrollo del entorno Frappe. |
+| `Block endpoints` | `tests-suite` | Configura `block_endpoints` para reducir llamadas no deseadas. |
+| `Allow tests` | `tests-suite` | Habilita `allow_tests` para permitir la ejecucion de pruebas. |
+| `Build assets` | `tests-suite` | Compila recursos requeridos por el proyecto. |
+| `Run unit tests` | `tests-suite` | Ejecuta `bench run-tests --app lms --coverage`. |
+| `Run integration tests` | `tests-suite` | Ejecuta las pruebas del módulo de integración con la variable `RUN_INTEGRATION_TESTS: "1"`. |
+| `Upload coverage artifact` | `tests-suite` | Publica `coverage.xml` como artefacto de GitHub Actions. |
 | `Checkout repository` | `coverage` | Descarga el repositorio para el job de cobertura. |
 | `Download coverage artifact` | `coverage` | Recupera el artefacto `server-coverage`. |
 | `Upload coverage data to Codecov` | `coverage` | Envia el reporte de cobertura a Codecov usando `CODECOV_TOKEN`. |
 
 ## 7. Job de cobertura
 
-El job `coverage` depende del job `unit-tests`:
+El job `coverage` depende del job `tests-suite`:
 
 ```yaml
-needs: unit-tests
+needs: tests-suite
 ```
 
 Esto significa que solo se ejecuta cuando las pruebas terminan correctamente.

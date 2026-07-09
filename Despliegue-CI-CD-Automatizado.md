@@ -15,7 +15,7 @@ El siguiente gráfico ilustra la interacción entre el desarrollador, el pipelin
 
 ```mermaid
 flowchart TD
-    Trigger[Push / PR a develop o main] --> Job_Tests[Job 1: Server Unit Tests]
+    Trigger[Push / PR a develop o main] --> Job_Tests[Job 1: Server Tests Suite]
     Job_Tests -->|Pruebas exitosas| Job_Coverage[Job 2: Coverage Wrap Up]
     Job_Coverage -->|Envío de reporte| Codecov([Servicio Codecov])
     
@@ -37,18 +37,19 @@ flowchart TD
 
 El pipeline configurado en `.github/workflows/pipeline.yml` se ejecuta bajo demandas específicas y se divide en 4 etapas o trabajos principales:
 
-### Etapa 1: `unit-tests` (Server Unit Tests)
+### Etapa 1: `tests-suite` (Server Tests Suite)
 Es la primera línea de defensa. Se ejecuta ante cualquier Pull Request o Push que tenga como destino las ramas `main` o `develop`.
 *   **Servicios auxiliares en memoria:** Levanta contenedores aislados de **Redis** (caché, colas y socketio) y **MariaDB 10.3** dentro de la máquina temporal del runner para emular el entorno real del servidor.
 *   **Runtimes:** Configura Python en la versión `3.14` y Node.js en la versión `24`.
 *   **Gestión de Caché:** Restaura o crea un archivo comprimido de `frappe-bench` en el directorio del runner de GitHub. Esto ahorra hasta un 70% del tiempo de instalación de dependencias en ejecuciones recurrentes.
 *   **Preparación de aplicaciones:** Descarga el repositorio de soporte de pagos de Frappe (`payments`) y clona localmente la aplicación `lms` correspondiente al commit bajo prueba.
 *   **Instalación y Configuración del sitio de pruebas:** Crea un sitio virtual temporal denominado `frappe.local`, instala las aplicaciones, deshabilita endpoints de comunicación externa para aislar las pruebas y compila los componentes de front-end.
-*   **Ejecución:** Lanza el comando de consola `bench --site frappe.local run-tests --app lms --coverage`.
-*   **Salida de artefactos:** Si las pruebas pasan exitosamente, genera el reporte en formato XML y lo publica en los artefactos de la ejecución bajo el nombre de `server-coverage`.
+*   **Ejecución de Pruebas Unitarias:** Lanza el comando de consola `bench --site frappe.local run-tests --app lms --coverage` para validar el funcionamiento aislado de los componentes.
+*   **Ejecución de Pruebas de Integración:** Ejecuta las pruebas de integración utilizando la variable de entorno `RUN_INTEGRATION_TESTS: "1"` mediante el comando `bench --site frappe.local run-tests --app lms --module lms.lms.tests.integration`.
+*   **Salida de artefactos:** Si todas las pruebas pasan exitosamente, genera el reporte de cobertura en formato XML y lo publica en los artefactos de la ejecución bajo el nombre de `server-coverage`.
 
 ### Etapa 2: `coverage` (Coverage Wrap Up)
-Se ejecuta de manera secuencial inmediatamente después de que el trabajo `unit-tests` finaliza de manera satisfactoria.
+Se ejecuta de manera secuencial inmediatamente después de que el trabajo `tests-suite` finaliza de manera satisfactoria.
 *   **Descarga:** Descarga el artefacto de cobertura `server-coverage.xml` del almacenamiento temporal de GitHub Actions.
 *   **Publicación:** Utiliza la acción oficial de Codecov para subir los datos de cobertura al dashboard del proyecto en Codecov, requiriendo el token secreto configurado en el repositorio.
 
