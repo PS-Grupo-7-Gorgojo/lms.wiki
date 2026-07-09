@@ -294,15 +294,15 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Invocar manualmente la ejecución del hook del sistema `after_migrate` y validar la consistencia completa del índice de búsquedas avanzadas contrastándolo directamente contra los registros base de MariaDB. |  |  |
+| Invocar manualmente la ejecución del hook del sistema `after_migrate` y validar la consistencia completa del índice de búsquedas avanzadas contrastándolo directamente contra los registros base de MariaDB. | Exitoso | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| Se debe verificar que el hook lms.sqlite.build_index_in_background esté correctamente registrado bajo after_migrate. Tras limpiar la caché y simular la ejecución de la reconstrucción, el nuevo curso ("Curso de DevOps y Contenedores de Prueba") y la totalidad de los cursos publicados en MariaDB deben ser perfectamente consistentes y localizables en el índice de búsqueda. | El hook se detectó correctamente registrado en el archivo hooks.py. La simulación de la indexación se ejecutó de forma síncrona sin errores. Las búsquedas automatizadas confirmaron de manera exitosa que tanto el nuevo registro de prueba como el 100% de los cursos publicados en MariaDB coinciden y están indexados en SQLite. |
 
 | Evidencia |
 | --- |
-|  |
+| <img width="694" height="273" alt="image" src="https://github.com/user-attachments/assets/1f98419d-f195-403b-8f18-f2e48085ba12" /> |
 
 #### 3.1.19. INT-019: Eliminación de curso con estudiantes matriculados (Integridad Referencial)
 
