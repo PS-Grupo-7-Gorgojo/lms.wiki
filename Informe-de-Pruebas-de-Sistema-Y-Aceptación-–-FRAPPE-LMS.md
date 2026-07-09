@@ -89,6 +89,9 @@ El curso guardó las etiquetas ("Learning", "Frappe"), renderizó el reproductor
 
 Consola de GitHub Actions: `course_creation.cy.js` culminado con éxito en un tiempo neto de **16.98 segundos**.
 
+
+https://github.com/user-attachments/assets/312bf675-3c19-4f9b-bca7-e2a52ca4cd65
+
 ---
 
 ### 3.1.2. SYS-02 / course_enrollment.cy.js: Flujo de matriculación pública del estudiante
@@ -113,6 +116,10 @@ El script de Cypress corroboró el flujo. El botón mutó inmediatamente tras el
 #### Evidencia
 
 Consola de GitHub Actions: `course_enrollment.cy.js` culminado con éxito en un tiempo neto de **8.19 segundos**.
+
+
+https://github.com/user-attachments/assets/b2022514-2c42-417e-ade1-ea550a268673
+
 
 ---
 
@@ -139,6 +146,8 @@ El test forzó la comprobación de la interfaz de usuario. Al redireccionar a la
 
 Consola de GitHub Actions: `quiz_submission.cy.js` culminado con éxito en un tiempo neto de **10.61 segundos**.
 
+Uploading quiz_submission.cy.js.mp4…
+
 ---
 
 ### 3.1.4. SYS-04 / batch_creation.cy.js: Configuración logística de cohortes, horarios y aforos
@@ -164,6 +173,8 @@ El comportamiento fue correcto en la base de datos y la interfaz. Tras inicializ
 
 Consola de GitHub Actions: `batch_creation.cy.js` culminado con éxito en un tiempo neto de **27.75 segundos**.
 
+https://github.com/user-attachments/assets/bd360aba-1a4e-44a3-afa8-5e9a6ec31bfe
+
 ---
 
 ### 3.1.5. SYS-05 / certificate_generation.cy.js: Visibilidad del hito de certificación
@@ -188,6 +199,8 @@ La especificación pasó de manera óptima. Se comprobó la visibilidad del tít
 #### Evidencia
 
 Consola de GitHub Actions: `certificate_generation.cy.js` culminado con éxito en un tiempo neto de **6.21 segundos**.
+
+https://github.com/user-attachments/assets/a6727deb-4b6d-4fe2-9fbb-3225a93985d8
 
 ---
 
