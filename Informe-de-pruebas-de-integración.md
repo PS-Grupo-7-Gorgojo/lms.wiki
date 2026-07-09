@@ -406,15 +406,15 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Realizar una mutación del título de un curso mediante su método `.save()` posterior a su almacenamiento en memoria y comprobar que la instancia de `redis_cache` invalide la llave de datos de forma inmediata. |  |  |
+| Realizar una mutación del título de un curso mediante su método `.save()` posterior a su almacenamiento en memoria y comprobar que la instancia de `redis_cache` invalide la llave de datos de forma inmediata. | Exitoso | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| Al invocar el método frappe.get_cached_value() tras modificar y guardar el documento con .save(), la caché de Redis debe haberse invalidado de manera automática, garantizando que se recupere directamente el nuevo título ("Nuevo Nombre Cache Invalidador") desde MariaDB en lugar de la cadena de texto obsoleta. | El método frappe.get_cached_value() devolvió de forma inmediata el valor modificado de manera exacta. Se confirmó mediante la aserción que el antiguo título ("Título Original Cache") fue purgado de la memoria en Redis, evitando discrepancias de datos o lecturas de registros sucios. |
 
 | Evidencia |
 | --- |
-|  |
+| <img width="683" height="212" alt="image" src="https://github.com/user-attachments/assets/efdd4898-0af0-4da9-ad6a-51e80044ec31" /> |
 
 #### 3.1.27. INT-027: Envío de código con tiempo de ejecución infinito (Bucle infinito)
 
