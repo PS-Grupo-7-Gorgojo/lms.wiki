@@ -146,7 +146,7 @@ El test forzó la comprobación de la interfaz de usuario. Al redireccionar a la
 
 Consola de GitHub Actions: `quiz_submission.cy.js` culminado con éxito en un tiempo neto de **10.61 segundos**.
 
-Uploading quiz_submission.cy.js.mp4…
+https://github.com/user-attachments/assets/0411a1bd-b826-4eed-b56d-8d18498bd99b
 
 ---
 
