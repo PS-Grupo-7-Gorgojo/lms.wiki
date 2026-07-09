@@ -34,9 +34,7 @@ Este documento detalla el **Plan de Pruebas de Sistema y Aceptación** para el p
 ---
 
 ## 1. Introducción
-
-El sistema de gestión de aprendizaje **Frappe LMS** está construido con una arquitectura desacoplada: un backend basado en el framework **Frappe** (Python, MariaDB/PostgreSQL, Redis) y un frontend web tipo Single Page Application (SPA) desarrollado en **Vue 3** (Frappe UI, Pinia, TailwindCSS). 
-
+ 
 El presente **Plan de Pruebas de Sistema y Aceptación** se enfoca en asegurar que todos los componentes interactúen correctamente como un todo unificado. Las pruebas de sistema validan la integridad técnica de extremo a extremo (E2E), y las pruebas de aceptación (UAT) garantizan que el sistema responda de manera óptima a las necesidades de negocio del usuario final bajo distintos roles preestablecidos.
 
 ---
@@ -224,16 +222,6 @@ Los siguientes escenarios cubren los flujos de negocio reales de Frappe LMS.
 | **SYS-04** | Creación de cohorte (batch) con miembros y evaluadores | `Course Creator` | `LMS Batch`, `LMS Batch Enrollment`, `Course Evaluator` |
 | **SYS-05** | Acceso a página de certificación de curso | `LMS Student` | `LMS Certificate`, `LMS Enrollment`, `LMS Course` |
 
-### 10.1.1. Trazabilidad: Escenarios → Specs Cypress
-
-| ID | Spec Cypress | Resultado CI |
-| :--- | :--- | :--- |
-| SYS-01 | `cypress/e2e/course_creation.cy.js` | ✅ PASS |
-| SYS-02 | `cypress/e2e/course_enrollment.cy.js` | ✅ PASS |
-| SYS-03 | `cypress/e2e/quiz_submission.cy.js` | ✅ PASS |
-| SYS-04 | `cypress/e2e/batch_creation.cy.js` | ✅ PASS |
-| SYS-05 | `cypress/e2e/certificate_generation.cy.js` | ✅ PASS |
-
 ---
 
 ### 10.2. Detalle de Escenarios Automatizados
@@ -362,20 +350,3 @@ Al finalizar los ciclos de pruebas del sistema y aceptación, se deben entregar 
 
 ---
 
-## 14. Resultados de Ejecución
-
-### 14.1. Pipeline CI/CD
-
-| Workflow | Estado | Specs ejecutados | Specs aprobados | Evidencia |
-|----------|--------|-----------------|-----------------|-----------|
-| `ui-tests.yml` | ✅ PASS | 5 | 5 | GitHub Actions run en `feature/e2e-student-flows` |
-| `pipeline.yml` | ✅ PASS | 57+ (unitarias) | 57+ | GitHub Actions run en `develop` |
-| `frontend-tests.yml` | ✅ PASS | 2 (Vitest) | 2 | GitHub Actions run en `develop` |
-
-### 14.2. Cobertura de Escenarios
-
-| Total escenarios planificados | Automatizados (Cypress) |
-|------------------------------|------------------------|
-| 5 | 5 (100%) |
-
----
