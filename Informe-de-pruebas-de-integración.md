@@ -64,7 +64,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-| ![Pruebas Integracion tipo A](https://drive.google.com/file/d/1aufxISq0h5YZ5H-qHRlA5d2jqkQNUyu1/view?usp=sharing) |
+| ![prueba integracioon tipo A](url) |
 #### 3.1.2. INT-002: Cambiar gateway de pagos de Razorpay a Stripe
 
 | Escenario | Estado | Defectos |
