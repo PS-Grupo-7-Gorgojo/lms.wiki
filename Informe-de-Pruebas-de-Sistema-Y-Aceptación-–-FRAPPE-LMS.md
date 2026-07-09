@@ -245,3 +245,34 @@ Los flujos base de cara al alumno (registro, navegación e inscripción en el ca
 ### Mitigación del Riesgo de Regresión
 
 La correcta ejecución headless de Cypress dentro de GitHub Actions comprueba que la estructura interna de los componentes de la interfaz de usuario se mantiene consistente en cada solicitud de extracción de código (pull request).
+
+## 7. Anexos
+
+### A. Evidencia Audiovisual (Videos de Ejecución)
+
+Cada spec cuenta con un video MP4 de su ejecución completa en navegador Chrome headless. Los videos están empaquetados en archivos ZIP como artifacts del pipeline de CI/CD.
+
+| Contenedor | Artifact | Enlace | Specs incluidos |
+|------------|----------|--------|-----------------|
+| 1 | `cypress-artifacts-1` | [Descargar](https://github.com/PS-Grupo-7-Gorgojo/lms/actions/runs/29029054872/artifacts/8203102866) | `batch_creation.cy.js`, `certificate_generation.cy.js`, `course_creation.cy.js` |
+| 2 | `cypress-artifacts-2` | [Descargar](https://github.com/PS-Grupo-7-Gorgojo/lms/actions/runs/29029054872/artifacts/8203093367) | `course_enrollment.cy.js`, `quiz_submission.cy.js` |
+
+Cada ZIP contiene archivos `.mp4` con la grabación completa de cada spec. Descomprimir y reproducir con cualquier reproductor de video estándar.
+
+### B. Pipeline CI/CD
+
+| Workflow | Enlace |
+|----------|--------|
+| UI Tests run | https://github.com/PS-Grupo-7-Gorgojo/lms/actions/runs/29029054872 |
+| Rama de ejecución | `feature/e2e-student-flows` |
+| Cypress Cloud | https://cloud.cypress.io/projects/vandxn |
+
+### C. Código Fuente de las Pruebas
+
+| Spec | Ubicación |
+|------|-----------|
+| `course_creation.cy.js` | `cypress/e2e/course_creation.cy.js` |
+| `batch_creation.cy.js` | `cypress/e2e/batch_creation.cy.js` |
+| `course_enrollment.cy.js` | `cypress/e2e/course_enrollment.cy.js` |
+| `quiz_submission.cy.js` | `cypress/e2e/quiz_submission.cy.js` |
+| `certificate_generation.cy.js` | `cypress/e2e/certificate_generation.cy.js` |
