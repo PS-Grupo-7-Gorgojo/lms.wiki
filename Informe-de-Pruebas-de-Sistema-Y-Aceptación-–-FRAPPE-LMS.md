@@ -24,10 +24,10 @@ El alcance de este informe se circunscribe estrictamente a la ejecución automat
 
 ### 1.3. Referencias
 
-- Plan de Pruebas de Sistema y Aceptación – Frappe LMS (Diseño base por @Marco).
-- Repositorio del Proyecto: PS-Grupo-7-Gorgojo/lms.
-- Ficha de logs textuales del pipeline de ejecución: logs_78381449349.
-- Estándar para documentación de pruebas de software: IEEE 829-2008.
+- [Plan de Pruebas de Sistema y Aceptación – Frappe LMS](../Plan_de_Pruebas_de_Sistema_y_Aceptación.md).
+- Repositorio del Proyecto: [PS-Grupo-7-Gorgojo/lms](https://github.com/PS-Grupo-7-Gorgojo/lms).
+- Pipeline de CI/CD: `.github/workflows/ui-tests.yml`.
+- Rama de ejecución: `feature/e2e-student-flows`.
 
 ---
 
@@ -40,7 +40,7 @@ Las pruebas se ejecutaron en una arquitectura virtualizada homogénea proporcion
 - **Sistema Operativo Agente:** Ubuntu 24.04.4 LTS (Runner versión 2.335.1).
 - **Navegador de Ejecución:** Google Chrome versión 149 operando en modalidad Headless (sin interfaz gráfica).
 - **Motor Base de Datos:** MariaDB versión 10.8 aislado mediante contenedores Docker.
-- **Componentes Core:** Node.js v24.18.0, Python v3.14.6 y Cypress Framework v13.17.0.
+- **Componentes Core:** Node.js v24.18.0, Python v3.14.6 y Cypress Framework v14.5.4.
 
 ### 2.2. Instalación y Ejecución CI/CD
 
@@ -66,7 +66,7 @@ bench --site lms.test run-ui-tests lms --headless
 
 A continuación, se presentan los resultados técnicos obtenidos tras confrontar el comportamiento dinámico de la SPA contra las expectativas de negocio del plan de Marco. Debido a restricciones operativas de permisos y accesos en el entorno de testing, el alcance real automatizado se redujo estrictamente a las 5 especificaciones completadas por el equipo.
 
-### 3.1.1. SYS-09 / course_creation.cy.js: Ciclo de vida completo del curso
+### 3.1.1. SYS-01 / course_creation.cy.js: Ciclo de vida completo del curso
 
 | Elemento | Detalle |
 |-----------|----------|
@@ -91,7 +91,7 @@ Consola de GitHub Actions: `course_creation.cy.js` culminado con éxito en un ti
 
 ---
 
-### 3.1.2. SYS-01 / course_enrollment.cy.js: Flujo de matriculación pública del estudiante
+### 3.1.2. SYS-02 / course_enrollment.cy.js: Flujo de matriculación pública del estudiante
 
 | Elemento | Detalle |
 |-----------|----------|
@@ -141,7 +141,7 @@ Consola de GitHub Actions: `quiz_submission.cy.js` culminado con éxito en un ti
 
 ---
 
-### 3.1.4. SYS-08 / batch_creation.cy.js: Configuración logística de cohortes, horarios y aforos
+### 3.1.4. SYS-04 / batch_creation.cy.js: Configuración logística de cohortes, horarios y aforos
 
 | Elemento | Detalle |
 |-----------|----------|
@@ -166,7 +166,7 @@ Consola de GitHub Actions: `batch_creation.cy.js` culminado con éxito en un tie
 
 ---
 
-### 3.1.5. SYS-06 / certificate_generation.cy.js: Visibilidad del hito de certificación
+### 3.1.5. SYS-05 / certificate_generation.cy.js: Visibilidad del hito de certificación
 
 | Elemento | Detalle |
 |-----------|----------|
@@ -245,7 +245,3 @@ Los flujos base de cara al alumno (registro, navegación e inscripción en el ca
 ### Mitigación del Riesgo de Regresión
 
 La correcta ejecución headless de Cypress dentro de GitHub Actions comprueba que la estructura interna de los componentes de la interfaz de usuario se mantiene consistente en cada solicitud de extracción de código (pull request).
-
-### Recomendación de Continuidad
-
-Se sugiere revisar el plan de la cuenta compartida en la plataforma de Cypress Cloud para asegurar el acceso a los registros analíticos históricos en las fases finales del curso.
