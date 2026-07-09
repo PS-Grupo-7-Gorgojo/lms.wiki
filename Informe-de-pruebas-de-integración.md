@@ -56,16 +56,15 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Crear un nuevo usuario en la base de datos sin roles explícitos y verificar que el hook del sistema consulte LMS Settings para asignarle automáticamente el rol `LMS Student`. |  |  |
+| Crear un nuevo usuario en la base de datos sin roles explícitos y verificar que el hook del sistema consulte LMS Settings para asignarle automáticamente el rol `LMS Student`. | PASSED | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
-|  |  |
+| El servidor retorna HTTP 200 y el usuario posee el rol LMS Student. | Retorna la inyección del rol ['LMS Student'] de manera exitosa en el guardado. |
 
 | Evidencia |
 | --- |
 |  |
-
 #### 3.1.2. INT-002: Cambiar gateway de pagos de Razorpay a Stripe
 
 | Escenario | Estado | Defectos |
