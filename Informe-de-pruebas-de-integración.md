@@ -288,9 +288,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 
 | Evidencia |
 | --- |
-| 
-<img width="729" height="335" alt="image" src="https://github.com/user-attachments/assets/f82968fa-42b9-44fc-8def-2cb3d1f6534e" />
- |
+| <img width="729" height="335" alt="image" src="https://github.com/user-attachments/assets/f82968fa-42b9-44fc-8def-2cb3d1f6534e" /> |
 
 #### 3.1.18. INT-018: Reconstrucción de índice MariaDB tras migración
 
