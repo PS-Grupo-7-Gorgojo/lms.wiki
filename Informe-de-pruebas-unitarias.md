@@ -35,6 +35,7 @@
   - [UT-LMS-CRS-017](#ut-lms-crs-017): **Método:** `LMSCourse.validate_amount_and_currency()` – Certificado pagado con precio cero lanza error.
   - [UT-LMS-CRS-018](#ut-lms-crs-018): **Método:** `LMSCourse.validate_amount_and_currency()` – Certificado pagado sin moneda lanza error.
   - [UT-LMS-CRS-019](#ut-lms-crs-019): **Función:** `update_course_statistics()` – Actualiza campos agregados de todos los cursos.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-course)
 - [LMS Badge](#lms-badge)
   - [UT-LMS-BDG-001](#ut-lms-bdg-001): **Método:** `LMSBadge.on_update()` – Validación de condición JSON para evento `Manual Assignment`.
   - [UT-LMS-BDG-002](#ut-lms-bdg-002): **Método:** `LMSBadge.on_update()` – Validación de código Python para eventos distintos de `Manual Assignment`.
@@ -58,6 +59,7 @@
   - [UT-LMS-BDG-020](#ut-lms-bdg-020): **Función:** `process_badges()` – Omisión cuando hay un flag global activo.
   - [UT-LMS-BDG-021](#ut-lms-bdg-021): **Función:** `process_badges()` – Flujo normal con badges encontrados.
   - [UT-LMS-BDG-022](#ut-lms-bdg-022): **Función:** `process_badges()` – Flujo normal sin badges.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-badge)
 - [LMS Badge Assignment](#lms-badge-assignment)
   - [UT-LMS-BDGASSIGN-001](#ut-lms-bdgassign-001): **Método:** `LMSBadgeAssignment.validate()` – Verifica que el método llama a los tres métodos de validación internos.
   - [UT-LMS-BDGASSIGN-002](#ut-lms-bdgassign-002): **Método:** `LMSBadgeAssignment.validate_owner()` – Evento del badge distinto de `Manual Assignment`.
@@ -71,6 +73,7 @@
   - [UT-LMS-BDGASSIGN-010](#ut-lms-bdgassign-010): **Método:** `LMSBadgeAssignment.validate_badge_criteria()` – Existen campos pero no hay documentos asociados al miembro.
   - [UT-LMS-BDGASSIGN-011](#ut-lms-bdgassign-011): **Método:** `LMSBadgeAssignment.validate_badge_criteria()` – Existen documentos pero ninguno satisface la condición.
   - [UT-LMS-BDGASSIGN-012](#ut-lms-bdgassign-012): **Método:** `LMSBadgeAssignment.validate_badge_criteria()` – Al menos un documento cumple la condición.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-badge-assignment)
 - [LMS Assignment Submission](#lms-assignment-submission)
   - [UT-LMS-ASSUB-001](#ut-lms-assub-001): **Método:** `LMSAssignmentSubmission.validate()` – Verifica que el método llama a los tres métodos de validación internos (`validate_duplicates`, `validate_url`, `validate_status`).
   - [UT-LMS-ASSUB-002](#ut-lms-assub-002): **Método:** `LMSAssignmentSubmission.on_update()` – Verifica que al actualizar el documento se llama a `validate_private_attachments()`.
@@ -90,6 +93,7 @@
   - [UT-LMS-ASSUB-016](#ut-lms-assub-016): **Método:** `LMSAssignmentSubmission.attach_images_to_document()` – Imagen privada cuyo archivo existe en el sistema.
   - [UT-LMS-ASSUB-017](#ut-lms-assub-017): **Método:** `LMSAssignmentSubmission.attach_images_to_document()` – Imagen privada cuyo archivo no se encuentra en la base de datos.
   - [UT-LMS-ASSUB-018](#ut-lms-assub-018): **Método:** `LMSAssignmentSubmission.trigger_update_notification()` – Construcción y envío de notificación al estudiante.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-assignment-submission)
 - [LMS WWW](#lms-www)
   - [UT-LMS-WWW-001](#ut-lms-www-001): **Método:** `get_boot()` – Verifica que se construya correctamente el objeto boot con versión de Frappe, modo de lectura, token CSRF, sitio, idioma y dirección del texto.
   - [UT-LMS-WWW-002](#ut-lms-www-002): **Método:** `get_context()` – Verifica que se genere correctamente el contexto principal de la aplicación incluyendo boot, metadata, favicon, título y registro de telemetría.
@@ -114,6 +118,7 @@
   - [UT-LMS-WWW-021](#ut-lms-www-021): **Método:** `get_meta_from_document()` – Verifica la generación de metadata para quizzes individuales.
   - [UT-LMS-WWW-022](#ut-lms-www-022): **Método:** `get_meta_from_document()` – Verifica la generación de metadata para assignments individuales.
   - [UT-LMS-WWW-023](#ut-lms-www-023): **Método:** `get_meta_from_document()` – Verifica que una ruta no reconocida retorne un diccionario vacío sin realizar consultas innecesarias a la base de datos.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-www)
 - [LMS Quiz](#lms-quiz)
   - [UT-LMS-QUIZ-0001](#ut-lms-quiz-0001): 
   - [UT-LMS-QUIZ-0002](#ut-lms-quiz-0002): 
@@ -130,6 +135,7 @@
   - [UT-LMS-QUIZ-0013](#ut-lms-quiz-0013): 
   - [UT-LMS-QUIZ-0014](#ut-lms-quiz-0014): 
   - [UT-LMS-QUIZ-0015](#ut-lms-quiz-0015): 
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-quiz)
 - [LMS Certificate Request](#lms-certificate-request)
   - [UT-LMS-CRQ-001](#ut-lms-crq-001): **Método:** `LMSCertificateRequest.set_evaluator()` – Asigna automáticamente el evaluador y su nombre completo si el campo está vacío.
   - [UT-LMS-CRQ-002](#ut-lms-crq-002): **Método:** `LMSCertificateRequest.validate_unavailability()` – Lanza un error controlado si la fecha seleccionada coincide con los días de indisponibilidad del evaluador.
@@ -140,6 +146,7 @@
   - [UT-LMS-CRQ-007](#ut-lms-crq-007): **Método:** `LMSCertificateRequest.send_notification()` – Valida el flujo logístico de envío de correos si el sistema cuenta con un canal SMTP saliente activo.
   - [UT-LMS-CRQ-008](#ut-lms-crq-008): **Función Global (Satélite):** `schedule_evals()` – Verifica la tarea automatizada (Cron) que extrae solicitudes pendientes para encolar sus eventos en el calendario de Google.
   - [UT-LMS-CRQ-009](#ut-lms-crq-009): **Función Global (Satélite):** `mark_eval_as_completed()` – Verifica el Cron encargado de cambiar el estado a completado de las citas cuya fecha ya expiró.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-certificate-request)
 - [LMS Utils](#lms-utils)
   - [UT-UTILS-001](#ut-utils-001): **Método:** `get_lms_route()`
   - [UT-UTILS-002](#ut-utils-002): **Método:** `extend_bootinfo()`
@@ -375,6 +382,7 @@
   - [UT-UTILS-232](#ut-utils-232): **Método:** `validate_discussion_reply()` – Redirecciona la validación de permisos hacia los controles de acceso de cursos si el foro pertenece a una lección.
   - [UT-UTILS-233](#ut-utils-233): **Método:** `validate_discussion_reply()` – Redirecciona la validación hacia los controles de accesos de grupos si el foro pertenece a un batch.
   - [UT-UTILS-234](#ut-utils-234): **Método:** `sanitize_json()` – Sanea estructuras de datos complejas purificando strings que representen riesgos Cross-Site Scripting (XSS).
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-utils)
 - [LMS API](#lms-api)
   - [UT-LMS-API-001](#ut-lms-api-001): **Método:** `get_user_info()` – Manejo de sesión para usuarios no autenticados.
   - [UT-LMS-API-002](#ut-lms-api-002): **Método:** `get_user_info()` – Asignación de rol de estudiante.
@@ -469,6 +477,7 @@
   - [UT-LMS-API-094](#ut-lms-api-094): **Método:** `update_lesson_index()` – Enrutador y validador de reordenamiento de contenidos de cursos.
   - [UT-LMS-API-095](#ut-lms-api-095): **Método:** `update_source_chapter()` – Gestión de punteros y remoción de índices en el capítulo de origen.
   - [UT-LMS-API-096](#ut-lms-api-096): **Método:** `update_target_chapter()` – Inserción y recalibración de posiciones en el capítulo de destino.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-api)
 - [LMS Batch](#lms-batch)
   - [UT-LMS-BATCH-001](#ut-lms-batch-001): **Método:** `LMSBatch.on_update()` – Llama a enqueue para enviar notificación si se acaba de publicar el batch.
   - [UT-LMS-BATCH-002](#ut-lms-batch-002): **Método:** `LMSBatch.autoname()` – Genera un slug basado en el título si no tiene nombre; no hace nada si ya tiene nombre o falta el título.
@@ -496,6 +505,7 @@
   - [UT-LMS-BATCH-024](#ut-lms-batch-024): **Método:** `send_mail()` – Envoltorio para frappe.sendmail destinado al recordatorio de inicio.
   - [UT-LMS-BATCH-025](#ut-lms-batch-025): **Método:** `has_permission()` – Evalúa permisos de acceso al documento en función de roles y configuración de batch.
 
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-batch)
 ---
 
 ## 1. Introducción
@@ -553,7 +563,7 @@ La ejecución de las pruebas se realizó de forma local en un entorno virtualiza
 **Herramientas y Framework de Pruebas:**
 
 * **Framework de Pruebas de Frappe:** Basado en la biblioteca estándar `unittest` de Python, que permite estructurar las pruebas en clases derivadas de `UnitTestCase`.
-* **Comando de Ejecución:** `bench --site [nombre-del-sitio] run-tests --app lms --coverage`
+* **Comando de Ejecución:** `bench --site lms.localhost run-tests --app lms --coverage`
 * **Gestión de Base de Datos:** Aislamiento transaccional nativo. Después de cada método de prueba, Frappe ejecuta un rollback automático (`frappe.db.rollback()`) para descartar cualquier modificación realizada sobre la base de datos de pruebas.
 
 **Sistemas Operativos Utilizados:**
@@ -800,6 +810,17 @@ La inicialización del contenedor de desarrollo y la ejecución de la suite de p
 | **Resultado Esperado** | Los campos `lessons`, `enrollments` y `rating` del curso se actualizan con los valores correctos (mayores a cero según corresponda). |
 | **Resultado Real** | Los campos `lessons`, `enrollments` y `rating` del curso se actualizan con los valores correctos (mayores a cero según corresponda). |
 | **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - LMS Course
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_course.test_lms_course
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Course](images/ut_evidencia_lms_course.png)
+*Muestra la ejecución exitosa de los 19 casos de prueba unitaria para el DocType LMS Course en la terminal.*
 
 # LMS Badge
 
@@ -1067,6 +1088,17 @@ La inicialización del contenedor de desarrollo y la ejecución de la suite de p
 | **Resultado Real** | `frappe.get_doc` nunca es llamado; no se ejecuta `apply`.  |
 | **Estado** | `EXITO` |
 
+### Evidencia de Ejecución - LMS Badge
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_badge.test_lms_badge
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Badge](images/ut_evidencia_lms_badge.png)
+*Muestra la ejecución exitosa de los 22 casos de prueba de base de datos y validaciones del DocType LMS Badge.*
+
 # LMS Badge Assignment
 
 ## UT-LMS-BDGASSIGN-001
@@ -1212,6 +1244,17 @@ La inicialización del contenedor de desarrollo y la ejecución de la suite de p
 | **Resultado Esperado** | La función retorna sin lanzar excepción. |
 | **Resultado Real** | La función retorna sin lanzar excepción.  |
 | **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - LMS Badge Assignment
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_badge_assignment.test_lms_badge_assignment
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Badge Assignment](images/ut_evidencia_lms_badge_assignment.png)
+*Muestra la ejecución exitosa de los 12 casos de prueba de asignación de insignias para LMS Badge Assignment.*
 
 # LMS Assignment Submission
 
@@ -1430,6 +1473,17 @@ La inicialización del contenedor de desarrollo y la ejecución de la suite de p
 | **Resultado Esperado** | Se construye un diccionario de notificación con los campos correctos (`type`, `from_user`, `email_content`, etc.) y se llama a `make_notification_logs` con la notificación y la lista de destinatarios (`[self.member]`). |
 | **Resultado Real** | Se construye un diccionario de notificación con los campos correctos (`type`, `from_user`, `email_content`, etc.) y se llama a `make_notification_logs` con la notificación y la lista de destinatarios (`[self.member]`).  |
 | **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - LMS Assignment Submission
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_assignment_submission.test_lms_assignment_submission
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Assignment Submission](images/ut_evidencia_lms_assignment_submission.png)
+*Muestra la ejecución exitosa de los 18 casos de prueba de envíos y evaluaciones de tareas en LMS Assignment Submission.*
 
 # LMS WWW
 
@@ -1709,6 +1763,17 @@ La inicialización del contenedor de desarrollo y la ejecución de la suite de p
 | **Resultado Real** | Retorna `{}` y no ejecuta consultas mediante `frappe.db.get_value()`.                                                                                              |
 | **Estado** | `EXITO` |
 
+### Evidencia de Ejecución - LMS WWW
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
+```
+
+**Resultado en Consola:**
+![Evidencia LMS WWW](images/ut_evidencia_lms_www.png)
+*Muestra la ejecución de las 23 pruebas unitarias de renderizado web, portal de cursos y rutas públicas de LMS WWW.*
+
 # LMS Quiz
 
 ## UT-LMS-QUIZ-0001
@@ -1891,6 +1956,17 @@ La inicialización del contenedor de desarrollo y la ejecución de la suite de p
 | Resultado Real | PENDIENTE |
 | **Estado** | `EXITO` |
 
+### Evidencia de Ejecución - LMS Quiz
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_quiz.test_lms_quiz
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Quiz](images/ut_evidencia_lms_quiz.png)
+*Muestra la ejecución exitosa de los 15 casos de prueba de envío y validaciones de cuestionarios para LMS Quiz.*
+
 # LMS Certificate Request
 
 ## UT-LMS-CRQ-001
@@ -2000,6 +2076,17 @@ La inicialización del contenedor de desarrollo y la ejecución de la suite de p
 | **Resultado Esperado** | La lógica temporal detecta el desfase y ejecuta de forma asíncrona la mutación en base de datos invocando a `frappe.db.set_value` con los parámetros `("LMS Certificate Request", "REQ-OLD", "status", "Completed")`. |
 | **Resultado Real** | La lógica temporal detecta el desfase y ejecuta de forma asíncrona la mutación en base de datos invocando a `frappe.db.set_value` con los parámetros `("LMS Certificate Request", "REQ-OLD", "status", "Completed")`.  |
 | **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - LMS Certificate Request
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_certificate_request.test_lms_certificate_request
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Certificate Request](images/ut_evidencia_lms_certificate_request.png)
+*Muestra la ejecución exitosa de los 9 casos de prueba para el flujo de solicitudes de certificados en LMS Certificate Request.*
 
 # LMS Utils
 
@@ -4811,6 +4898,17 @@ La inicialización del contenedor de desarrollo y la ejecución de la suite de p
 | **Resultado Real** | Mantiene inalterados diccionarios y colecciones numéricas simples; transforma la cadena maliciosa en el string limpio `"safe"`.  |
 | **Estado** | `EXITO` |
 
+### Evidencia de Ejecución - LMS Utils
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.test_utils
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Utils](images/ut_evidencia_lms_utils.png)
+*Muestra la ejecución exitosa de los 234 casos de prueba para funciones de utilidad, helpers y lógica interna en LMS Utils.*
+
 # LMS API
 
 ## UT-LMS-API-001
@@ -5929,6 +6027,17 @@ La inicialización del contenedor de desarrollo y la ejecución de la suite de p
 | **Resultado Real** | Completó exitosamente la inserción matemática en la lista y disparó la creación del documento con los punteros relacionales correctos. |
 | **Estado** | `EXITO` |
 
+### Evidencia de Ejecución - LMS API
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.test_api
+```
+
+**Resultado en Consola:**
+![Evidencia LMS API](images/ut_evidencia_lms_api.png)
+*Muestra la ejecución de los 96 casos de prueba para las llamadas API expuestas y servicios de LMS API.*
+
 # LMS Batch
 
 ## UT-LMS-BATCH-001
@@ -6230,3 +6339,15 @@ La inicialización del contenedor de desarrollo y la ejecución de la suite de p
 | **Resultado Esperado** | Retorno booleano dependiendo de si está inscrito, si es público (para students) o admin. |
 | **Resultado Real** | Retorno booleano dependiendo de si está inscrito, si es público (para students) o admin.  |
 | **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - LMS Batch
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_batch.test_lms_batch
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Batch](images/ut_evidencia_lms_batch.png)
+*Muestra la ejecución exitosa de los 25 casos de prueba unitaria del DocType LMS Batch para la gestión de cohortes de estudiantes.*
+
