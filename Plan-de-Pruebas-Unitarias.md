@@ -238,12 +238,12 @@ A continuación, se mapean los riesgos identificados en el proceso de pruebas un
 ## 5. Estrategia de Prueba
 
 ### 5.1. Subprocesos de prueba
-Para organizar el flujo de trabajo y definir el enfoque del testing en el backend, las actividades se segmentarán en cuatro grandes áreas basadas en los componentes identificados en el alcance:
+Para organizar el flujo de trabajo y definir el enfoque del testing en el backend, las actividades se segmentarán en cuatro grandes áreas consolidadas, integrando la totalidad de los ocho módulos críticos del sistema:
 
-* **Control de Cursos y Contenido:** Validación de que las funciones de Python permitan crear, estructurar y borrar en cascada los registros de `LMS Course`, `Course Chapter` y `Course Lesson`, asegurando el cumplimiento de las restricciones de visibilidad (`Published`/`Upcoming`).
-* **Progreso de Estudiantes e Inscripciones:** Verificación de las funciones del backend encargadas de calcular los porcentajes de avance del alumno en `LMS Enrollment` cuando se marca una lección como completada (ya sea texto, video o evaluaciones).
-* **Cuestionarios y Evaluaciones (Quizzes):** Verificación de que el sistema bloquee el envío de soluciones si el estudiante supera el límite de intentos permitido (`Maximum Attempts`) y de que se asigne correctamente el estado de aprobación en `LMS Quiz Submission`.
-* **Ejercicios de Programación (Motor Falcon):** Validación de los componentes del backend que reciben el código del estudiante, coordinan la ejecución segura dentro del entorno aislado y devuelven el resultado analizado por los casos de prueba.
+* **Gestión de Contenido Académico y Rutas de Aprendizaje:** Combina las pruebas del *Motor de Cursos y Contenido* junto con las reglas de *Learning Paths (Programas)*. Se validará la creación estructurada de cursos, la eliminación en cascada y las restricciones lógicas de secuencialidad cuando la opción `Enforce Course Order` esté activa.
+* **Inscripciones, Cohortes y Comercialización:** Integra las reglas de enrolamiento, la *Gestión de Cohortes (Batches)* y la *Comercialización y Monetización*. Se verificará el control de aforos (`Seat Count`), fechas límites y el bloqueo automático de accesos en caso de transacciones o pagos fallidos.
+* **Evaluaciones Avanzadas y Ejercicios de Programación:** Agrupa el *Sistema de Evaluaciones* tradicional (Quizzes) y los *Ejercicios de Programación (Motor Falcon)*. Se validarán los límites de intentos, cálculo del porcentaje de aprobación, la aleatorización de preguntas y el procesamiento seguro de código en el entorno Sandbox.
+* **Progreso del Estudiante, Gamificación y Reconocimiento:** Consolida el *Seguimiento y Cálculo de Progreso* junto con la asignación de *Insignias (Badges)* y certificados. Se probarán los triggers automáticos de completitud de lecciones, el promedio de avance global y los motores de asignación lógica de recompensas académicas.
 
 ### 5.2. Entregables de Prueba
 Se generarán y mantendrán los siguientes artefactos técnicos dentro del proyecto:
