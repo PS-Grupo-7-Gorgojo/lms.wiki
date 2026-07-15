@@ -52,7 +52,7 @@
   - [UT-LMS-BDG-013](#ut-lms-bdg-013): **Función:** `eval_condition()` – Condición vacía.
   - [UT-LMS-BDG-014](#ut-lms-bdg-014): **Función:** `eval_condition()` – Condición `None`.
   - [UT-LMS-BDG-015](#ut-lms-bdg-015): **Función:** `assign_badge()` – Badge no encontrado.
-  - [UT-LMS-BDG-016](#ut-lms-bdg-016): **Función:** `assign_badge()` – Badge con evento distinto de `Manual Assignment`.
+  - [UT-LMS-BDG-016](#ut-lms-bdg-016): **Función:** `assign_badge()` – Badge con evento distinto de `Manual![alt](url) Assignment`.
   - [UT-LMS-BDG-017](#ut-lms-bdg-017): **Función:** `assign_badge()` – Manual Assignment con documentos coincidentes.
   - [UT-LMS-BDG-018](#ut-lms-bdg-018): **Función:** `assign_badge()` – Manual Assignment sin documentos coincidentes.
   - [UT-LMS-BDG-019](#ut-lms-bdg-019): **Función:** `assign_badge()` – Manual Assignment con `award` retornando `None`.
@@ -807,8 +807,8 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_cour
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Course](images/ut_evidencia_lms_course.png)
-*Muestra la ejecución exitosa de los 19 casos de prueba unitaria para el DocType LMS Course en la terminal.*
+![Evidencia LMS Course](https://github.com/user-attachments/assets/9145abef-67ed-424f-9360-12fc718a6ade)
+*Muestra la ejecución exitosa de los 21 casos de prueba unitaria para el DocType LMS Course en la terminal.*
 
 # LMS Badge
 
@@ -1084,7 +1084,7 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_badg
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Badge](images/ut_evidencia_lms_badge.png)
+![Evidencia LMS Badge](https://github.com/user-attachments/assets/54e9273f-cff2-45aa-ba29-b313eddf791a)
 *Muestra la ejecución exitosa de los 22 casos de prueba de base de datos y validaciones del DocType LMS Badge.*
 
 # LMS Badge Assignment
@@ -1241,7 +1241,7 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_badg
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Badge Assignment](images/ut_evidencia_lms_badge_assignment.png)
+![Evidencia LMS Badge Assignment](https://github.com/user-attachments/assets/3367ec5d-b321-4efb-b390-aa0fa4fd2d68)
 *Muestra la ejecución exitosa de los 12 casos de prueba de asignación de insignias para LMS Badge Assignment.*
 
 # LMS Assignment Submission
@@ -1470,7 +1470,7 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_assi
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Assignment Submission](images/ut_evidencia_lms_assignment_submission.png)
+![Evidencia LMS Assignment Submission](https://github.com/user-attachments/assets/308af07d-1a9e-4d6f-bce5-cfab7173efda)
 *Muestra la ejecución exitosa de los 18 casos de prueba de envíos y evaluaciones de tareas en LMS Assignment Submission.*
 
 # LMS WWW
@@ -1759,8 +1759,8 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS WWW](images/ut_evidencia_lms_www.png)
-*Muestra la ejecución de las 23 pruebas unitarias de renderizado web, portal de cursos y rutas públicas de LMS WWW.*
+![Evidencia LMS WWW](https://github.com/user-attachments/assets/b28238a3-0ca2-4013-b240-a0e9fe2282f7)
+*Muestra la ejecución de las 7 pruebas unitarias de renderizado web, portal de cursos y rutas públicas de LMS WWW.*
 
 # LMS Quiz
 
@@ -1952,10 +1952,8 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_quiz
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Quiz](images/ut_evidencia_lms_quiz.png)
+![Evidencia LMS Quiz](https://github.com/user-attachments/assets/d08f355a-5d88-48fc-957b-8787ed6ff35a)
 *Muestra la ejecución exitosa de los 15 casos de prueba de envío y validaciones de cuestionarios para LMS Quiz.*
-
-
 
 # LMS Utils
 
@@ -4775,8 +4773,11 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.test_utils
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Utils](images/ut_evidencia_lms_utils.png)
-*Muestra la ejecución exitosa de los 234 casos de prueba para funciones de utilidad, helpers y lógica interna en LMS Utils.*
+![Evidencia LMS Utils](https://github.com/user-attachments/assets/1178401e-fa01-4f41-a7de-bf0ce30f0b43)
+![Evidencia LMS Utils](https://github.com/user-attachments/assets/6155d1d1-6bb5-4424-86b1-d554ff68ecf8)
+![Evidencia LMS Utils](https://github.com/user-attachments/assets/df2bc8b5-2cb0-4fb6-8096-cb3c3e22e48a)
+![Evidencia LMS Utils](https://github.com/user-attachments/assets/dea1114e-2527-4b7e-ae22-5a451b01625f)
+*Muestra la ejecución exitosa de los 256 casos de prueba para funciones de utilidad, helpers y lógica interna en LMS Utils.*
 
 # LMS API
 
@@ -5904,8 +5905,10 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.test_api
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS API](images/ut_evidencia_lms_api.png)
-*Muestra la ejecución de los 96 casos de prueba para las llamadas API expuestas y servicios de LMS API.*
+![Evidencia LMS API](https://github.com/user-attachments/assets/b9825757-af48-4504-9ffc-90678c3dadb6)
+![Evidencia LMS API](https://github.com/user-attachments/assets/5918e294-070d-4402-9488-75ba1b1c88be)
+![Evidencia LMS API](https://github.com/user-attachments/assets/8b4fd036-b5be-4d48-927b-56d2944c3abb)
+*Muestra la ejecución de los 115 casos de prueba para las llamadas API expuestas y servicios de LMS API.*
 
 # LMS Batch
 
@@ -6217,6 +6220,6 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_batc
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Batch](images/ut_evidencia_lms_batch.png)
+![Evidencia LMS Batch](https://github.com/user-attachments/assets/83742913-26b0-4282-b1c9-83eefc5a7edb)
 *Muestra la ejecución exitosa de los 25 casos de prueba unitaria del DocType LMS Batch para la gestión de cohortes de estudiantes.*
 
