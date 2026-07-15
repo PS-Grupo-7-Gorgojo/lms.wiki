@@ -31,9 +31,7 @@
 
 ## 1. Introducción
 
-Frappe LMS es un Sistema de Gestión de Aprendizaje (LMS) moderno y de código abierto, diseñado sobre la arquitectura flexible del _Frappe Framework_. Su ecosistema permite la gestión integral de cursos, evaluaciones interactivas, gamificación mediante insignias y rutas de aprendizaje avanzadas denominada _Learning Paths_. 
-
-Al ser una plataforma modular y transaccional, la estabilidad de sus componentes individuales es crítica para garantizar una experiencia sin interrupciones.
+Frappe LMS es un Sistema de Gestión de Aprendizaje moderno y de código abierto, diseñado sobre la arquitectura flexible del _Frappe Framework_. Su ecosistema permite la gestión integral de cursos, evaluaciones interactivas, gamificación mediante insignias y rutas de aprendizaje avanzadas denominada _Learning Paths_. 
 
 El propósito de este **Plan de Pruebas Unitarias** es definir la estrategia, el entorno y los mecanismos de control para validar el correcto comportamiento lógico de las reglas de negocio de Frappe LMS. Estas pruebas se ejecutan de manera aislada y automatizada, garantizando que cada función, clase y controlador de los _DocTypes_ responda exactamente a las especificaciones de diseño antes de avanzar a fases de integración.
 
