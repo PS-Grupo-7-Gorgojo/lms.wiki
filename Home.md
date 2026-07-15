@@ -36,11 +36,11 @@ Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las r
 
 Explora las siguientes secciones de nuestro proyecto, enfocado exclusivamente en el planeamiento, configuración y diseño de las pruebas unitarias del framework:
 
-1. **[Plan de Pruebas Unitarias (Unit Test Plan)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-Unitarias)**
+1. **[Plan de Pruebas Unitarias](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-Unitarias)**
    *Definición del alcance, la estrategia, los objetos de prueba y los criterios de cobertura estructural específicos para los componentes del LMS.*
-2. **[Entorno y Herramientas (Environment & Tools)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Entorno-y-Herramientas)**
+2. **[Entorno y Herramientas](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Entorno-y-Herramientas)**
    *Guía de configuración del entorno local de Frappe y especificación de los frameworks utilizados para la ejecución de pruebas unitarias.*
-3. **[Módulos del proyecto (Project modules)](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Módulos-del-proyecto)**
+3. **[Módulos del proyecto](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Módulos-del-proyecto)**
    *Documentación de los módulos hallados en la aplicacion.*
 4. **[Automatización de Pruebas Unitarias con GitHub Actions](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Automatizaci%C3%B3n-de-Pruebas-Unitarias-con-GitHub-Actions)**
    *Configuración del workflow de integración continua, ejecución de pruebas de servidor y reportes de cobertura en Codecov.*
