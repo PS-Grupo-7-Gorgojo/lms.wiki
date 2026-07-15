@@ -1,6 +1,4 @@
-# Plan Maestro de Pruebas Unitarias — Frappe LMS
-
-## Contexto, Organización y Gestión
+# Plan de Pruebas Unitarias — Frappe LMS
 
 # Índice
 * [1. Introducción](#1-introducción)
