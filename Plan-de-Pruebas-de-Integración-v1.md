@@ -180,7 +180,7 @@ El orden está definido por dependencias reales. Por ejemplo: no hay matrícula 
 | ID | Prioridad | Módulos integrados | Escenario | Precondición | Entrada | Salida esperada |
 |:---|:---|:---|:---|:---|:---|:---|
 | INT-005 | P0 | (3) Course + (4) LMS Enrollment | Estudiante se matricula en curso | Curso público existente, usuario con rol `LMS Student` | POST a `enroll` | `LMS Enrollment` creado con `status=Active` |
-| INT-006 | P1 | (4) LMS Enrollment + (4) LMS Course Progress | Matrícula crea registro de progreso automático | Matrícula creada (INT-005) | Disparador automático `on_update` | `LMS Course Progress` creado con progreso 0% |
+| INT-006 | P1 | (4) LMS Enrollment + (4) LMS Course Progress | Completar primera lección crea progreso automático | trícula creada (INT-005) | Disparador automático al completar la primera lección | `LMS Course Progress` creado con `status=Incomplete`|
 
 ### 7.4 Módulo 3-5: Cursos + Evaluaciones
 
