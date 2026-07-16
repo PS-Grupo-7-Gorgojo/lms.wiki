@@ -1774,7 +1774,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Entorno aislado. Se instancia un documento `LMS Question` de tipo "Choices". |
 | Datos de Entrada | Se definen dos opciones distintas (`option_1`, `option_2`) y ambas se marcan con estado `is_correct = 1`. Se ejecuta `question.save()`. |
 | Resultado Esperado | El sistema detecta más de una respuesta correcta y automáticamente cambia el valor de `question.multiple` a `True` (o 1). |
-| Resultado Real | PENDIENTE |
+| Resultado Real | El sistema detecta más de una respuesta correcta y automáticamente cambia el valor de `question.multiple` a `True` (o 1). |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0002
@@ -1786,7 +1786,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Entorno aislado. Se instancia un documento `LMS Question` de tipo "Choices". |
 | Datos de Entrada | Se definen dos opciones (`option_1`, `option_2`), pero ninguna se marca como correcta. Se intenta ejecutar `question.save()`. |
 | Resultado Esperado | El sistema bloquea el guardado por la falta de una respuesta válida, lanzando la excepción `frappe.ValidationError`. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | El sistema bloquea el guardado por la falta de una respuesta válida, lanzando la excepción `frappe.ValidationError`. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0003
@@ -1798,7 +1798,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Entorno aislado. Se instancia un documento `LMS Question` de tipo "User Input". |
 | Datos de Entrada | Se omite registrar valores en el vector de respuestas posibles. Se intenta ejecutar `question.save()`. |
 | Resultado Esperado | El sistema rechaza el documento huérfano de validación y lanza la excepción `frappe.ValidationError`. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | El sistema rechaza el documento huérfano de validación y lanza la excepción `frappe.ValidationError`. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0004
@@ -1810,7 +1810,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Quiz instanciado en entorno aislado. Documento referencial `LMS Question` (Q_Dup_1) creado previamente en BD mediante helper. |
 | Datos de Entrada | Se inyecta la misma referencia a la pregunta (`q_name`) dos veces en la tabla hija `questions` del Quiz. Se ejecuta `quiz.save()`. |
 | Resultado Esperado | El método controlador `validate_duplicate_questions()` detiene la transacción y lanza `frappe.ValidationError`. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | El método controlador `validate_duplicate_questions()` detiene la transacción y lanza `frappe.ValidationError`. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0005
@@ -1822,7 +1822,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Quiz instanciado. Dos preguntas mock inyectadas en base de datos. |
 | Datos de Entrada | Tres escenarios: 1) `limit_questions_to = 5` (excede total real de 2). 2) Límite configurado pero preguntas tienen distinto puntaje (10 y 20). 3) Límite configurado pero orden aleatorio apagado (`shuffle_questions = 0`). |
 | Resultado Esperado | Escenarios 1 y 2 detonan `frappe.ValidationError`. El escenario 3 se guarda sin error pero fuerza internamente que `limit_questions_to = 0`. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | Escenarios 1 y 2 detonan `frappe.ValidationError`. El escenario 3 se guarda sin error pero fuerza internamente que `limit_questions_to = 0`. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0006
@@ -1834,7 +1834,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Quiz nuevo creado con y sin preguntas inyectadas desde mocks. |
 | Datos de Entrada | Escenarios: 1) Cero preguntas. 2) Se adjuntan 2 preguntas de 10 puntos cada una sin límites. 3) Se establece `limit_questions_to = 1`. |
 | Resultado Esperado | Escenario 1: `total_marks = 0`, `passing_percentage = 100`. Escenario 2: `total_marks = 20`. Escenario 3: `total_marks = 10`. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | Escenario 1: `total_marks = 0`, `passing_percentage = 100`. Escenario 2: `total_marks = 20`. Escenario 3: `total_marks = 10`. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0007
@@ -1846,7 +1846,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Preguntas reales tipo "Open Ended" y "Choices" mockeadas. |
 | Datos de Entrada | Escenario 1: Adjuntar mezcla de preguntas (Choices y Open Ended) en el Quiz. Escenario 2: Dejar solo Open Ended e intentar habilitar "Mostrar Respuestas" (`show_answers = 1`). |
 | Resultado Esperado | Escenario 1 lanza `frappe.ValidationError`. Escenario 2 guarda correctamente pero forza y restablece el campo `show_answers = 0`. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | Escenario 1 lanza `frappe.ValidationError`. Escenario 2 guarda correctamente pero forza y restablece el campo `show_answers = 0`. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0008
@@ -1858,7 +1858,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Instanciación de nuevo quiz sin Name/ID definido. |
 | Datos de Entrada | Asignación del valor `title = "Autoname Quiz Test"`. Ejecución de guardado. |
 | Resultado Esperado | El documento se guarda y la aserción corrobora que el ID del documento inicia explícitamente con `autoname-quiz-test`. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | El documento se guarda y la aserción corrobora que el ID del documento inicia explícitamente con `autoname-quiz-test`. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0009
@@ -1870,7 +1870,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | N/A. |
 | Datos de Entrada | Arreglo de diccionarios emulando registros: `[{"marks": 10}, {"marks": 25}]`. |
 | Resultado Esperado | La función procesa los objetos del iterador y devuelve el valor entero `35`. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | La función procesa los objetos del iterador y devuelve el valor entero `35`. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0010
@@ -1882,7 +1882,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Documento `LMS Question` tipo "User Input" persistido con la respuesta válida "Correct Answer". |
 | Datos de Entrada | Envío a la función de evaluación usando los strings: "Correct Answer" (exacto), "Corret Answer" (typo leve), "Totally Wrong" (erróneo). |
 | Resultado Esperado | Exacto y typo leve (radio difuso > 85) retornan valor `1` (correcto). El valor erróneo retorna `0` (incorrecto). |
-| Resultado Real | PENDIENTE |
+| Resultado Real | Exacto y typo leve (radio difuso > 85) retornan valor `1` (correcto). El valor erróneo retorna `0` (incorrecto). |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0011
@@ -1894,7 +1894,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Instancias "Single Choice" y "Multi Choice" creadas en base de datos. |
 | Datos de Entrada | Petición con matrices de respuesta desde la UI: 1) Opción Correcta, 2) Opción Incorrecta, 3) Dos Opciones correctas, 4) Faltante de una correcta, 5) Exceso de opciones marcadas. |
 | Resultado Esperado | Envío de todos los elementos exactos devuelve `True`. Envíos incorrectos, respuestas omitidas (incompletas) y selección excesiva detonan estricto `False`. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | Envío de todos los elementos exactos devuelve `True`. Envíos incorrectos, respuestas omitidas (incompletas) y selección excesiva detonan estricto `False`. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0012
@@ -1906,7 +1906,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | `LMS Question` de tipo "Choices" registrado (A = Correcta, B = Incorrecta). |
 | Datos de Entrada | Array respondiendo `["A"]` y luego un array respondiendo `["B"]`. |
 | Resultado Esperado | Selección de A retorna la matriz de estado indicadora de éxito `[1, 0]`. Selección de B retorna matriz marcando el error y la omisión de la correcta `[2, 0]`. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | Selección de A retorna la matriz de estado indicadora de éxito `[1, 0]`. Selección de B retorna matriz marcando el error y la omisión de la correcta `[2, 0]`. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0013
@@ -1918,7 +1918,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Objetos Match de Expresiones Regulares (`re.Match`) preparados. |
 | Datos de Entrada | Textos HTML parseados simulando Data URI: Base64 estándar, Base64 portando atributo filename y Base64 corrupto (texto no convertible). |
 | Resultado Esperado | El flujo correcto extrae y emite `src=` correspondiente a URL validada. El flujo corrupto captura `BinasciiError` y retorna `#broken-image` con el mensaje de stream corrompido. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | El flujo correcto extrae y emite `src=` correspondiente a URL validada. El flujo corrupto captura `BinasciiError` y retorna `#broken-image` con el mensaje de stream corrompido. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0014
@@ -1930,7 +1930,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Un Quiz configurado con `show_answers = 0` y una pregunta agregada vía ORM. |
 | Datos de Entrada | Intentos de evaluación de respuesta mandando `quiz.name` bajo tres contextos: 1) Pregunta no atada al Quiz, 2) Usuario "Administrator", 3) Usuario "Guest". |
 | Resultado Esperado | Pregunta huérfana lanza `frappe.PermissionError`. Usuario "Guest" lanza `frappe.PermissionError` (bloqueado por show_answers=0). Administrador logra sobrepasar bloqueo y evalúa respuesta. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | Pregunta huérfana lanza `frappe.PermissionError`. Usuario "Guest" lanza `frappe.PermissionError` (bloqueado por show_answers=0). Administrador logra sobrepasar bloqueo y evalúa respuesta. |
 | **Estado** | `EXITO` |
 
 ## UT-LMS-QUIZ-0015
@@ -1942,7 +1942,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 | Precondiciones | Contexto base de un Quiz inicial. Documento ficticio de envío (`LMS Quiz Submission`) persistido forzosamente. |
 | Datos de Entrada | Petición del estado de progreso autenticado primero como "Guest" y luego bajo usuario "Administrator". |
 | Resultado Esperado | Contexto invitado ignora búsqueda y devuelve `None`. Contexto Administrador captura correctamente el ID del envío guardado anteriormente en las precondiciones. |
-| Resultado Real | PENDIENTE |
+| Resultado Real | Contexto invitado ignora búsqueda y devuelve `None`. Contexto Administrador captura correctamente el ID del envío guardado anteriormente en las precondiciones. |
 | **Estado** | `EXITO` |
 
 ### Evidencia de Ejecución - LMS Quiz
