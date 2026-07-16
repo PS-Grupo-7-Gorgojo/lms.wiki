@@ -120,21 +120,21 @@
   - [UT-LMS-WWW-023](#ut-lms-www-023): **Método:** `get_meta_from_document()` – Verifica que una ruta no reconocida retorne un diccionario vacío sin realizar consultas innecesarias a la base de datos.
   - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-www)
 - [LMS Quiz](#lms-quiz)
-  - [UT-LMS-QUIZ-0001](https://www.google.com/search?q=%23ut-lms-quiz-0001): **Método:** `test_with_multiple_options()` – Verifica la auto-configuración del flag `multiple` a `True` al detectar varias opciones correctas.
-  - [UT-LMS-QUIZ-0002](https://www.google.com/search?q=%23ut-lms-quiz-0002): **Método:** `test_with_no_correct_option()` – Verifica que el sistema bloquee el guardado lanzando `frappe.ValidationError` si no hay opción correcta.
-  - [UT-LMS-QUIZ-0003](https://www.google.com/search?q=%23ut-lms-quiz-0003): **Método:** `test_with_no_possible_answers()` – Verifica el rechazo al intentar guardar una pregunta "User Input" sin respuestas posibles registradas.
-  - [UT-LMS-QUIZ-0004](https://www.google.com/search?q=%23ut-lms-quiz-0004): **Método:** `test_validate_duplicate_questions()` – Verifica que el controlador detenga la transacción si se intenta duplicar la misma pregunta en el Quiz.
-  - [UT-LMS-QUIZ-0005](https://www.google.com/search?q=%23ut-lms-quiz-0005): **Método:** `test_validate_limit()` – Verifica la validación de límites de preguntas y su ajuste automático si el orden aleatorio está apagado.
-  - [UT-LMS-QUIZ-0006](https://www.google.com/search?q=%23ut-lms-quiz-0006): **Método:** `test_calculate_total_marks()` – Verifica el cálculo aritmético exacto de los puntos totales del cuestionario y recalcula según los límites.
-  - [UT-LMS-QUIZ-0007](https://www.google.com/search?q=%23ut-lms-quiz-0007): **Método:** `test_validate_open_ended_questions()` – Verifica la restricción al mezclar preguntas y el apagado forzado de `show_answers` en cuestionarios abiertos.
-  - [UT-LMS-QUIZ-0008](https://www.google.com/search?q=%23ut-lms-quiz-0008): **Método:** `test_autoname()` – Verifica la generación automática y correcta del ID del documento en formato slug al guardarlo.
-  - [UT-LMS-QUIZ-0009](https://www.google.com/search?q=%23ut-lms-quiz-0009): **Función:** `set_total_marks()` – Verifica el retorno de la suma aritmética exacta de puntos procesando un iterador de diccionarios.
-  - [UT-LMS-QUIZ-0010](https://www.google.com/search?q=%23ut-lms-quiz-0010): **Función:** `check_input_answers()` – Verifica la validación por lógica difusa de texto, aprobando coincidencias exactas o con errores tipográficos leves.
-  - [UT-LMS-QUIZ-0011](https://www.google.com/search?q=%23ut-lms-quiz-0011): **Función:** `verify_answer()` – Verifica la validación estricta de selección, rechazando matrices de respuestas incompletas, excesivas o erróneas.
-  - [UT-LMS-QUIZ-0012](https://www.google.com/search?q=%23ut-lms-quiz-0012): **Función:** `check_choice_answers()` – Verifica el retorno correcto de los códigos de estado matriciales para la retroalimentación visual del frontend.
-  - [UT-LMS-QUIZ-0013](https://www.google.com/search?q=%23ut-lms-quiz-0013): **Función:** `_save_file()` – Verifica la extracción de recursos multimedia Base64 y la correcta captura de excepciones ante cadenas corruptas.
-  - [UT-LMS-QUIZ-0014](https://www.google.com/search?q=%23ut-lms-quiz-0014): **Método:** `check_answer()` – Verifica el bloqueo por permisos (`frappe.PermissionError`) a invitados al intentar evaluar respuestas de cuestionarios protegidos.
-  - [UT-LMS-QUIZ-0015](https://www.google.com/search?q=%23ut-lms-quiz-0015): **Método:** `test_get_last_submission_details()` – Verifica que un usuario autenticado recupere su último envío, mientras que un invitado obtenga `None`.
+  - [UT-LMS-QUIZ-0001](#ut-lms-quiz-0001): **Método:** `test_with_multiple_options()` – Verifica la auto-configuración del flag `multiple` a `True` al detectar varias opciones correctas.
+  - [UT-LMS-QUIZ-0002](#ut-lms-quiz-0002): **Método:** `test_with_no_correct_option()` – Verifica que el sistema bloquee el guardado lanzando `frappe.ValidationError` si no hay opción correcta.
+  - [UT-LMS-QUIZ-0003](#ut-lms-quiz-0003): **Método:** `test_with_no_possible_answers()` – Verifica el rechazo al intentar guardar una pregunta "User Input" sin respuestas posibles registradas.
+  - [UT-LMS-QUIZ-0004](#ut-lms-quiz-0004): **Método:** `test_validate_duplicate_questions()` – Verifica que el controlador detenga la transacción si se intenta duplicar la misma pregunta en el Quiz.
+  - [UT-LMS-QUIZ-0005](#ut-lms-quiz-0005): **Método:** `test_validate_limit()` – Verifica la validación de límites de preguntas y su ajuste automático si el orden aleatorio está apagado.
+  - [UT-LMS-QUIZ-0006](#ut-lms-quiz-0006): **Método:** `test_calculate_total_marks()` – Verifica el cálculo aritmético exacto de los puntos totales del cuestionario y recalcula según los límites.
+  - [UT-LMS-QUIZ-0007](#ut-lms-quiz-0007): **Método:** `test_validate_open_ended_questions()` – Verifica la restricción al mezclar preguntas y el apagado forzado de `show_answers` en cuestionarios abiertos.
+  - [UT-LMS-QUIZ-0008](#ut-lms-quiz-0008): **Método:** `test_autoname()` – Verifica la generación automática y correcta del ID del documento en formato slug al guardarlo.
+  - [UT-LMS-QUIZ-0009](#ut-lms-quiz-0009): **Función:** `set_total_marks()` – Verifica el retorno de la suma aritmética exacta de puntos procesando un iterador de diccionarios.
+  - [UT-LMS-QUIZ-0010](#ut-lms-quiz-0010): **Función:** `check_input_answers()` – Verifica la validación por lógica difusa de texto, aprobando coincidencias exactas o con errores tipográficos leves.
+  - [UT-LMS-QUIZ-0011](#ut-lms-quiz-0011): **Función:** `verify_answer()` – Verifica la validación estricta de selección, rechazando matrices de respuestas incompletas, excesivas o erróneas.
+  - [UT-LMS-QUIZ-0012](#ut-lms-quiz-0012): **Función:** `check_choice_answers()` – Verifica el retorno correcto de los códigos de estado matriciales para la retroalimentación visual del frontend.
+  - [UT-LMS-QUIZ-0013](#ut-lms-quiz-0013): **Función:** `_save_file()` – Verifica la extracción de recursos multimedia Base64 y la correcta captura de excepciones ante cadenas corruptas.
+  - [UT-LMS-QUIZ-0014](#ut-lms-quiz-0014): **Método:** `check_answer()` – Verifica el bloqueo por permisos (`frappe.PermissionError`) a invitados al intentar evaluar respuestas de cuestionarios protegidos.
+  - [UT-LMS-QUIZ-0015](#ut-lms-quiz-0015): **Método:** `test_get_last_submission_details()` – Verifica que un usuario autenticado recupere su último envío, mientras que un invitado obtenga `None`.
   
   - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-quiz)
 - [LMS Utils](#lms-utils)
