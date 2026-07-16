@@ -266,7 +266,7 @@ El orden está definido por dependencias reales. Por ejemplo: no hay matrícula 
 
 ---
 
-## 8. CRONOGRAMA DE HITOS (2 semanas)
+## 8. CRONOGRAMA DE HITOS 
 
 | Semana | Día | Hito | Responsable | Entregable |
 |:---|:---|:---|:---|:---|
@@ -279,11 +279,4 @@ El orden está definido por dependencias reales. Por ejemplo: no hay matrícula 
 | | Día 13 | Regresión general + cobertura | Test Architect | Reporte de cobertura (≥75%) |
 | | Día 14 | Cierre, reporte final, aprobaciones | Test Lead | Plan firmado + reporte al Docente |
 
----
 
-## 9. APROBACIONES
-
-| Rol | Nombre (placeholder) | Firma | Fecha |
-|:---|:---|:---|:---|
-| Test Lead | `tester-lead-1` | | |
-| Docente / Stakeholder | (por definir) | | |
