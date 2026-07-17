@@ -879,9 +879,8 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_cour
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Course Progress](https://github.com/user-attachments/assets/placeholder)
+![Evidencia LMS Course Progress](https://github.com/user-attachments/assets/911a8340-b9b1-4b2e-8ab7-66cc3ef55aab)
 *Muestra la ejecución exitosa de los 3 casos de prueba de LMS Course Progress.*
-
 
 # LMS Enrollment
 
@@ -977,9 +976,8 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_enro
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Enrollment](https://github.com/user-attachments/assets/placeholder)
+![Evidencia LMS Enrollment](https://github.com/user-attachments/assets/fd7defcc-59b8-462b-861b-82b1753e80c0)
 *Muestra la ejecución exitosa de los 7 casos de prueba de LMS Enrollment.*
-
 
 # LMS Badge
 
@@ -1498,9 +1496,8 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_cert
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Certificate](https://github.com/user-attachments/assets/placeholder)
+![Evidencia LMS Certificate](https://github.com/user-attachments/assets/ecc7f5a4-56f1-4b8c-ba18-e009d230232a)
 *Muestra la ejecución exitosa de los 6 casos de prueba de LMS Certificate.*
-
 
 # LMS Assignment Submission
 
@@ -2284,9 +2281,8 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_ques
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Question](https://github.com/user-attachments/assets/placeholder)
+![Evidencia LMS Question](https://github.com/user-attachments/assets/3349fb18-f01b-489f-85bb-09b79af9e2aa)
 *Muestra la ejecución exitosa de los 5 casos de prueba de LMS Question.*
-
 
 # LMS Quiz Submission
 
@@ -2346,9 +2342,8 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_quiz
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Quiz Submission](https://github.com/user-attachments/assets/placeholder)
+![Evidencia LMS Quiz Submission](https://github.com/user-attachments/assets/038e2a8b-255b-401c-af2d-82a5083bace6)
 *Muestra la ejecución exitosa de los 4 casos de prueba de LMS Quiz Submission.*
-
 
 # Course Evaluator
 
@@ -2432,9 +2427,8 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.course_e
 ```
 
 **Resultado en Consola:**
-![Evidencia Course Evaluator](https://github.com/user-attachments/assets/placeholder)
+![Evidencia Course Evaluator](https://github.com/user-attachments/assets/8aef1ab8-4b94-473e-811f-419a58d11078)
 *Muestra la ejecución exitosa de los 6 casos de prueba de Course Evaluator.*
-
 
 # LMS Utils
 
@@ -6439,6 +6433,5 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_batc
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Batch Enrollment](https://github.com/user-attachments/assets/placeholder)
+![Evidencia LMS Batch Enrollment](https://github.com/user-attachments/assets/836c0f29-fe06-44cc-99e5-747f2eddecda)
 *Muestra la ejecución exitosa de los 8 casos de prueba de LMS Batch Enrollment.*
-
