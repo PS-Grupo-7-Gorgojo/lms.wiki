@@ -42,13 +42,11 @@ Para la elaboración y ejecución de este plan, se toman como base los siguiente
 - **Código Fuente del Proyecto:** 
 - **Documentación de Frappe Framework:** Guías oficiales de pruebas unitarias y manejo del ORM (`frappe.tests`).
 - **Estándar de Pruebas Unittest:** Documentación oficial del framework de pruebas para Python.
-- **Especificaciones del Motor Falcon:** Documentación del entorno de aislamiento (_sandboxing_) para la ejecución segura de código de terceros.
 
 ### 1.2 Glosario
 
 - **DocType:** Bloque de construcción fundamental en Frappe, este define la estructura de datos, campos y comportamiento de un objeto en el sistema por ejemplo _Course, Lesson, LMS Quiz_. 
 - **Mock:** Objeto simulado que imita el comportamiento de un componente real de forma controlada para pruebas aisladas.
-- **Sandbox:** Entorno de ejecución cerrado y seguro en nuestro caso impulsado por Docker, utilizado para evaluar código sin poner en riesgo el servidor principal.
 - **Fixture:** Estado o conjunto de datos iniciales fijos y conocidos que se inyectan antes de ejecutar una prueba para garantizar la repetibilidad del entorno.    
 - **Oráculo de Prueba:** Mecanismo o documento de referencia utilizado para determinar si el resultado de una prueba es correcto o incorrecto.
 - **Rollback:** Operación que revierte los cambios realizados en la base de datos durante una prueba, regresándola a su estado limpio original.
@@ -70,19 +68,16 @@ El plan se divide en los siguientes subprocesos específicos por cada módulo cr
 - **Subproceso C: Sistema de Evaluaciones**    
     - _Qué se probará:_ Límites de intentos (`Maximum Attempts`), motores de aleatorización de preguntas y algoritmo de cálculo del porcentaje mínimo aprobatorio.
 
-- **Subproceso D: Ejercicios de Programación (`Programming Exercise`)**    
-    - _Qué se probará:_ Procesamiento y comparación de cadenas de texto en el IDE del navegador contra los _Outputs_ esperados.
-
-- **Subproceso E: Seguimiento y Cálculo de Progreso**    
+- **Subproceso D: Seguimiento y Cálculo de Progreso**    
     - _Qué se probará:_ Disparadores automáticos de completitud (regla de los 30 segundos, videos al 100%) y el promedio de avance.
 
-- **Subproceso F: Gestión de Cohortes (Batches)**    
+- **Subproceso E: Gestión de Cohortes (Batches)**    
     - _Qué se probará:_ Bloqueos automáticos de inscripción por límite de aforo (`Seat Count`) y fechas límite (`Evaluation End Date`).
 
-- **Subproceso G: Gamificación (Badges)**    
+- **Subproceso F: Gamificación (Badges)**    
     - _Qué se probará:_ Motor de asignación lógica mediante triggers (`New`, `Value Change`) y bloqueo de duplicados.
 
-- **Subproceso H: Comercialización y Monetización**    
+- **Subproceso G: Comercialización y Monetización**    
     - _Qué se probará:_ Bloqueo preventivo de inscripciones si el DocType transaccional no registra un pago exitoso.
 
 ### 2.2 Elementos de Prueba
@@ -95,12 +90,11 @@ Los principales DocTypes considerados dentro del alcance de las pruebas unitaria
 
 | Módulo | DocTypes |
 |---------|----------|
-| Cursos y Contenido | LMS Course, Course Chapter, Course Lesson, LMS Category, LMS Course Review |
+| Cursos y Contenido | LMS Course, Course Lesson |
 | Inscripciones y Progreso | LMS Enrollment, LMS Course Progress |
-| Cohortes y Clases en Vivo | LMS Batch, LMS Batch Enrollment, LMS Live Class, LMS Live Class Participant |
-| Evaluaciones | LMS Quiz, LMS Question, LMS Quiz Submission, LMS Assignment, LMS Assignment Submission, Course Evaluator |
-| Programación | LMS Programming Exercise, LMS Test Case, LMS Programming Exercise Submission |
-| Gamificación y Certificación | LMS Badge, LMS Certificate, LMS Certificate Request |
+| Cohortes y Clases en Vivo | LMS Batch, LMS Batch Enrollment |
+| Evaluaciones | LMS Quiz, LMS Question, LMS Quiz Submission, LMS Assignment Submission, Course Evaluator |
+| Gamificación y Certificación | LMS Badge, LMS Certificate |
 
 #### Clases bajo prueba
 
@@ -117,12 +111,11 @@ Además de los DocTypes, se consideran elementos críticos las funciones auxilia
 **Módulo Utilitario (`utils.py`)**
 - `get_average_rating()`
 - `get_course_details()`
-- `get_chapters()`
 - `get_lessons()`
 - `get_membership()`
 - `is_instructor()`
 
-Asimismo, forman parte de los elementos de prueba las rutinas de cálculo de progreso, validación de intentos de cuestionarios, evaluación de ejercicios de programación, asignación de insignias y emisión de certificados.
+Asimismo, forman parte de los elementos de prueba las rutinas de cálculo de progreso, validación de intentos de cuestionarios, asignación de insignias y emisión de certificados.
 
 ### 2.3 Alcance de la Prueba
 
@@ -138,7 +131,6 @@ Las pruebas contemplan la validación de:
 - Validación de límites de intentos en cuestionarios.
 - Cálculo de porcentajes mínimos de aprobación.
 - Aleatorización y selección de preguntas en evaluaciones.
-- Procesamiento de resultados en ejercicios de programación.
 - Restricciones de secuencialidad en Learning Paths.
 - Asignación automática de insignias mediante eventos y condiciones.
 - Generación y validación de certificados.
@@ -166,8 +158,6 @@ Todas las dependencias externas serán simuladas mediante mocks o fixtures contr
 
 - **Suposiciones (Dependencias Necesarias):**
     
-    - Se asume que el entorno de desarrollo cuenta con Docker instalado y operativo localmente para levantar los runtimes oficiales de Falcon (`falcon-python:3.9`, etc.).
-
     - Se asume que la base de datos de pruebas está configurada para realizar _rollbacks_ automáticos tras cada test, impidiendo la contaminación de datos entre ejecuciones.
 
 - **Restricciones (Limitaciones Técnicas):**
@@ -183,7 +173,7 @@ Todas las dependencias externas serán simuladas mediante mocks o fixtures contr
 | **Docente a cargo** | **Validación Académica:** Avalar y aprobar formalmente el presente Plan de Pruebas Unitarias.<br><br>**Oráculo de Reglas de Negocio:** Definir y validar los escenarios de uso real y los criterios de aceptación pedagógicos.<br><br>**Validación Final:** Liderar la posterior fase de Pruebas de Integración.                                                                                                                                                                                                                         |
 | **Test Lead**       | **Gestión y Dirección:** Coordinar y dirigir las actividades del equipo de control de calidad, siguiendo la alineación con los Sprints de desarrollo de Frappe LMS.<br><br>**Mitigación y Escalación:** Monitorear el registro de riesgos técnicos y gestionar soluciones oportunas.<br><br>**Comunicación y Cierre:** Actuar como enlace principal con el Docente a cargo y aprobar los entregables finales y reportes de cobertura (_Code Coverage_).                                                                                  |
 | **Test Analyst**    | **Análisis de Requisitos:** Estudiar a fondo las reglas intrínsecas de los controladores de Frappe para identificar puntos críticos de prueba.<br><br>**Control de Defectos:** Documentar, reportar y hacer seguimiento estricto en GitHub a los fallos lógicos o matemáticos detectados en el backend.<br><br>**Validación de Criterios:** Ejecutar pruebas exploratorias sobre el comportamiento de los DocTypes para asegurar que cumplan las especificaciones funcionales.                                                           |
-| **Test Architect**  | **Diseño de la Infraestructura:** Definir y estructurar el entorno técnico de pruebas, garantizando el aislamiento mediante `frappe.tests`.<br><br>**Selección Tecnológica:** Orquestar la estrategia de testing que integra unittest, el _sandboxing_ automatizado en Docker (para los runtimes de Falcon) y la interceptación de WebSockets.<br><br>**Estándares Técnicos:** Establecer las mejores prácticas de desarrollo para los scripts de prueba y supervisar técnicamente todo el proceso.                                      |
+| **Test Architect**  | **Diseño de la Infraestructura:** Definir y estructurar el entorno técnico de pruebas, garantizando el aislamiento mediante `frappe.tests`.<br><br>**Selección Tecnológica:** Orquestar la estrategia de testing que integra unittest y la interceptación de WebSockets.<br><br>**Estándares Técnicos:** Establecer las mejores prácticas de desarrollo para los scripts de prueba y supervisar técnicamente todo el proceso.                                      |
 | **Test Design**     | **Automatización y Scripts:** Traducir los casos de prueba lógicos en código ejecutable con _unittest_, utilizando la nomenclatura y estructura obligatoria (`UT-DDDD`).<br><br>**Gestión de Datos:** Diseñar y configurar las _fixtures_ necesarias, como la inyección de usuarios simulados o inscripciones falsas, esto para recrear las precondiciones.<br><br>**Configuración de Entornos:** Configurar los datos de entrada exactos y las salidas esperadas para verificar los motores de gamificación, progreso y autocalificación. |
 ## 3. Comunicación de las Pruebas
 
@@ -238,11 +228,11 @@ A continuación, se mapean los riesgos identificados en el proceso de pruebas un
 ## 5. Estrategia de Prueba
 
 ### 5.1. Subprocesos de prueba
-Para organizar el flujo de trabajo y definir el enfoque del testing en el backend, las actividades se segmentarán en cuatro grandes áreas consolidadas, integrando la totalidad de los ocho módulos críticos del sistema:
+Para organizar el flujo de trabajo y definir el enfoque del testing en el backend, las actividades se segmentarán en cuatro grandes áreas consolidadas, integrando la totalidad de los siete módulos críticos del sistema:
 
 * **Gestión de Contenido Académico y Rutas de Aprendizaje:** Combina las pruebas del *Motor de Cursos y Contenido* junto con las reglas de *Learning Paths (Programas)*. Se validará la creación estructurada de cursos, la eliminación en cascada y las restricciones lógicas de secuencialidad cuando la opción `Enforce Course Order` esté activa.
 * **Inscripciones, Cohortes y Comercialización:** Integra las reglas de enrolamiento, la *Gestión de Cohortes (Batches)* y la *Comercialización y Monetización*. Se verificará el control de aforos (`Seat Count`), fechas límites y el bloqueo automático de accesos en caso de transacciones o pagos fallidos.
-* **Evaluaciones Avanzadas y Ejercicios de Programación:** Agrupa el *Sistema de Evaluaciones* tradicional (Quizzes) y los *Ejercicios de Programación (Motor Falcon)*. Se validarán los límites de intentos, cálculo del porcentaje de aprobación, la aleatorización de preguntas y el procesamiento seguro de código en el entorno Sandbox.
+* **Evaluaciones Avanzadas:** Se centra en el *Sistema de Evaluaciones* tradicional (Quizzes). Se validarán los límites de intentos, el cálculo del porcentaje de aprobación y la aleatorización de preguntas.
 * **Progreso del Estudiante, Gamificación y Reconocimiento:** Consolida el *Seguimiento y Cálculo de Progreso* junto con la asignación de *Insignias (Badges)* y certificados. Se probarán los triggers automáticos de completitud de lecciones, el promedio de avance global y los motores de asignación lógica de recompensas académicas.
 
 ### 5.2. Entregables de Prueba
@@ -258,7 +248,7 @@ Al tratarse de pruebas unitarias de backend (caja blanca), se utilizarán criter
 
 * **Análisis de Caminos del Código (Pruebas de Flujo):** Diseño de escenarios dirigidos a forzar la ejecución de cada ramificación lógica (estructuras de control `if/else`, bloques `try/except` y validaciones en controladores) al menos una vez durante el ciclo.
 * **Acondicionamiento de Datos:** Utilización de las funciones nativas del framework (`frappe.get_doc` e inserciones transaccionales) para preestablecer los estados específicos que se desean probar en las entidades del sistema.
-* **Aislamiento mediante Simulación (Mocks):** Empleo de técnicas de interceptación de funciones para aislar el método bajo prueba. Esto permite simular el comportamiento de dependencias complejas o externas (como la verificación de transacciones de la aplicación de pagos o la confirmación de clases de Zoom) sin requerir conexiones reales.
+* **Aislamiento mediante Simulación (Mocks):** Empleo de técnicas de interceptación de funciones para aislar el método bajo prueba. Esto permite simular el comportamiento de dependencias complejas o externas (como la verificación de transacciones de la aplicación de pagos) sin requerir conexiones reales.
 
 #### Formato Estándar de Especificación de Casos de Prueba (Plantilla Vacía)
 
