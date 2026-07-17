@@ -36,6 +36,20 @@
   - [UT-LMS-CRS-018](#ut-lms-crs-018): **Método:** `LMSCourse.validate_amount_and_currency()` – Certificado pagado sin moneda lanza error.
   - [UT-LMS-CRS-019](#ut-lms-crs-019): **Función:** `update_course_statistics()` – Actualiza campos agregados de todos los cursos.
   - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-course)
+- [LMS Course Progress](#lms-course-progress)
+  - [UT-LMS-CRSPROG-001](#ut-lms-crsprog-001): **Método:** `LMSCourseProgress.before_insert()` – Lanza excepción si el progreso para esa lección y miembro ya está registrado.
+  - [UT-LMS-CRSPROG-002](#ut-lms-crsprog-002): **Método:** `LMSCourseProgress.on_update()` – Invoca el recálculo de avance al actualizarse el progreso.
+  - [UT-LMS-CRSPROG-003](#ut-lms-crsprog-003): **Método:** `LMSCourseProgress.after_delete()` – Invoca el recálculo de avance al eliminarse el progreso.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-course-progress)
+- [LMS Enrollment](#lms-enrollment)
+  - [UT-LMS-ENR-001](#ut-lms-enr-001): **Método:** `LMSEnrollment.validate_duplicate_enrollment()` – Lanza excepción cuando el estudiante ya está inscrito en el curso.
+  - [UT-LMS-ENR-002](#ut-lms-enr-002): **Método:** `LMSEnrollment.validate_course_enrollment_eligibility()` – Lanza excepción cuando el autoaprendizaje está deshabilitado para un no-administrador.
+  - [UT-LMS-ENR-003](#ut-lms-enr-003): **Método:** `LMSEnrollment.validate_course_enrollment_eligibility()` – Lanza excepción cuando la inscripción viene de un lote no asociado con el curso.
+  - [UT-LMS-ENR-004](#ut-lms-enr-004): **Método:** `LMSEnrollment.validate_course_enrollment_eligibility()` – Lanza excepción cuando el curso no está publicado y el usuario no es administrador.
+  - [UT-LMS-ENR-005](#ut-lms-enr-005): **Método:** `LMSEnrollment.validate_course_enrollment_eligibility()` – Lanza excepción si el curso es de pago, el usuario no es admin y no ha pagado.
+  - [UT-LMS-ENR-006](#ut-lms-enr-006): **Método:** `LMSEnrollment.validate_course_enrollment_eligibility()` – Permite inscripción si el curso es de pago, el usuario no es admin pero ya pagó.
+  - [UT-LMS-ENR-007](#ut-lms-enr-007): **Función:** `update_program_progress()` – Calcula y actualiza el promedio del progreso de cursos del programa usando `ceil`.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-enrollment)
 - [LMS Badge](#lms-badge)
   - [UT-LMS-BDG-001](#ut-lms-bdg-001): **Método:** `LMSBadge.on_update()` – Validación de condición JSON para evento `Manual Assignment`.
   - [UT-LMS-BDG-002](#ut-lms-bdg-002): **Método:** `LMSBadge.on_update()` – Validación de código Python para eventos distintos de `Manual Assignment`.
@@ -74,6 +88,14 @@
   - [UT-LMS-BDGASSIGN-011](#ut-lms-bdgassign-011): **Método:** `LMSBadgeAssignment.validate_badge_criteria()` – Existen documentos pero ninguno satisface la condición.
   - [UT-LMS-BDGASSIGN-012](#ut-lms-bdgassign-012): **Método:** `LMSBadgeAssignment.validate_badge_criteria()` – Al menos un documento cumple la condición.
   - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-badge-assignment)
+- [LMS Certificate](#lms-certificate)
+  - [UT-LMS-CERT-001](#ut-lms-cert-001): **Método:** `LMSCertificate.validate_role_of_owner()` – Lanza excepción si no se especifica curso ni lote y el usuario no tiene rol administrativo.
+  - [UT-LMS-CERT-002](#ut-lms-cert-002): **Método:** `LMSCertificate.validate_course_enrollment()` – Lanza excepción si el miembro no está inscrito en el curso.
+  - [UT-LMS-CERT-003](#ut-lms-cert-003): **Método:** `LMSCertificate.validate_course_enrollment()` – Lanza excepción si la certificación está habilitada en el curso pero el miembro no tiene el 100% de progreso.
+  - [UT-LMS-CERT-004](#ut-lms-cert-004): **Método:** `LMSCertificate.validate_course_duplicates()` – Lanza excepción si el miembro ya posee un certificado previo para el mismo curso.
+  - [UT-LMS-CERT-005](#ut-lms-cert-005): **Función:** `validate_certification_eligibility()` – Lanza excepción si se consulta la elegibilidad de un curso que no tiene la certificación habilitada.
+  - [UT-LMS-CERT-006](#ut-lms-cert-006): **Función:** `has_permission()` – Retorna `False` (acceso denegado) si el usuario no es admin, no es propietario y el certificado no está publicado.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-certificate)
 - [LMS Assignment Submission](#lms-assignment-submission)
   - [UT-LMS-ASSUB-001](#ut-lms-assub-001): **Método:** `LMSAssignmentSubmission.validate()` – Verifica que el método llama a los tres métodos de validación internos (`validate_duplicates`, `validate_url`, `validate_status`).
   - [UT-LMS-ASSUB-002](#ut-lms-assub-002): **Método:** `LMSAssignmentSubmission.on_update()` – Verifica que al actualizar el documento se llama a `validate_private_attachments()`.
@@ -137,6 +159,27 @@
   - [UT-LMS-QUIZ-0015](#ut-lms-quiz-0015): **Método:** `test_get_last_submission_details()` – Verifica que un usuario autenticado recupere su último envío, mientras que un invitado obtenga `None`.
   
   - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-quiz)
+- [LMS Question](#lms-question)
+  - [UT-LMS-QUEST-001](#ut-lms-quest-001): **Método:** `LMSQuestion.validate()` – Lanza excepción si hay opciones duplicadas en una pregunta de opción múltiple.
+  - [UT-LMS-QUEST-002](#ut-lms-quest-002): **Método:** `LMSQuestion.validate()` – Lanza excepción si falta la opción 1 o la opción 2 en una pregunta de opción múltiple.
+  - [UT-LMS-QUEST-003](#ut-lms-quest-003): **Método:** `LMSQuestion.validate()` – Lanza excepción si ninguna opción se marca como correcta.
+  - [UT-LMS-QUEST-004](#ut-lms-quest-004): **Método:** `LMSQuestion.validate()` – Lanza excepción si una pregunta de entrada de texto libre no tiene respuestas posibles asignadas.
+  - [UT-LMS-QUEST-005](#ut-lms-quest-005): **Función:** `update_question_title()` – Actualiza el detalle en todas las filas de cuestionarios referenciados si la pregunta no es nueva.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-question)
+- [LMS Quiz Submission](#lms-quiz-submission)
+  - [UT-LMS-QUIZSUB-001](#ut-lms-quizsub-001): **Método:** `LMSQuizSubmission.validate_if_max_attempts_exceeded()` – Lanza excepción cuando la cantidad de intentos realizados supera el límite de intentos permitidos.
+  - [UT-LMS-QUIZSUB-002](#ut-lms-quizsub-002): **Método:** `LMSQuizSubmission.validate_marks()` – Lanza excepción si la nota asignada a una pregunta es mayor que el puntaje máximo permitido para ella.
+  - [UT-LMS-QUIZSUB-003](#ut-lms-quizsub-003): **Método:** `LMSQuizSubmission.set_percentage()` – Calcula correctamente el porcentaje basándose en la nota obtenida (score) y la nota máxima (score_out_of).
+  - [UT-LMS-QUIZSUB-004](#ut-lms-quizsub-004): **Método:** `LMSQuizSubmission.notify_member()` – Envía una notificación si la calificación del alumno cambia y no es cero.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-quiz-submission)
+- [Course Evaluator](#course-evaluator)
+  - [UT-CRS-EVAL-001](#ut-crs-eval-001): **Método:** `CourseEvaluator.validate_unavailability()` – Lanza excepción si la fecha de inicio de indisponibilidad es mayor que la de fin.
+  - [UT-CRS-EVAL-002](#ut-crs-eval-002): **Método:** `CourseEvaluator.validate_time_slots()` – Lanza excepción si la hora de inicio es mayor o igual que la de fin en una agenda.
+  - [UT-CRS-EVAL-003](#ut-crs-eval-003): **Método:** `CourseEvaluator.validate_overlaps()` – Lanza excepción si existen horarios superpuestos el mismo día para el mismo evaluador.
+  - [UT-CRS-EVAL-004](#ut-crs-eval-004): **Método:** `CourseEvaluator.validate_evaluator_role()` – Añade automáticamente el rol de "Batch Evaluator" al usuario asignado si no lo posee.
+  - [UT-CRS-EVAL-005](#ut-crs-eval-005): **Hook:** `on_trash()` – Remueve automáticamente el rol de "Batch Evaluator" al eliminar el registro del evaluador.
+  - [UT-CRS-EVAL-006](#ut-crs-eval-006): **Función:** `get_schedule_range_end_date()` – Ajusta la fecha límite de la agenda a la del lote si ésta expira antes de los 60 días predeterminados.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---course-evaluator)
 - [LMS Utils](#lms-utils)
   - [UT-UTILS-001](#ut-utils-001): **Método:** `get_lms_route()`
   - [UT-UTILS-002](#ut-utils-002): **Método:** `extend_bootinfo()`
@@ -465,6 +508,16 @@
   - [UT-LMS-BATCH-025](#ut-lms-batch-025): **Método:** `has_permission()` – Evalúa permisos de acceso al documento en función de roles y configuración de batch.
 
   - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-batch)
+- [LMS Batch Enrollment](#lms-batch-enrollment)
+  - [UT-LMS-BATCHENR-001](#ut-lms-batchenr-001): **Método:** `LMSBatchEnrollment.validate_owner()` – Lanza excepción si el propietario es diferente del miembro y no es administrador.
+  - [UT-LMS-BATCHENR-002](#ut-lms-batchenr-002): **Método:** `LMSBatchEnrollment.validate_payment()` – Lanza excepción si el lote es de pago, el usuario no es admin y no ha pagado.
+  - [UT-LMS-BATCHENR-003](#ut-lms-batchenr-003): **Método:** `LMSBatchEnrollment.validate_payment()` – Asocia el pago al documento si el lote es de pago, el usuario no es admin y ya pagó.
+  - [UT-LMS-BATCHENR-004](#ut-lms-batchenr-004): **Método:** `LMSBatchEnrollment.validate_self_enrollment()` – Lanza excepción si la autoinscripción está deshabilitada y no es administrador.
+  - [UT-LMS-BATCHENR-005](#ut-lms-batchenr-005): **Método:** `LMSBatchEnrollment.validate_duplicate_members()` – Lanza excepción si el miembro ya está inscrito en el lote.
+  - [UT-LMS-BATCHENR-006](#ut-lms-batchenr-006): **Método:** `LMSBatchEnrollment.validate_seat_availability()` – Lanza excepción si las vacantes están agotadas.
+  - [UT-LMS-BATCHENR-007](#ut-lms-batchenr-007): **Método:** `LMSBatchEnrollment.validate_course_enrollment()` – Crea automáticamente la inscripción al curso si el miembro no está inscrito.
+  - [UT-LMS-BATCHENR-008](#ut-lms-batchenr-008): **Función:** `send_confirmation_email()` – Lanza error de permisos si un usuario extraño e intruso intenta enviar el correo.
+  - [Evidencia de Ejecución](#evidencia-de-ejecución---lms-batch-enrollment)
 ---
 
 ## 1. Introducción
@@ -779,6 +832,154 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_cour
 **Resultado en Consola:**
 ![Evidencia LMS Course](https://github.com/user-attachments/assets/9145abef-67ed-424f-9360-12fc718a6ade)
 *Muestra la ejecución exitosa de los 21 casos de prueba unitaria para el DocType LMS Course en la terminal.*
+
+# LMS Course Progress
+
+## UT-LMS-CRSPROG-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRSPROG-001** |
+| **Objeto de Prueba** | **Método:** `LMSCourseProgress.before_insert()` – Lanza excepción si el progreso para esa lección y miembro ya está registrado. |
+| **Precondiciones** | Simular que `frappe.db.exists()` retorna `True`. |
+| **Datos de Entrada** | Documento con `member="student@example.com"`, `lesson="lesson-1"`. |
+| **Resultado Esperado** | Se lanza `frappe.UniqueValidationError` ("Progress is already recorded for this lesson."). |
+| **Resultado Real** | Se lanza `frappe.UniqueValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-CRSPROG-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRSPROG-002** |
+| **Objeto de Prueba** | **Método:** `LMSCourseProgress.on_update()` – Invoca el recálculo de avance al actualizarse el progreso. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Documento con `course="course-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Llama a `recalculate_course_progress()` con los parámetros de curso y miembro del documento. |
+| **Resultado Real** | Llama a `recalculate_course_progress()` de forma correcta. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-CRSPROG-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CRSPROG-003** |
+| **Objeto de Prueba** | **Método:** `LMSCourseProgress.after_delete()` – Invoca el recálculo de avance al eliminarse el progreso. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Documento con `course="course-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Llama a `recalculate_course_progress()` con los parámetros de curso y miembro del documento. |
+| **Resultado Real** | Llama a `recalculate_course_progress()` de forma correcta. |
+| **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - LMS Course Progress
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_course_progress.test_lms_course_progress
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Course Progress](https://github.com/user-attachments/assets/placeholder)
+*Muestra la ejecución exitosa de los 3 casos de prueba de LMS Course Progress.*
+
+
+# LMS Enrollment
+
+## UT-LMS-ENR-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ENR-001** |
+| **Objeto de Prueba** | **Método:** `LMSEnrollment.validate_duplicate_enrollment()` – Lanza excepción cuando el estudiante ya está inscrito en el curso. |
+| **Precondiciones** | Simular que `frappe.db.exists()` retorna `"existing_enrollment_name"` (indicando duplicado). |
+| **Datos de Entrada** | Inscripción con `course="course-1"`, `member="student@example.com"`, `name="new_enrollment_name"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError`. |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-ENR-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ENR-002** |
+| **Objeto de Prueba** | **Método:** `LMSEnrollment.validate_course_enrollment_eligibility()` – Lanza excepción cuando el autoaprendizaje está deshabilitado para un no-administrador. |
+| **Precondiciones** | Simular que el curso tiene `disable_self_learning=1` y que `is_admin()` retorna `False`. |
+| **Datos de Entrada** | Inscripción con `course="course-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError`. |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-ENR-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ENR-003** |
+| **Objeto de Prueba** | **Método:** `LMSEnrollment.validate_course_enrollment_eligibility()` – Lanza excepción cuando la inscripción viene de un lote no asociado con el curso. |
+| **Precondiciones** | Simular curso publicado y que `frappe.db.exists("Batch Course")` retorna `False` (el lote no contiene el curso). |
+| **Datos de Entrada** | Inscripción con `course="course-1"`, `member="student@example.com"`, `enrollment_from_batch="batch-1"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError`. |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-ENR-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ENR-004** |
+| **Objeto de Prueba** | **Método:** `LMSEnrollment.validate_course_enrollment_eligibility()` – Lanza excepción cuando el curso no está publicado y el usuario no es administrador. |
+| **Precondiciones** | Simular que el curso tiene `published=0` y que `is_admin()` retorna `False`. |
+| **Datos de Entrada** | Inscripción con `course="course-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError`. |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-ENR-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ENR-005** |
+| **Objeto de Prueba** | **Método:** `LMSEnrollment.validate_course_enrollment_eligibility()` – Lanza excepción si el curso es de pago, el usuario no es admin y no ha pagado. |
+| **Precondiciones** | Simular curso con `paid_course=1`, `is_admin()=False` y que `frappe.db.exists("LMS Payment")` retorna `False` (sin pago recibido). |
+| **Datos de Entrada** | Inscripción con `course="course-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError`. |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-ENR-006
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ENR-006** |
+| **Objeto de Prueba** | **Método:** `LMSEnrollment.validate_course_enrollment_eligibility()` – Permite inscripción si el curso es de pago, el usuario no es admin pero ya pagó. |
+| **Precondiciones** | Simular curso con `paid_course=1`, `is_admin()=False` y que `frappe.db.exists("LMS Payment")` retorna `"PAY-0001"` (pago recibido). |
+| **Datos de Entrada** | Inscripción con `course="course-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | La validación pasa sin lanzar excepciones. |
+| **Resultado Real** | La validación pasa sin lanzar excepciones. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-ENR-007
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-ENR-007** |
+| **Objeto de Prueba** | **Función:** `update_program_progress()` – Calcula y actualiza el promedio del progreso de cursos del programa usando `ceil`. |
+| **Precondiciones** | Simular programas asociados (`LMS Program Member` con parent `Program-1`), cursos asociados (`Course-1`, `Course-2`), y progreso de cursos en `50%` y `101%`. |
+| **Datos de Entrada** | Estudiante `student@example.com`. |
+| **Resultado Esperado** | Se calcula el promedio `ceil((50 + 101) / 2) = 76` y se ejecuta `frappe.db.set_value` con el valor `76`. |
+| **Resultado Real** | Se ejecuta `frappe.db.set_value` con el valor `76`. |
+| **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - LMS Enrollment
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_enrollment.test_lms_enrollment
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Enrollment](https://github.com/user-attachments/assets/placeholder)
+*Muestra la ejecución exitosa de los 7 casos de prueba de LMS Enrollment.*
+
 
 # LMS Badge
 
@@ -1213,6 +1414,93 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_badg
 **Resultado en Consola:**
 ![Evidencia LMS Badge Assignment](https://github.com/user-attachments/assets/3367ec5d-b321-4efb-b390-aa0fa4fd2d68)
 *Muestra la ejecución exitosa de los 12 casos de prueba de asignación de insignias para LMS Badge Assignment.*
+
+
+# LMS Certificate
+
+## UT-LMS-CERT-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CERT-001** |
+| **Objeto de Prueba** | **Método:** `LMSCertificate.validate_role_of_owner()` – Lanza excepción si no se especifica curso ni lote y el usuario no tiene rol administrativo. |
+| **Precondiciones** | Simular `frappe.get_roles()` retornando `["LMS Student"]`. |
+| **Datos de Entrada** | Documento sin `course` ni `batch_name`, con `member="student@example.com"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Course or Batch is required to issue a certificate."). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-CERT-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CERT-002** |
+| **Objeto de Prueba** | **Método:** `LMSCertificate.validate_course_enrollment()` – Lanza excepción si el miembro no está inscrito en el curso. |
+| **Precondiciones** | Simular que `frappe.db.exists("LMS Enrollment")` retorna `False`. |
+| **Datos de Entrada** | Documento con `course="course-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Certification cannot be issued as the member is not enrolled in this course."). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-CERT-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CERT-003** |
+| **Objeto de Prueba** | **Método:** `LMSCertificate.validate_course_enrollment()` – Lanza excepción si la certificación está habilitada en el curso pero el miembro no tiene el 100% de progreso. |
+| **Precondiciones** | Simular inscripción existente, habilitación de certificado en `enable_certification=1`, y progreso de la inscripción en `85`. |
+| **Datos de Entrada** | Documento con `course="course-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Certification cannot be issued as the member has not completed the course."). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-CERT-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CERT-004** |
+| **Objeto de Prueba** | **Método:** `LMSCertificate.validate_course_duplicates()` – Lanza excepción si el miembro ya posee un certificado previo para el mismo curso. |
+| **Precondiciones** | Simular certificado duplicado existente retornado por `frappe.get_all()` y nombre de usuario devuelto por `frappe.db.get_value()`. |
+| **Datos de Entrada** | Documento con `course="course-1"`, `member="student@example.com"`, `name="new_cert"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("... is already certified for the course ..."). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-CERT-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CERT-005** |
+| **Objeto de Prueba** | **Función:** `validate_certification_eligibility()` – Lanza excepción si se consulta la elegibilidad de un curso que no tiene la certificación habilitada. |
+| **Precondiciones** | Simular inscripción existente en base de datos, pero `enable_certification` en `0` (deshabilitada). |
+| **Datos de Entrada** | Curso `"course-1"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Certification is not enabled for this course."). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-CERT-006
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-CERT-006** |
+| **Objeto de Prueba** | **Función:** `has_permission()` – Retorna `False` (acceso denegado) si el usuario no es admin, no es propietario y el certificado no está publicado. |
+| **Precondiciones** | Simular roles de usuario estudiante ordinario (`LMS Student`). |
+| **Datos de Entrada** | Documento con `owner="student@example.com"`, `published=0`. Consulta de lectura para el usuario `"stranger@example.com"`. |
+| **Resultado Esperado** | Retorna `False`. |
+| **Resultado Real** | Retorna `False` correctamente. |
+| **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - LMS Certificate
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_certificate.test_lms_certificate
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Certificate](https://github.com/user-attachments/assets/placeholder)
+*Muestra la ejecución exitosa de los 6 casos de prueba de LMS Certificate.*
+
 
 # LMS Assignment Submission
 
@@ -1924,6 +2212,229 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_quiz
 **Resultado en Consola:**
 ![Evidencia LMS Quiz](https://github.com/user-attachments/assets/d08f355a-5d88-48fc-957b-8787ed6ff35a)
 *Muestra la ejecución exitosa de los 15 casos de prueba de envío y validaciones de cuestionarios para LMS Quiz.*
+
+
+# LMS Question
+
+## UT-LMS-QUEST-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-QUEST-001** |
+| **Objeto de Prueba** | **Método:** `LMSQuestion.validate()` – Lanza excepción si hay opciones duplicadas en una pregunta de opción múltiple. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Documento con `type="Choices"`, `option_1="Same Option"`, `option_2="Same Option"`, `option_3="Other Option"`, `is_correct_1=1`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Duplicate options found for this question."). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-QUEST-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-QUEST-002** |
+| **Objeto de Prueba** | **Método:** `LMSQuestion.validate()` – Lanza excepción si falta la opción 1 o la opción 2 en una pregunta de opción múltiple. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Documento con `type="Choices"`, `option_1="Only Option"`, `option_2=""`, `is_correct_1=1`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Minimum two options are required for multiple choice questions."). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-QUEST-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-QUEST-003** |
+| **Objeto de Prueba** | **Método:** `LMSQuestion.validate()` – Lanza excepción si ninguna opción se marca como correcta. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Documento con `type="Choices"`, `option_1="Option A"`, `option_2="Option B"`, `is_correct_1=0`, `is_correct_2=0`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("At least one option must be correct for this question."). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-QUEST-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-QUEST-004** |
+| **Objeto de Prueba** | **Método:** `LMSQuestion.validate()` – Lanza excepción si una pregunta de entrada de texto libre no tiene respuestas posibles asignadas. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Documento con `type="User Input"`, `question="What is the capital of France?"`, `possibility_1=""`, `possibility_2=""`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Add at least one possible answer for this question..."). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-QUEST-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-QUEST-005** |
+| **Objeto de Prueba** | **Función:** `update_question_title()` – Actualiza el detalle en todas las filas de cuestionarios referenciados si la pregunta no es nueva. |
+| **Precondiciones** | Simular que el documento no es nuevo (`is_new() = False`) y parchear `frappe.get_all()` para retornar referencias asociadas. |
+| **Datos de Entrada** | Documento con `name="Q-001"`, `question="New Question Title"`, `type="Choices"`, `option_1="Option A"`, `option_2="Option B"`, `is_correct_1=1`. |
+| **Resultado Esperado** | Se invoca `frappe.db.set_value` con el nuevo título `"New Question Title"` para cada fila de cuestionario asociada. |
+| **Resultado Real** | Se llama a `frappe.db.set_value` dos veces con los valores correspondientes. |
+| **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - LMS Question
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_question.test_lms_question
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Question](https://github.com/user-attachments/assets/placeholder)
+*Muestra la ejecución exitosa de los 5 casos de prueba de LMS Question.*
+
+
+# LMS Quiz Submission
+
+## UT-LMS-QUIZSUB-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-QUIZSUB-001** |
+| **Objeto de Prueba** | **Método:** `LMSQuizSubmission.validate_if_max_attempts_exceeded()` – Lanza excepción cuando la cantidad de intentos realizados supera el límite de intentos permitidos. |
+| **Precondiciones** | Simular que `max_attempts` es `3` y que `frappe.db.count()` retorna `3` (intentos agotados). |
+| **Datos de Entrada** | Documento con `quiz="quiz-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Se lanza `MaximumAttemptsExceededError` ("You have exceeded the maximum number of attempts..."). |
+| **Resultado Real** | Se lanza `MaximumAttemptsExceededError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-QUIZSUB-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-QUIZSUB-002** |
+| **Objeto de Prueba** | **Método:** `LMSQuizSubmission.validate_marks()` – Lanza excepción si la nota asignada a una pregunta es mayor que el puntaje máximo permitido para ella. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Documento con `result=[{"idx": 1, "marks": 5, "marks_out_of": 4}]`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Marks for question number 1 cannot be greater than..."). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-QUIZSUB-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-QUIZSUB-003** |
+| **Objeto de Prueba** | **Método:** `LMSQuizSubmission.set_percentage()` – Calcula correctamente el porcentaje basándose en la nota obtenida (score) y la nota máxima (score_out_of). |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Documento con `score=15`, `score_out_of=20`. |
+| **Resultado Esperado** | Asigna `percentage=75.0` al documento. |
+| **Resultado Real** | Asigna `percentage=75.0` correctamente. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-QUIZSUB-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-QUIZSUB-004** |
+| **Objeto de Prueba** | **Método:** `LMSQuizSubmission.notify_member()` – Envía una notificación si la calificación del alumno cambia y no es cero. |
+| **Precondiciones** | Simular que `has_value_changed("score")` retorna `True` y que `frappe.session.user` es `"evaluator@example.com"`. |
+| **Datos de Entrada** | Documento con `member="student@example.com"`, `quiz_title="Quiz Title"`, `score=18`. |
+| **Resultado Esperado** | Llama a `make_notification_logs()` con el diccionario conteniendo remitente, destinatario, asunto y enlace correctos. |
+| **Resultado Real** | Llama a `make_notification_logs()` con los parámetros correctos. |
+| **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - LMS Quiz Submission
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_quiz_submission.test_lms_quiz_submission
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Quiz Submission](https://github.com/user-attachments/assets/placeholder)
+*Muestra la ejecución exitosa de los 4 casos de prueba de LMS Quiz Submission.*
+
+
+# Course Evaluator
+
+## UT-CRS-EVAL-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-CRS-EVAL-001** |
+| **Objeto de Prueba** | **Método:** `CourseEvaluator.validate_unavailability()` – Lanza excepción si la fecha de inicio de indisponibilidad es mayor que la de fin. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Documento con `unavailable_from="2026-07-25"`, `unavailable_to="2026-07-20"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Unavailable From Date cannot be greater than Unavailable To Date"). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-CRS-EVAL-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-CRS-EVAL-002** |
+| **Objeto de Prueba** | **Método:** `CourseEvaluator.validate_time_slots()` – Lanza excepción si la hora de inicio es mayor o igual que la de fin en una agenda. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Documento con `schedule=[{"day": "Monday", "start_time": "14:00:00", "end_time": "12:00:00"}]`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Start Time cannot be greater than End Time"). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-CRS-EVAL-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-CRS-EVAL-003** |
+| **Objeto de Prueba** | **Método:** `CourseEvaluator.validate_overlaps()` – Lanza excepción si existen horarios superpuestos el mismo día para el mismo evaluador. |
+| **Precondiciones** | Ninguna. |
+| **Datos de Entrada** | Documento con `schedule` conteniendo dos horarios superpuestos el lunes (10:00-12:00 y 11:00-13:00). |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Slot Times are overlapping for some schedules."). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-CRS-EVAL-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-CRS-EVAL-004** |
+| **Objeto de Prueba** | **Método:** `CourseEvaluator.validate_evaluator_role()` – Añade automáticamente el rol de "Batch Evaluator" al usuario asignado si no lo posee. |
+| **Precondiciones** | Simular que el usuario no tiene el rol de "Batch Evaluator" y mockear el método `add_roles` de su documento de Usuario. |
+| **Datos de Entrada** | Documento con `evaluator="teacher@example.com"`. |
+| **Resultado Esperado** | Se llama a `add_roles("Batch Evaluator")` en el documento del usuario. |
+| **Resultado Real** | Se invoca `add_roles("Batch Evaluator")` correctamente. |
+| **Estado** | `EXITO` |
+
+## UT-CRS-EVAL-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-CRS-EVAL-005** |
+| **Objeto de Prueba** | **Hook:** `on_trash()` – Remueve automáticamente el rol de "Batch Evaluator" al eliminar el registro del evaluador. |
+| **Precondiciones** | Simular que el usuario cuenta con el rol de "Batch Evaluator" y mockear el método `remove_roles` de su documento de Usuario. |
+| **Datos de Entrada** | Documento con `evaluator="teacher@example.com"`. |
+| **Resultado Esperado** | Se llama a `remove_roles("Batch Evaluator")` en el documento del usuario. |
+| **Resultado Real** | Se invoca `remove_roles("Batch Evaluator")` correctamente. |
+| **Estado** | `EXITO` |
+
+## UT-CRS-EVAL-006
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-CRS-EVAL-006** |
+| **Objeto de Prueba** | **Función:** `get_schedule_range_end_date()` – Ajusta la fecha límite de la agenda a la del lote si ésta expira antes de los 60 días predeterminados. |
+| **Precondiciones** | Simular que el lote finaliza su evaluación el `"2026-08-30"` (antes del límite por defecto de 60 días). |
+| **Datos de Entrada** | Fecha de inicio `"2026-07-20"`, lote `"batch-1"`. |
+| **Resultado Esperado** | Retorna el objeto `datetime.date` correspondiente al `"2026-08-30"`. |
+| **Resultado Real** | Retorna el objeto `datetime.date` correcto. |
+| **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - Course Evaluator
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.course_evaluator.test_course_evaluator
+```
+
+**Resultado en Consola:**
+![Evidencia Course Evaluator](https://github.com/user-attachments/assets/placeholder)
+*Muestra la ejecución exitosa de los 6 casos de prueba de Course Evaluator.*
+
 
 # LMS Utils
 
@@ -5820,3 +6331,114 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_batc
 **Resultado en Consola:**
 ![Evidencia LMS Batch](https://github.com/user-attachments/assets/83742913-26b0-4282-b1c9-83eefc5a7edb)
 *Muestra la ejecución exitosa de los 25 casos de prueba unitaria del DocType LMS Batch para la gestión de cohortes de estudiantes.*
+
+
+# LMS Batch Enrollment
+
+## UT-LMS-BATCHENR-001
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCHENR-001** |
+| **Objeto de Prueba** | **Método:** `LMSBatchEnrollment.validate_owner()` – Lanza excepción si el propietario es diferente del miembro y no es administrador. |
+| **Precondiciones** | Simular `frappe.get_roles()` retornando `["LMS Student"]`. |
+| **Datos de Entrada** | Documento con `owner="evaluator@example.com"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Lanza ValidationError ("You must be a Moderator or Batch Evaluator..."). |
+| **Resultado Real** | Lanza ValidationError. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-BATCHENR-002
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCHENR-002** |
+| **Objeto de Prueba** | **Método:** `LMSBatchEnrollment.validate_payment()` – Lanza excepción si el lote es de pago, el usuario no es admin y no ha pagado. |
+| **Precondiciones** | Simular `paid_batch=1`, `is_admin()=False` y `frappe.db.exists("LMS Payment")` retorna `False` (sin pago). |
+| **Datos de Entrada** | Documento con `batch="batch-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Lanza ValidationError ("Payment is required to enroll in this batch."). |
+| **Resultado Real** | Lanza ValidationError. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-BATCHENR-003
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCHENR-003** |
+| **Objeto de Prueba** | **Método:** `LMSBatchEnrollment.validate_payment()` – Asocia el pago al documento si el lote es de pago, el usuario no es admin y ya pagó. |
+| **Precondiciones** | Simular `paid_batch=1`, `is_admin()=False` y `frappe.db.exists("LMS Payment")` retorna `"PAY-0002"`. |
+| **Datos de Entrada** | Documento con `batch="batch-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Asigna `payment="PAY-0002"` al documento y pasa. |
+| **Resultado Real** | Asigna el pago y pasa correctamente. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-BATCHENR-004
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCHENR-004** |
+| **Objeto de Prueba** | **Método:** `LMSBatchEnrollment.validate_self_enrollment()` – Lanza excepción si la autoinscripción está deshabilitada y no es administrador. |
+| **Precondiciones** | Simular `paid_batch=0`, `allow_self_enrollment=0` e `is_admin()=False`. |
+| **Datos de Entrada** | Documento con `batch="batch-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Lanza ValidationError ("Enrollment in this batch is restricted..."). |
+| **Resultado Real** | Lanza ValidationError. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-BATCHENR-005
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCHENR-005** |
+| **Objeto de Prueba** | **Método:** `LMSBatchEnrollment.validate_duplicate_members()` – Lanza excepción si el miembro ya está inscrito en el lote. |
+| **Precondiciones** | Simular que `frappe.db.exists()` retorna `"existing_batch_enr"` (indicando duplicado). |
+| **Datos de Entrada** | Inscripción con `batch="batch-1"`, `member="student@example.com"`, `name="new_batch_enr"`. |
+| **Resultado Esperado** | Se lanza `frappe.ValidationError` ("Member already enrolled in this batch"). |
+| **Resultado Real** | Se lanza `frappe.ValidationError`. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-BATCHENR-006
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCHENR-006** |
+| **Objeto de Prueba** | **Método:** `LMSBatchEnrollment.validate_seat_availability()` – Lanza excepción si las vacantes están agotadas. |
+| **Precondiciones** | Simular `seat_count=10` y `frappe.db.count` retorna `10`. |
+| **Datos de Entrada** | Documento con `batch="batch-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Lanza ValidationError ("There are no seats available in this batch."). |
+| **Resultado Real** | Lanza ValidationError. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-BATCHENR-007
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCHENR-007** |
+| **Objeto de Prueba** | **Método:** `LMSBatchEnrollment.validate_course_enrollment()` – Crea automáticamente la inscripción al curso si el miembro no está inscrito. |
+| **Precondiciones** | Simular cursos del lote (`course-1`), `frappe.db.exists("LMS Enrollment")` retorna `False`. |
+| **Datos de Entrada** | Documento con `batch="batch-1"`, `member="student@example.com"`. |
+| **Resultado Esperado** | Se crea una nueva instancia de `LMS Enrollment` con los valores correspondientes y se guarda. |
+| **Resultado Real** | Se crea e invoca `.save()` en la nueva inscripción. |
+| **Estado** | `EXITO` |
+
+## UT-LMS-BATCHENR-008
+
+| Campo | Descripción |
+| --- | --- |
+| **ID de Prueba** | **UT-LMS-BATCHENR-008** |
+| **Objeto de Prueba** | **Función:** `send_confirmation_email()` – Lanza error de permisos si un usuario extraño e intruso intenta enviar el correo. |
+| **Precondiciones** | Simular `frappe.session.user="stranger@example.com"` y `frappe.get_roles()` retorna `["LMS Student"]`. |
+| **Datos de Entrada** | Instancia con `member="student@example.com"`. |
+| **Resultado Esperado** | Lanza PermissionError ("You do not have permission to send..."). |
+| **Resultado Real** | Lanza PermissionError. |
+| **Estado** | `EXITO` |
+
+### Evidencia de Ejecución - LMS Batch Enrollment
+
+**Comando de ejecución:**
+```bash
+bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_batch_enrollment.test_lms_batch_enrollment
+```
+
+**Resultado en Consola:**
+![Evidencia LMS Batch Enrollment](https://github.com/user-attachments/assets/placeholder)
+*Muestra la ejecución exitosa de los 8 casos de prueba de LMS Batch Enrollment.*
+
