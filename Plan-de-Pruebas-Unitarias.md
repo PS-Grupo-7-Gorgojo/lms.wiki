@@ -45,7 +45,7 @@ Para la elaboración y ejecución de este plan, se toman como base los siguiente
 
 ### 1.2 Glosario
 
-- **DocType:** Bloque de construcción fundamental en Frappe, este define la estructura de datos, campos y comportamiento de un objeto en el sistema por ejemplo _Course, Lesson, LMS Quiz_. 
+- **DocType:** Bloque de construcción fundamental en Frappe, este define la estructura de datos, campos y comportamiento de un objeto en el sistema por ejemplo _LMS Course, LMS Quiz_. 
 - **Mock:** Objeto simulado que imita el comportamiento de un componente real de forma controlada para pruebas aisladas.
 - **Fixture:** Estado o conjunto de datos iniciales fijos y conocidos que se inyectan antes de ejecutar una prueba para garantizar la repetibilidad del entorno.    
 - **Oráculo de Prueba:** Mecanismo o documento de referencia utilizado para determinar si el resultado de una prueba es correcto o incorrecto.
@@ -69,7 +69,7 @@ El plan se divide en los siguientes subprocesos específicos por cada módulo cr
     - _Qué se probará:_ Límites de intentos (`Maximum Attempts`), motores de aleatorización de preguntas y algoritmo de cálculo del porcentaje mínimo aprobatorio.
 
 - **Subproceso D: Seguimiento y Cálculo de Progreso**    
-    - _Qué se probará:_ Disparadores automáticos de completitud (regla de los 30 segundos, videos al 100%) y el promedio de avance.
+    - _Qué se probará:_ El cálculo y promedio de avance académico.
 
 - **Subproceso E: Gestión de Cohortes (Batches)**    
     - _Qué se probará:_ Bloqueos automáticos de inscripción por límite de aforo (`Seat Count`) y fechas límite (`Evaluation End Date`).
@@ -90,7 +90,7 @@ Los principales DocTypes considerados dentro del alcance de las pruebas unitaria
 
 | Módulo | DocTypes |
 |---------|----------|
-| Cursos y Contenido | LMS Course, Course Lesson |
+| Cursos y Contenido | LMS Course |
 | Inscripciones y Progreso | LMS Enrollment, LMS Course Progress |
 | Cohortes y Clases en Vivo | LMS Batch, LMS Batch Enrollment |
 | Evaluaciones | LMS Quiz, LMS Question, LMS Quiz Submission, LMS Assignment Submission, Course Evaluator |
@@ -111,7 +111,6 @@ Además de los DocTypes, se consideran elementos críticos las funciones auxilia
 **Módulo Utilitario (`utils.py`)**
 - `get_average_rating()`
 - `get_course_details()`
-- `get_lessons()`
 - `get_membership()`
 - `is_instructor()`
 
@@ -233,7 +232,7 @@ Para organizar el flujo de trabajo y definir el enfoque del testing en el backen
 * **Gestión de Contenido Académico y Rutas de Aprendizaje:** Combina las pruebas del *Motor de Cursos y Contenido* junto con las reglas de *Learning Paths (Programas)*. Se validará la creación estructurada de cursos, la eliminación en cascada y las restricciones lógicas de secuencialidad cuando la opción `Enforce Course Order` esté activa.
 * **Inscripciones, Cohortes y Comercialización:** Integra las reglas de enrolamiento, la *Gestión de Cohortes (Batches)* y la *Comercialización y Monetización*. Se verificará el control de aforos (`Seat Count`), fechas límites y el bloqueo automático de accesos en caso de transacciones o pagos fallidos.
 * **Evaluaciones Avanzadas:** Se centra en el *Sistema de Evaluaciones* tradicional (Quizzes). Se validarán los límites de intentos, el cálculo del porcentaje de aprobación y la aleatorización de preguntas.
-* **Progreso del Estudiante, Gamificación y Reconocimiento:** Consolida el *Seguimiento y Cálculo de Progreso* junto con la asignación de *Insignias (Badges)* y certificados. Se probarán los triggers automáticos de completitud de lecciones, el promedio de avance global y los motores de asignación lógica de recompensas académicas.
+* **Progreso del Estudiante, Gamificación y Reconocimiento:** Consolida el *Seguimiento y Cálculo de Progreso* junto con la asignación de *Insignias (Badges)* y certificados. Se probarán el promedio de avance global y los motores de asignación lógica de recompensas académicas.
 
 ### 5.2. Entregables de Prueba
 Se generarán y mantendrán los siguientes artefactos técnicos dentro del proyecto:
@@ -325,7 +324,6 @@ Las actividades de diseño y ejecución de pruebas unitarias se encuentran compl
 
 1. **Fase de Preparación (Sprint en curso):**
     - Diseño y arquitectura de las estructuras de _fixtures_ iniciales (creación de usuarios simulados, cursos base y entornos transaccionales limpios).        
-    - Configuración del entorno local de Docker para los runtimes de código.
 
 2. **Fase de Implementación de Pruebas (Sprints de Desarrollo Activo):**
     - Escritura en paralelo de scripts de prueba por cada nuevo _DocType_ liberado.        
