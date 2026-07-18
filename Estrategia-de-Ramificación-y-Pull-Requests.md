@@ -1,55 +1,92 @@
-# Estrategia de Ramificacion y Pull Requests
+# Estrategia de Ramificación y Pull Requests
 
-Este documento define y documenta formalmente la estrategia de ramificacion que el equipo utilizara en el repositorio para la gestion de versiones, scripts de pruebas automatizadas, workflows de GitHub Actions y documentacion tecnica del proyecto.
+# Índice
+* [1. Introducción](#1-introducción)
+    * [1.1. Propósito](#11-propósito)
+    * [1.2. Alcance](#12-alcance)
+    * [1.3. Referencias](#13-referencias)
+* [2. Ramas principales](#2-ramas-principales)
+* [3. Ramas temporales](#3-ramas-temporales)
+* [4. Reglas de nomenclatura](#4-reglas-de-nomenclatura)
+* [5. Flujo de trabajo con ramas](#5-flujo-de-trabajo-con-ramas)
+* [6. Creación de ramas](#6-creación-de-ramas)
+* [7. Commits](#7-commits)
+* [8. Pull Requests](#8-pull-requests)
+    * [8.1. Pull Request hacia develop](#81-pull-request-hacia-develop)
+    * [8.2. Pull Request hacia main](#82-pull-request-hacia-main)
+* [9. Reglas de Peer Review](#9-reglas-de-peer-review)
+* [10. Checklist para abrir un Pull Request](#10-checklist-para-abrir-un-pull-request)
+* [11. Checklist para aprobar un Pull Request](#11-checklist-para-aprobar-un-pull-request)
+* [12. Integración con GitHub Actions](#12-integración-con-github-actions)
+* [13. Protección de ramas](#13-protección-de-ramas)
+* [14. Cierre de ramas](#14-cierre-de-ramas)
 
-La estrategia busca ordenar el trabajo colaborativo, reducir conflictos de integracion y asegurar que cada aporte sea revisado antes de incorporarse a las ramas principales del repositorio.
+---
 
-## Objetivo
+## 1. Introducción
 
-Estandarizar el uso de ramas y Pull Requests para que los nuevos aportes del equipo, incluyendo pruebas unitarias, cambios en la Wiki, ajustes de workflows y correcciones de codigo, se integren de forma limpia, revisada y trazable.
+El control de versiones eficaz y estructurado es clave para el éxito del desarrollo de software en equipo. Por ello, este documento define y documenta formalmente la estrategia de ramificación que el equipo utilizará en el repositorio para la gestión de versiones, scripts de pruebas automatizadas, workflows de GitHub Actions y la documentación técnica del proyecto.
 
-## Alcance
+Mediante esta estrategia se busca ordenar el trabajo colaborativo, reducir los conflictos de integración y asegurar que cada aporte sea revisado de manera rigurosa antes de incorporarse a las ramas principales del repositorio, manteniendo así la estabilidad de los entornos de prueba y de producción.
+
+### 1.1. Propósito
+
+El propósito de este documento es estandarizar el uso de ramas y Pull Requests para que los nuevos aportes del equipo, incluyendo pruebas unitarias, cambios en la Wiki, ajustes de workflows y correcciones de código, se integren de forma limpia, revisada y trazable.
+
+### 1.2. Alcance
 
 Esta estrategia aplica a los siguientes tipos de cambios:
+*   Scripts de pruebas unitarias y de integración.
+*   Configuración de GitHub Actions.
+*   Documentación de la Wiki.
+*   Correcciones de defectos detectados durante las pruebas.
+*   Ajustes menores de configuración o mantenimiento.
+*   Cambios de código relacionados con los módulos bajo prueba.
 
-- Scripts de pruebas unitarias.
-- Configuracion de GitHub Actions.
-- Documentacion de la Wiki.
-- Correcciones de defectos detectados durante las pruebas.
-- Ajustes menores de configuracion o mantenimiento.
-- Cambios de codigo relacionados con los modulos bajo prueba.
+### 1.3. Referencias
 
-## 1. Ramas principales
+*   [Documento de Despliegue](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Documento-de-Despliegue)
+*   [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)
+*   [Automatización de Pruebas Unitarias con GitHub Actions](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Automatizaci%C3%B3n-de-Pruebas-Unitarias-con-GitHub-Actions)
+*   Documentación oficial de Git: [https://git-scm.com/doc](https://git-scm.com/doc)
 
-| Rama | Proposito | Reglas de uso |
+---
+
+## 2. Ramas principales
+
+| Rama | Propósito | Reglas de uso |
 | --- | --- | --- |
-| `main` | Rama estable del proyecto. Representa el codigo definitivo y listo para entrega. | No se trabaja directamente sobre esta rama. Solo recibe cambios mediante Pull Request aprobado desde `develop`. |
-| `develop` | Rama de integracion. Centraliza el trabajo revisado antes de promoverlo a `main`. | Recibe Pull Requests desde ramas temporales. Debe mantenerse funcional y con pruebas aprobadas. |
+| `main` | Rama estable del proyecto. Representa el código definitivo y listo para entrega. | No se trabaja directamente sobre esta rama. Solo recibe cambios mediante Pull Request aprobado desde `develop`. |
+| `develop` | Rama de integración. Centraliza el trabajo revisado antes de promoverlo a `main`. | Recibe Pull Requests desde ramas temporales. Debe mantenerse funcional y con pruebas aprobadas. |
 
-## 2. Ramas temporales
+---
 
-Las ramas temporales se crean a partir de `develop` y se eliminan despues de completar el Pull Request correspondiente.
+## 3. Ramas temporales
+
+Las ramas temporales se crean a partir de `develop` y se eliminan después de completar el Pull Request correspondiente.
 
 | Tipo de rama | Nomenclatura | Uso recomendado | Ejemplo |
 | --- | --- | --- | --- |
 | Funcionalidad | `feature/<descripcion-corta>` | Desarrollo de nuevas pruebas, funcionalidades o mejoras controladas. | `feature/course-tests` |
-| Pruebas unitarias | `feature/test-<modulo>` o `test/<modulo>` | Implementacion o ajuste de pruebas unitarias especificas. | `feature/test-course` |
-| Documentacion | `docs/<descripcion-corta>` | Cambios en Wiki, guias, planes, especificaciones o documentacion tecnica. | `docs/wiki-actions` |
-| Workflow CI/CD | `ci/<descripcion-corta>` | Cambios en GitHub Actions, cobertura, secrets o automatizacion. | `ci/server-tests` |
-| Correccion | `fix/<descripcion-corta>` | Correccion de errores no urgentes detectados por pruebas o revision. | `fix/course-delete-test` |
-| Hotfix | `hotfix/<descripcion-corta>` | Correcciones urgentes que deben llegar rapidamente a `main`. | `hotfix/coverage-upload` |
+| Pruebas unitarias | `feature/test-<modulo>` o `test/<modulo>` | Implementación o ajuste de pruebas unitarias específicas. | `feature/test-course` |
+| Documentación | `docs/<descripcion-corta>` | Cambios en Wiki, guías, planes, especificaciones o documentación técnica. | `docs/wiki-actions` |
+| Workflow CI/CD | `ci/<descripcion-corta>` | Cambios en GitHub Actions, cobertura, secrets o automatización. | `ci/server-tests` |
+| Corrección | `fix/<descripcion-corta>` | Corrección de errores no urgentes detectados por pruebas o revisión. | `fix/course-delete-test` |
+| Hotfix | `hotfix/<descripcion-corta>` | Correcciones urgentes que deben llegar rápidamente a `main`. | `hotfix/coverage-upload` |
 | Mantenimiento | `chore/<descripcion-corta>` | Cambios menores que no alteran reglas de negocio. | `chore/update-links` |
 
-## 3. Reglas de nomenclatura
+---
+
+## 4. Reglas de nomenclatura
 
 Las ramas deben cumplir estas reglas:
 
-- Usar minusculas.
-- Usar guiones medios `-` para separar palabras.
-- Evitar espacios, tildes y caracteres especiales.
-- Mantener nombres breves y descriptivos.
-- Incluir el modulo o tema principal cuando sea posible.
-- No usar nombres genericos como `cambios`, `prueba`, `final` o `alex`.
+*   Usar minúsculas.
+*   Usar guiones medios `-` para separar palabras.
+*   Evitar espacios, tildes y caracteres especiales.
+*   Mantener nombres breves y descriptivos.
+*   Incluir el módulo o tema principal cuando sea posible.
+*   No usar nombres genéricos como `cambios`, `prueba`, `final` o `alex`.
 
 Ejemplos correctos:
 
@@ -72,7 +109,9 @@ test
 documentacion-nueva-ultima-version
 ```
 
-## 4. Flujo de trabajo con ramas
+---
+
+## 5. Flujo de trabajo con ramas
 
 El flujo general del equipo es:
 
@@ -99,22 +138,24 @@ flowchart TD
     P --> Q[Merge a main]
 ```
 
-## 5. Creacion de ramas
+---
 
-Antes de crear una rama, se debe partir de la version mas reciente de `develop`:
+## 6. Creación de ramas
+
+Antes de crear una rama, se debe partir de la versión más reciente de `develop`:
 
 ```bash
 git checkout develop
 git pull origin develop
 ```
 
-Luego se crea la rama temporal segun el tipo de trabajo:
+Luego se crea la rama temporal según el tipo de trabajo:
 
 ```bash
 git checkout -b feature/test-course
 ```
 
-Para documentacion:
+Para documentación:
 
 ```bash
 git checkout -b docs/wiki-branching-strategy
@@ -126,9 +167,11 @@ Para cambios en GitHub Actions:
 git checkout -b ci/server-tests
 ```
 
-## 6. Commits
+---
 
-Los commits deben ser pequeños, claros y relacionados con una sola intencion de cambio.
+## 7. Commits
+
+Los commits deben ser pequeños, claros y relacionados con una sola intención de cambio.
 
 Formato recomendado:
 
@@ -141,11 +184,11 @@ Tipos sugeridos:
 | Tipo | Uso |
 | --- | --- |
 | `test` | Agregar o modificar pruebas unitarias. |
-| `docs` | Cambios de documentacion o Wiki. |
+| `docs` | Cambios de documentación o Wiki. |
 | `ci` | Cambios en workflows de GitHub Actions. |
-| `fix` | Correccion de defectos. |
+| `fix` | Corrección de defectos. |
 | `chore` | Mantenimiento sin impacto funcional. |
-| `refactor` | Reorganizacion interna sin cambiar comportamiento. |
+| `refactor` | Reorganización interna sin cambiar comportamiento. |
 
 Ejemplos:
 
@@ -156,11 +199,13 @@ ci: update server tests workflow triggers
 fix: correct progress calculation fixture
 ```
 
-## 7. Pull Requests
+---
+
+## 8. Pull Requests
 
 Todo cambio que deba integrarse a `develop` o `main` debe pasar por Pull Request.
 
-### 7.1 Pull Request hacia `develop`
+### 8.1. Pull Request hacia `develop`
 
 Se usa para integrar trabajo de ramas temporales:
 
@@ -171,86 +216,96 @@ ci/* -> develop
 fix/* -> develop
 ```
 
-Condiciones minimas:
+Condiciones mínimas:
 
-- La rama parte de `develop`.
-- El objetivo del PR es claro.
-- Los cambios estan relacionados con una sola tarea.
-- Las pruebas locales fueron ejecutadas cuando el cambio afecta codigo o pruebas.
-- La documentacion fue actualizada si el cambio modifica el proceso.
-- El PR no contiene archivos temporales innecesarios.
+*   La rama parte de `develop`.
+*   El objetivo del PR es claro.
+*   Los cambios están relacionados con una sola tarea.
+*   Las pruebas locales fueron ejecutadas cuando el cambio afecta código o pruebas.
+*   La documentación fue actualizada si el cambio modifica el proceso.
+*   El PR no contiene archivos temporales innecesarios.
 
-### 7.2 Pull Request hacia `main`
+### 8.2. Pull Request hacia `main`
 
-Se usa para promover una version estable:
+Se usa para promover una versión estable:
 
 ```text
 develop -> main
 ```
 
-Condiciones minimas:
+Condiciones mínimas:
 
-- `develop` esta estable.
-- GitHub Actions finaliza correctamente.
-- No existen defectos criticos abiertos asociados a la version.
-- El equipo aprueba la integracion final.
-- La documentacion relevante esta actualizada.
+*   `develop` está estable.
+*   GitHub Actions finaliza correctamente.
+*   No existen defectos críticos abiertos asociados a la versión.
+*   El equipo aprueba la integración final.
+*   La documentación relevante está actualizada.
 
-## 8. Reglas de Peer Review
+---
 
-La revision por pares es obligatoria para proteger la calidad del repositorio.
+## 9. Reglas de Peer Review
+
+La revisión por pares es obligatoria para proteger la calidad del repositorio.
 
 | Regla | Criterio |
 | --- | --- |
-| Minimo de revisores | Al menos 1 integrante del equipo debe revisar el PR antes del merge. |
-| Autor del PR | No debe aprobar su propio Pull Request como unica revision. |
+| Mínimo de revisores | Al menos 1 integrante del equipo debe revisar el PR antes del merge. |
+| Autor del PR | No debe aprobar su propio Pull Request como única revisión. |
 | Cambios de pruebas | Deben comprobar que los casos tengan objetivo claro, datos de entrada y resultado esperado. |
 | Cambios de workflow | Deben revisar que los eventos, ramas y secrets sean coherentes con la estrategia definida. |
-| Cambios de documentacion | Deben validar claridad, coherencia con la Wiki y enlaces correctos. |
+| Cambios de documentación | Deben validar claridad, coherencia con la Wiki y enlaces correctos. |
 | Observaciones | Deben resolverse antes del merge o quedar justificadas en comentarios. |
 
-## 9. Checklist para abrir un Pull Request
+---
+
+## 10. Checklist para abrir un Pull Request
 
 Antes de abrir un PR, el autor debe verificar:
 
-- La rama tiene un nombre valido.
-- La rama fue creada desde `develop`.
-- Los commits tienen mensajes claros.
-- Los cambios no mezclan tareas no relacionadas.
-- Las pruebas locales fueron ejecutadas si corresponde.
-- La Wiki fue actualizada si el cambio modifica procesos o criterios.
-- El PR tiene titulo descriptivo.
-- La descripcion del PR explica que se cambio y por que.
+*   La rama tiene un nombre válido.
+*   La rama fue creada desde `develop`.
+*   Los commits tienen mensajes claros.
+*   Los cambios no mezclan tareas no relacionadas.
+*   Las pruebas locales fueron ejecutadas si corresponde.
+*   La Wiki fue actualizada si el cambio modifica procesos o criterios.
+*   El PR tiene título descriptivo.
+*   La descripción del PR explica qué se cambió y por qué.
 
-## 10. Checklist para aprobar un Pull Request
+---
+
+## 11. Checklist para aprobar un Pull Request
 
 Antes de aprobar un PR, el revisor debe verificar:
 
-- El cambio cumple el objetivo indicado.
-- No introduce conflictos evidentes con otros modulos.
-- La nomenclatura de pruebas y archivos es consistente.
-- Los comandos o workflows documentados coinciden con el repositorio.
-- Los checks de GitHub Actions pasan cuando corresponde.
-- No hay secretos, credenciales o archivos sensibles en el diff.
-- Las observaciones previas fueron atendidas.
+*   El cambio cumple el objetivo indicado.
+*   No introduce conflictos evidentes con otros módulos.
+*   La nomenclatura de pruebas y archivos es consistente.
+*   Los comandos o workflows documentados coinciden con el repositorio.
+*   Los checks de GitHub Actions pasan cuando corresponde.
+*   No hay secretos, credenciales o archivos sensibles en el diff.
+*   Las observaciones previas fueron atendidas.
 
-## 11. Integracion con GitHub Actions
+---
 
-La estrategia de ramas se conecta con la automatizacion de pruebas definida en:
+## 12. Integración con GitHub Actions
 
-[Automatizacion de Pruebas Unitarias con GitHub Actions](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Automatizaci%C3%B3n-de-Pruebas-Unitarias-con-GitHub-Actions)
+La estrategia de ramas se conecta con la automatización de pruebas definida en:
 
-Politica establecida:
+[Automatización de Pruebas Unitarias con GitHub Actions](Automatizaci%C3%B3n-de-Pruebas-Unitarias-con-GitHub-Actions)
 
-- Las ramas `feature/*`, `docs/*`, `ci/*` y `fix/*` se usan para trabajo temporal.
-- Los desarrolladores ejecutan pruebas localmente antes de subir cambios que afecten codigo o tests.
-- La ejecucion automatica principal ocurre en Pull Requests hacia `develop` o `main`.
-- Los `push` directos a `develop` y `main` tambien ejecutan el workflow configurado.
-- Si los checks fallan, el Pull Request no debe aprobarse hasta corregir la causa.
+Política establecida:
 
-## 12. Proteccion de ramas
+*   Las ramas `feature/*`, `docs/*`, `ci/*` y `fix/*` se usan para trabajo temporal.
+*   Los desarrolladores ejecutan pruebas localmente antes de subir cambios que afecten código o tests.
+*   La ejecución automática principal ocurre en Pull Requests hacia `develop` o `main`.
+*   Los `push` directos a `develop` y `main` también ejecutan el workflow configurado.
+*   Si los checks fallan, el Pull Request no debe aprobarse hasta corregir la causa.
 
-Se recomienda configurar reglas de proteccion para `main` y `develop`.
+---
+
+## 13. Protección de ramas
+
+Se recomienda configurar reglas de protección para `main` y `develop`.
 
 Ruta en GitHub:
 
@@ -258,19 +313,21 @@ Ruta en GitHub:
 Settings -> Branches -> Branch protection rules
 ```
 
-Configuracion recomendada:
+Configuración recomendada:
 
-| Opcion | Recomendacion |
+| Opción | Recomendación |
 | --- | --- |
 | Require a pull request before merging | Activado para `main` y `develop`. |
 | Require status checks to pass before merging | Activado. |
 | Required checks | `Server Tests Suite` y `Coverage Wrap Up`. |
 
-## 13. Cierre de ramas
+---
 
-Despues de hacer merge:
+## 14. Cierre de ramas
 
-- La rama temporal debe eliminarse del repositorio remoto.
-- Los cambios deben quedar documentados en el Pull Request.
-- Si el cambio agrego pruebas, debe actualizarse la trazabilidad en la documentacion correspondiente.
-- Si el cambio agrego o modifico un workflow, debe verificarse una ejecucion exitosa en GitHub Actions.
+Después de hacer merge:
+
+*   La rama temporal debe eliminarse del repositorio remoto.
+*   Los cambios deben quedar documentados en el Pull Request.
+*   Si el cambio agregó pruebas, debe actualizarse la trazabilidad en la documentación correspondiente.
+*   Si el cambio agregó o modificó un workflow, debe verificarse una ejecución exitosa en GitHub Actions.
