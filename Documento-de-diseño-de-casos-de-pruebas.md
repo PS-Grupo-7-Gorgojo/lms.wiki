@@ -10,7 +10,6 @@
     * [3.1.1. Partición de equivalencia (PE)](#311-partición-de-equivalencia-pe)
     * [3.1.2. Análisis de valores límite (AVL)](#312-análisis-de-valores-límite-avl)
     * [3.1.3. Tablas de decisión](#313-tablas-de-decisión)
-    * [3.1.4. Pruebas de transición de estados](#314-pruebas-de-transición-de-estados)
 * [4. Casos de prueba](#4-casos-de-prueba)
   * [4.1. Estructura y formato de los casos de prueba](#41-estructura-y-formato-de-los-casos-de-prueba)
   * [4.2. Desarrollo de los casos de prueba](#42-desarrollo-de-los-casos-de-prueba)
@@ -23,7 +22,7 @@
 
 ## 1. Introducción
 ### 1.1. Propósito
-El propósito de este documento es definir y estructurar el diseño de casos de prueba funcionales para la plataforma **Frappe Learning (LMS)**, con el fin de asegurar la calidad del sistema mediante la aplicación sistemática de técnicas de prueba de caja negra. Se busca validar que las funcionalidades críticas del ecosistema —tales como la gestión de cursos, lecciones interactivas, ejercicios de programación, evaluaciones y la emisión de certificados— operen correctamente y conforme a los requerimientos establecidos desde la perspectiva de sus usuarios finales (estudiantes, instructores y administradores).
+El propósito de este documento es definir y estructurar el diseño de casos de prueba funcionales para la plataforma **Frappe Learning (LMS)**, con el fin de asegurar la calidad del sistema mediante la aplicación sistemática de técnicas de prueba de caja negra. Se busca validar que las funcionalidades críticas del ecosistema, como la gestión de cursos, lecciones interactivas, ejercicios de programación, evaluaciones y la emisión de certificados, operen correctamente y conforme a los requerimientos establecidos desde la perspectiva de sus usuarios finales.
 
 Entre los objetivos específicos de este documento se incluyen:
 
@@ -34,13 +33,12 @@ Entre los objetivos específicos de este documento se incluyen:
 
 
 ### 1.2. Alcances
-El alcance de este documento se limita estrictamente al diseño y estructuración de casos de prueba para la plataforma **Frappe Learning**, evaluando el sistema de manera externa desde la perspectiva del usuario final (instructores y estudiantes). Las pruebas se aplicarán directamente sobre los requerimientos funcionales críticos identificados y descritos en las secciones posteriores de este documento (tales como la gestión de contenido interactivo, ejercicios de programación, cálculo de progreso y emisión de certificados).
+El alcance de este documento se limita estrictamente al diseño y estructuración de casos de prueba para la plataforma **Frappe Learning**, evaluando el sistema de manera externa desde la perspectiva del usuario final. Las pruebas se aplicarán directamente sobre los requerimientos funcionales críticos identificados y descritos en las secciones posteriores de este documento.
 
 Para el diseño de estos casos, se utilizarán exclusivamente **técnicas de prueba de caja negra**, abarcando únicamente los siguientes cuatro métodos formales:
 * **Partición de Equivalencia (PE)**
 * **Análisis de Valores Límite (AVL)**
 * **Tablas de Decisión**
-* **Transiciones de Estado**
 
 **Fuera de alcance:**
 Quedan excluidas de este documento y de esta fase de evaluación las pruebas de caja blanca (análisis lógico o estructural del código fuente), las pruebas no funcionales (como pruebas de rendimiento, carga, estrés o seguridad profunda) y las validaciones internas a nivel de base de datos que no tengan un reflejo directo en la interfaz y funcionalidad del usuario final.
@@ -90,10 +88,6 @@ La siguiente tabla resume los 9 requisitos funcionales principales del sistema F
 
 **Justificación de aplicación en Frappe LMS:** El sistema presenta numerosas reglas de negocio condicionales: ej. "Si el curso es pago Y el certificado es pago → se requiere asignar evaluador y zona horaria", o "Si el batch tiene cupo agotado → no permitir auto-inscripción". Estas combinaciones lógicas son difíciles de cubrir exhaustivamente con otras técnicas. Las tablas de decisión garantizan que se prueben todas las combinaciones relevantes de condiciones, evitando omisiones en la lógica de negocio.
 
-#### 3.1.4. Pruebas de transición de estados
-**Técnica:** Modela el comportamiento del sistema como un conjunto finito de estados y las transiciones permitidas entre ellos mediante eventos o acciones. Los casos de prueba se diseñan para recorrer secuencias de transiciones (0-switch, 1-switch, n-switch) y verificar que el sistema responde correctamente ante eventos válidos e inválidos.
-
-**Justificación de aplicación en Frappe LMS:** Varios procesos en Frappe Learning siguen máquinas de estados bien definidas: el ciclo de vida de un enrollment (Pendiente → Activo → Completado → Certificado), el flujo de un quiz (No iniciado → En progreso → Enviado → Calificado), o la gestión de un batch (Borrador → Publicado → En curso → Finalizado). Las pruebas de transición de estados aseguran que el sistema solo permita transiciones válidas y que maneje adecuadamente las transiciones inválidas (ej. enviar un quiz ya finalizado).
 
 
 ## 4. Casos de prueba
