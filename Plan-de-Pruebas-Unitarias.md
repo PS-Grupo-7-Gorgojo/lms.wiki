@@ -80,6 +80,12 @@ El plan se divide en los siguientes subprocesos específicos por cada módulo cr
 - **Subproceso G: Comercialización y Monetización**    
     - _Qué se probará:_ Bloqueo preventivo de inscripciones si el DocType transaccional no registra un pago exitoso.
 
+- **Subproceso H: API y Servicios Web (LMS API & WWW)**
+    - _Qué se probará:_ Endpoints REST expuestos, permisos de acceso por rol y rutas del portal web público (`www/`).
+
+- **Subproceso I: Funciones Auxiliares del Sistema (LMS Utils)**
+    - _Qué se probará:_ Funciones matemáticas, de formato y utilidades compartidas a nivel de servidor.
+
 ### 2.2 Elementos de Prueba
 
 Los elementos de prueba corresponden a los componentes de backend responsables de implementar las reglas de negocio críticas de Frappe LMS. El enfoque principal se centra en los DocTypes, controladores y funciones auxiliares que participan en la gestión académica, evaluaciones, progreso de estudiantes, gamificación y monetización.
@@ -88,13 +94,14 @@ Los elementos de prueba corresponden a los componentes de backend responsables d
 
 Los principales DocTypes considerados dentro del alcance de las pruebas unitarias son:
 
-| Módulo | DocTypes |
+| Módulo | DocTypes / Componentes |
 |---------|----------|
 | Cursos y Contenido | LMS Course |
 | Inscripciones y Progreso | LMS Enrollment, LMS Course Progress |
 | Cohortes y Clases en Vivo | LMS Batch, LMS Batch Enrollment |
 | Evaluaciones | LMS Quiz, LMS Question, LMS Quiz Submission, LMS Assignment Submission, Course Evaluator |
-| Gamificación y Certificación | LMS Badge, LMS Certificate |
+| Gamificación y Certificación | LMS Badge, LMS Badge Assignment, LMS Certificate |
+| Portal Web y Servicios | LMS WWW, LMS API, LMS Utils |
 
 #### Clases bajo prueba
 
@@ -227,12 +234,13 @@ A continuación, se mapean los riesgos identificados en el proceso de pruebas un
 ## 5. Estrategia de Prueba
 
 ### 5.1. Subprocesos de prueba
-Para organizar el flujo de trabajo y definir el enfoque del testing en el backend, las actividades se segmentarán en cuatro grandes áreas consolidadas, integrando la totalidad de los siete módulos críticos del sistema:
+Para organizar el flujo de trabajo y definir el enfoque del testing en el backend, las actividades se segmentarán en cinco grandes áreas consolidadas, integrando la totalidad de los dieciséis módulos críticos del sistema:
 
 * **Gestión de Contenido Académico y Rutas de Aprendizaje:** Combina las pruebas del *Motor de Cursos y Contenido* junto con las reglas de *Learning Paths (Programas)*. Se validará la creación estructurada de cursos, la eliminación en cascada y las restricciones lógicas de secuencialidad cuando la opción `Enforce Course Order` esté activa.
 * **Inscripciones, Cohortes y Comercialización:** Integra las reglas de enrolamiento, la *Gestión de Cohortes (Batches)* y la *Comercialización y Monetización*. Se verificará el control de aforos (`Seat Count`), fechas límites y el bloqueo automático de accesos en caso de transacciones o pagos fallidos.
 * **Evaluaciones Avanzadas:** Se centra en el *Sistema de Evaluaciones* tradicional (Quizzes). Se validarán los límites de intentos, el cálculo del porcentaje de aprobación y la aleatorización de preguntas.
 * **Progreso del Estudiante, Gamificación y Reconocimiento:** Consolida el *Seguimiento y Cálculo de Progreso* junto con la asignación de *Insignias (Badges)* y certificados. Se probarán el promedio de avance global y los motores de asignación lógica de recompensas académicas.
+* **Servicios API, Portal Web y Funciones de Utilidad:** Integra la verificación de los endpoints de la API, las rutas del portal web público de cursos (`LMS WWW`) y las funciones utilitarias compartidas (`LMS Utils`). Se validará la seguridad de los endpoints por rol, el renderizado de vistas públicas de la cartelera y el comportamiento matemático y lógico de las utilidades del servidor.
 
 ### 5.2. Entregables de Prueba
 Se generarán y mantendrán los siguientes artefactos técnicos dentro del proyecto:
