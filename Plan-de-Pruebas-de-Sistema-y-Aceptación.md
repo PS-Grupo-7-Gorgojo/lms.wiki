@@ -1,6 +1,3 @@
-# Plan de Pruebas de Sistema y Aceptación
----
-
 ## Índice
 
 * [1. Introducción](#1-introducción)
