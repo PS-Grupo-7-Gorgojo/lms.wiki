@@ -22,7 +22,7 @@ El alcance de este informe se circunscribe estrictamente a la ejecución automat
 - Validaciones directas de pasarelas de pago reales (Razorpay/Stripe) con dinero real en producción.
 
 ### 1.3. Referencias
-
+- Plan de Pruebas de Sistema y Aceptación: [Documento](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-de-Sistema-y-Aceptaci%C3%B3n)
 - Repositorio del Proyecto: [PS-Grupo-7-Gorgojo/lms](https://github.com/PS-Grupo-7-Gorgojo/lms).
 - Pipeline de CI/CD: `.github/workflows/ui-tests.yml`.
 - Rama de ejecución: `feature/e2e-student-flows`.
