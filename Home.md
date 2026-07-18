@@ -19,7 +19,7 @@ Para evaluar objetivamente nuestro LMS, basamos nuestros criterios en el modelo 
 
 ---
 
-## Equipo y Roles (Roles y Responsabilidades)
+## Equipo y Roles
 
 Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las responsabilidades de QA. Cada rol es fundamental para cubrir desde la arquitectura inicial hasta la validación manual de cada iteración.
 
@@ -32,9 +32,7 @@ Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las r
 
 ---
 
-## Índice de Documentación (Navegación)
-
-Explora las siguientes secciones de nuestro proyecto, enfocado exclusivamente en el planeamiento, configuración y diseño de las pruebas unitarias del framework:
+## Índice de Documentación
 
 1. **[Plan de Pruebas Unitarias](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-Unitarias)**
    *Definición del alcance, la estrategia, los objetos de prueba y los criterios de cobertura estructural específicos para los componentes del LMS.*
