@@ -28,16 +28,18 @@
 
 ## 1. Introducción
  
-El presente **Plan de Pruebas de Sistema y Aceptación** se enfoca en asegurar que todos los componentes interactúen correctamente como un todo unificado. Las pruebas de sistema validan la integridad técnica de extremo a extremo (E2E), y las pruebas de aceptación (UAT) garantizan que el sistema responda de manera óptima a las necesidades de negocio del usuario final bajo distintos roles preestablecidos.
+El presente **Plan de Pruebas de Sistema y Aceptación** se enfoca en asegurar que todos los componentes interactúen correctamente como un todo unificado. Las pruebas de sistema validan el comportamiento integral de la plataforma desde una perspectiva no funcional, asegurando que el sistema mantenga niveles adecuados de rendimiento, estabilidad y resistencia ante diferentes condiciones operativas. Para ello, se consideran pruebas de rendimiento (Performance Testing) y pruebas de esfuerzo (Stress Testing).
 
 ---
 
 ## 2. Objetivos del Plan
 
 ### 2.1. Objetivos de las Pruebas de Sistema
-*   **Validar la Integración de Extremo a Extremo (E2E):** Confirmar que la navegación del usuario en el SPA de Vue 3 active correctamente los hooks de documentos, colas de Redis y persistencia de datos en MariaDB/PostgreSQL.
-*   **Garantizar la Robustez del Flujo Asíncrono:** Validar el comportamiento de las respuestas en tiempo real (Socket.io) y el procesamiento de tareas en segundo plano mediante las colas de Redis (RQ).
-*   **Garantizar la Resistencia a Regresiones de Interfaz:** Utilizar pruebas en navegadores reales mediante Cypress para asegurar que los cambios de código no alteren componentes clave de la interfaz.
+* **Evaluar el Rendimiento del Sistema:** Medir los tiempos de respuesta, la capacidad de procesamiento y el comportamiento general de la plataforma bajo condiciones normales de operación.
+* **Validar la Estabilidad Bajo Carga:** Verificar que el sistema mantenga un funcionamiento adecuado ante múltiples usuarios concurrentes y operaciones simultáneas.
+* **Realizar Pruebas de Estrés:** Someter la plataforma a condiciones extremas de carga, ráfagas de solicitudes o volúmenes de transacciones superiores a los esperados para identificar puntos de fallo y límites operativos.
+* **Verificar el Comportamiento de Procesos Asíncronos:** Evaluar el desempeño de Redis, las colas de tareas (RQ), la generación de documentos y los servicios en segundo plano bajo distintos niveles de carga.
+* **Garantizar la Disponibilidad del Sistema:** Comprobar que la aplicación pueda recuperarse adecuadamente después de periodos de alta demanda o situaciones de sobrecarga.
 
 ### 2.2. Objetivos de las Pruebas de Aceptación (UAT)
 *   **Validar Roles y Permisos de Negocio:** Asegurar que los perfiles `LMS Student`, `Course Creator`, `Batch Evaluator` y `Moderator` solo puedan realizar operaciones que les correspondan en el flujo académico.
@@ -60,7 +62,7 @@ El alcance cubre los flujos de extremo a extremo correspondientes a las siguient
 
 ### 3.2. Exclusiones
 *   **Pruebas de Caja Negra Internas:** La validación interna de métodos Python o el montaje de componentes individuales de Vue 3 son responsabilidad de los planes de pruebas unitarias.
-*   **Pruebas de Carga y Rendimiento (Performance Testing):** Simulaciones masivas de usuarios concurrentes en el servidor Bench no están cubiertas por la infraestructura de Cypress del proyecto actual.
+*   **Pruebas de Seguridad Especializadas:** Auditorías de penetración, análisis de vulnerabilidades y pruebas de seguridad avanzadas quedan fuera del alcance del presente documento.
 *   **Pruebas de Seguridad en Sandbox de Programación:** Auditorías de seguridad sobre el entorno de ejecución de código enviado por estudiantes quedan fuera de este alcance funcional.
 
 ---
@@ -69,27 +71,67 @@ El alcance cubre los flujos de extremo a extremo correspondientes a las siguient
 
 La estrategia de pruebas de sistema se dividirá en validaciones automáticas utilizando Cypress (configurado en el repositorio para interactuar con la SPA y el backend) y pruebas manuales para casos complejos.
 
-### 4.1. Pruebas de Sistema Automatizadas (E2E)
-Se utiliza **Cypress** como framework principal para emular interacciones en el navegador.
+### 4.1. Performance Testing (Pruebas de Rendimiento)
+Las pruebas de rendimiento tienen como objetivo medir el comportamiento del sistema bajo condiciones normales de operación, verificando que los tiempos de respuesta y la capacidad de procesamiento cumplan con los requerimientos establecidos.
 
-*   **Estrategia E2E y de Regresión:** Las pruebas de Cypress emulan flujos completos (ej. creación de cursos y batches) sobre navegadores reales interactuando con la SPA de Vue 3 y el backend de Frappe. Actúan como una red de seguridad contra regresiones en cada Pull Request mediante flujos de CI/CD (GitHub Actions). Cada suite valida que las modificaciones en los controladores del API de Frappe (`api.py` y `utils.py`) mantengan la compatibilidad con el estado de las vistas y componentes del cliente.
-*   **Estrategia Basada en Riesgos:** Los esfuerzos de automatización se concentran en procesos de alta criticidad transaccional: el flujo de inscripciones y cobros con Razorpay, el control de límites de intentos en quizzes, y la validación automatizada de casos de prueba de programación. Las áreas de bajo riesgo, como ajustes visuales menores o vistas informativas estáticas, se delegan a revisiones manuales ágiles.
-*   **Estrategia para Validación de SPA:** Dado que el frontend está desacoplado mediante Vue Router y Pinia, las aserciones de Cypress comprueban la reactividad del DOM ante cambios en el estado global. Se validan las transiciones de rutas internas (por ejemplo, del listado `/lms/courses` al detalle `/lms/courses/<slug>#settings`) asegurando la correcta carga asíncrona de recursos en tiempo real sin recargas completas del navegador. Se configuran esperas explícitas basadas en la visibilidad de elementos (`should('be.visible')`) para dar soporte a llamadas REST diferidas.
-*   **Manejo de Datos de Prueba:** Se utiliza el comando de Cypress `cy.login()` para simular el inicio de sesión del usuario de pruebas (`testUser`) o el administrador (`Administrator`) cargando las credenciales especificadas en `cypress.config.js`. Los datos necesarios para cada escenario se crean dinámicamente o se inyectan mediante scripts del backend previo a la ejecución del set de pruebas.
-*   **Restauración del Entorno:** Se implementa un mecanismo de limpieza al inicio y al final de cada especificación (usando ganchos `before` y `after` en Cypress). Para pruebas complejas como la importación de cursos, se invocan métodos de limpieza en base de datos (por ejemplo, `cleanup_imported_course`) para remover los DocTypes generados (`LMS Course`, `Course Chapter`, `Course Lesson`, `LMS Quiz`, `LMS Assignment`, `LMS Programming Exercise`) y evitar contaminación de datos entre ejecuciones consecutivas.
-*   **Validación de Procesos Asíncronos:** Las tareas en segundo plano que son delegadas a la cola de Redis (Redis Queue - RQ), como el envío de correos o el procesamiento de asistencias, se validan mediante la verificación diferida del estado de la base de datos (haciendo consultas directas a los endpoints whitelisted del API de Frappe) tras tiempos de espera controlados (`cy.wait(500)`).
-*   **Ubicación de Tests:** `cypress/e2e/`
-*   **Comandos personalizados en Cypress:** Definidos en `cypress/support/commands.js`:
-    *   `cy.login(email, password)`: Realiza una solicitud POST rápida a `/api/method/login` utilizando las credenciales configuradas en el archivo de entorno, omitiendo el renderizado del formulario visual de login para optimizar los tiempos de ejecución de las pruebas.
-    *   `cy.button(text)`: Localiza botones interactivos por su contenido en texto mediante selectores del DOM adaptados a los componentes de Frappe UI.
-    *   `cy.closeOnboardingModal()`: Controla la presencia del modal de bienvenida/onboarding de Frappe LMS (`[data-testid="onboarding-help-modal"]`) haciendo clic en "Skip all" o cerrando el diálogo mediante el botón correspondiente, garantizando que no se bloqueen las interacciones posteriores de Cypress con los elementos del dashboard.
-    *   `cy.dialog(selector)`: Facilita el control de componentes modales emergentes y diálogos nativos del portal bajo el estándar de accesibilidad `role="dialog"`.
+### Aspectos evaluados:
 
-### 4.2. Pruebas de Sistema Manuales
-Se realizarán de forma manual sobre los siguientes componentes que no cuenten con mocks en Cypress o involucren integraciones físicas de hardware y sistemas externos:
-*   **Redirección de la pasarela Razorpay en modo Sandbox:** Validación visual y de comportamiento durante el flujo de pago, incluyendo el ingreso de credenciales de prueba en el iframe portallado de Razorpay y la verificación del redireccionamiento final (`get_redirect_url`).
-*   **Descarga y Renderizado Físico de PDF:** Verificación visual de los certificados descargados de `LMS Certificate`. Se comprueba que los estilos definidos en las plantillas HTML/CSS (Print Format) y compilados por `cairocffi` se muestren correctamente alineados en tamaño A4 y que los campos dinámicos (nombre del estudiante, firma del instructor, título del curso y hash del certificado) se rendericen sin truncarse.
-*   **Cola de Correos Salientes de Frappe:** Inspección directa del listado `/app/email-queue` en el escritorio de Frappe para confirmar que los mensajes de felicitación de certificación o alertas de tareas pendientes se encolen con el estatus "Not Sent" o "Sent", validando los datos del destinatario, asunto y cuerpo del mensaje.
+* Tiempo promedio de respuesta de las páginas principales del LMS.
+* Tiempo de ejecución de operaciones críticas:
+  * Inscripción a cursos.
+  * Generación de certificados.
+  * Registro de pagos.
+  * Carga de lecciones y contenidos.
+* Tiempo de respuesta de APIs REST y endpoints de Frappe.
+* Rendimiento de consultas sobre MariaDB/PostgreSQL.
+* Desempeño de procesos asíncronos gestionados mediante Redis Queue (RQ).
+
+### Métricas principales:
+
+| Métrica | Valor de Referencia |
+|----------|---------------------|
+| Tiempo de respuesta promedio | < 3 segundos |
+| Tiempo máximo aceptable | < 5 segundos |
+| Uso de CPU | < 80% |
+| Uso de memoria | < 85% |
+| Errores HTTP | < 1% |
+
+### Escenarios evaluados:
+
+* Acceso simultáneo de múltiples estudiantes.
+* Navegación concurrente en cursos.
+* Inscripciones simultáneas.
+* Generación concurrente de certificados.
+* Ejecución paralela de tareas en Redis.
+
+---
+
+## 4.2. Stress Testing (Pruebas de Estrés)
+
+Las pruebas de estrés buscan determinar los límites operativos del sistema sometiéndolo a condiciones extremas o poco frecuentes.
+
+### Objetivos:
+
+* Identificar el punto de degradación del sistema.
+* Detectar cuellos de botella.
+* Evaluar el comportamiento de Redis y las colas RQ bajo saturación.
+* Analizar el comportamiento de la base de datos ante altas tasas de transacciones.
+* Comprobar la recuperación del sistema tras situaciones de sobrecarga.
+
+### Escenarios de estrés:
+
+* Ráfagas masivas de inscripciones concurrentes.
+* Múltiples solicitudes simultáneas de certificados.
+* Generación intensiva de correos electrónicos.
+* Acceso concurrente a cursos y evaluaciones.
+* Saturación intencional de colas Redis.
+
+### Indicadores de aceptación:
+
+* El sistema continúa operativo sin pérdida de datos.
+* Las transacciones críticas mantienen integridad.
+* Redis y los workers recuperan el procesamiento normal tras la carga.
+* No se presentan errores críticos ni corrupción de datos.
 
 ---
 
@@ -125,23 +167,21 @@ Para asegurar la repetibilidad y consistencia tanto de las pruebas de sistema au
 *   **Frontend SPA Stack:** Node.js (v18+), Yarn (1.22+) y Vite para compilar los recursos estáticos de Vue 3, Frappe UI y TailwindCSS.
 *   **Generación de Documentos:** Librería `cairocffi` con soporte nativo para Cairo, configurada correctamente en el sistema operativo del servidor headless para la generación del formato PDF de `LMS Certificate`.
 
-### Navegadores y Resoluciones de Pantalla
-Las especificaciones de Cypress y las pruebas manuales de aceptación se ejecutan en los siguientes navegadores:
-*   *Chrome:* Versión 110 o superior (ejecución de scripts Cypress y UAT manual).
-*   *Firefox:* Versión 105 o superior (pruebas de compatibilidad del motor de video Plyr y TailwindCSS).
-*   *Electron:* Versión integrada por defecto en el cliente local de Cypress para la ejecución Headless ágil en entornos CI.
-*   *Resoluciones Desktop:* Pantalla estándar a 1280x720 px (resolución de diseño por defecto de Cypress) y 1920x1080 px para validación de alta resolución de dashboards de instructores.
-*   *Resoluciones Mobile:* Simulación de vistas responsivas en Chrome DevTools y Cypress viewport configurado a 375x667 px (dispositivos medianos) y 390x844 px para verificar la legibilidad de lecciones en Markdown y la visualización de la barra de navegación lateral colapsable.
+### Parámetros para Pruebas de Rendimiento y Estrés
 
-### Parámetros Clave de Cypress (`cypress.config.js`)
-*   `projectId`: `"vandxn"`
-*   `adminPassword`: `"admin"` (contraseña por defecto del usuario Administrador en el bench de pruebas local).
-*   `testUser`: `"frappe@example.com"` (usuario de pruebas estándar con rol `LMS Student` y membresías base activas).
-*   `baseUrl`: `"http://pertest:8000"` (dirección IP o nombre de host del sitio de pruebas local montado en el bench de desarrollo).
-*   `defaultCommandTimeout`: `20000` ms (timeout aumentado para dar soporte a la latencia de inicialización del bench en la base de datos).
-*   `pageLoadTimeout`: `15000` ms (tiempo límite para la carga completa de recursos pesados de la SPA y librerías externas).
-*   `video`: `true` (generación automática de grabaciones MP4 de los flujos ejecutados para adjuntar como evidencia en caso de fallos).
-*   `videoUploadOnPasses`: `false` (optimización de almacenamiento para evitar guardar videos de ejecuciones exitosas).
+* Número de usuarios concurrentes:
+  * Operación normal: 20–50 usuarios.
+  * Estrés: 100–300 usuarios.
+* Duración de pruebas:
+  * Rendimiento: 10–30 minutos.
+  * Estrés: 5–15 minutos.
+* Métricas monitoreadas:
+  * Uso de CPU.
+  * Uso de memoria.
+  * Consumo de Redis.
+  * Número de conexiones a la base de datos.
+  * Tiempo de respuesta de APIs.
+  * Cantidad de tareas pendientes en RQ.
 
 ### Datos Semilla (Seed Data) y Cuentas de Prueba
 Para iniciar los ciclos de pruebas se requiere la inyección de los siguientes datos semilla en el sitio local de bench:
@@ -175,10 +215,11 @@ El framework Frappe utiliza el sistema de Roles y Permisos en cascada. Las prueb
 ### 8.1. Criterios de Entrada
 *   Las pruebas unitarias del backend (Python) y del frontend (Vitest) deben estar ejecutadas al 100% con un porcentaje de aprobación de éxito del 100%.
 *   El sitio de pruebas en Frappe debe estar inicializado con los fixtures y datos de prueba base (`test_helpers.py` y semillas de base de datos cargadas).
-*   Las variables de configuración de Cypress (como `testUser` y `adminPassword` en `cypress.config.js`) deben estar correctamente configuradas para el entorno objetivo.
+*   Las herramientas de monitoreo y recopilación de métricas del servidor deben encontrarse operativas antes del inicio de las pruebas de rendimiento y estrés.
 
 ### 8.2. Criterios de Salida
-*   El 100% de las pruebas automatizadas de Cypress en `cypress/e2e/` deben culminar con estado "Passed".
+*   Los indicadores de rendimiento definidos deben encontrarse dentro de los umbrales aceptables.
+*   El sistema debe mantener estabilidad operativa durante las pruebas de estrés sin pérdida de datos ni fallos críticos.
 *   Todos los flujos de aceptación críticos descritos en este documento deben haber sido ejecutados exitosamente, registrando el comportamiento esperado en la interfaz y en la base de datos.
 *   No deben existir defectos reportados de prioridad "Bloqueante" o "Crítica" sin resolver.
 
