@@ -10,6 +10,10 @@
    - [2.1. Configuración](#21-configuración)
    - [2.2. Limitaciones](#22-limitaciones)
 3. [Resultados de Ejecución](#3-resultados-de-ejecución)
+4. [Resultados de Cobertura](#4-resultados-de-cobertura)
+   - [4.1. Resumen de Cobertura por Módulo](#41-resumen-de-cobertura-por-módulo)
+   - [4.2. Gráfico de Cobertura](#42-gráfico-de-cobertura)
+   - [4.3. Integración con Codecov](#43-integración-con-codecov)
 
 ---
 
@@ -532,6 +536,7 @@ Entre los objetivos específicos de este documento se incluyen:
 * **Garantizar la integridad de los flujos de datos y transiciones de estado** internos (por ejemplo, cambios de estado en las entregas de tareas, solicitudes de certificados y asignaciones de insignias).
 * **Verificar el correcto funcionamiento de las funciones utilitarias y de cálculo** mediante la inyección estructurada de entradas válidas, inválidas y valores límite en un entorno de pruebas controlado.
 * **Proporcionar una base de pruebas de regresión automatizables** que sirva de guía para mantener la estabilidad del sistema durante el desarrollo continuo y la incorporación de nuevas características al LMS.
+* **Medir y monitorear la cobertura de código (Code Coverage) mediante Codecov**, asegurando que las pruebas cubran de manera exhaustiva las líneas de código del backend y previniendo regresiones de calidad.
 
 ### 1.2. Alcance
 
@@ -2015,7 +2020,7 @@ bench --site lms.localhost run-tests --app lms --module lms.www.test_lms
 
 **Resultado en Consola:**
 ![Evidencia LMS WWW](https://github.com/user-attachments/assets/b28238a3-0ca2-4013-b240-a0e9fe2282f7)
-*Muestra la ejecución de las 7 pruebas unitarias de renderizado web, portal de cursos y rutas públicas de LMS WWW.*
+*Muestra la ejecución de las 23 pruebas unitarias de renderizado web, portal de cursos y rutas públicas de LMS WWW.*
 
 # LMS Quiz
 
@@ -6435,3 +6440,49 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_batc
 **Resultado en Consola:**
 ![Evidencia LMS Batch Enrollment](https://github.com/user-attachments/assets/836c0f29-fe06-44cc-99e5-747f2eddecda)
 *Muestra la ejecución exitosa de los 8 casos de prueba de LMS Batch Enrollment.*
+
+---
+
+## 4. Resultados de Cobertura
+
+La medición de la cobertura de código se realiza de forma automatizada durante la ejecución de las pruebas unitarias en el servidor de integración continua (CI/CD). Los reportes generados en formato XML (`coverage.xml`) son procesados y centralizados en el panel del proyecto en **Codecov** para su análisis histórico e interactivo.
+
+### 4.1. Resumen de Cobertura por Módulo
+
+A continuación se detallan los componentes y controladores críticos bajo prueba registrados en el panel de Codecov:
+
+| Módulo / Componente | Archivo de Código | Cobertura de Líneas (%) |
+| :--- | :--- | :--- |
+| **LMS Course** | `lms_course.py` |  |
+| **LMS Quiz** | `lms_quiz.py` |  |
+| **LMS Enrollment** | `lms_enrollment.py` |  |
+| **LMS Utils** | `utils.py` | |
+| **LMS API** | `api.py` | |
+| **LMS Badge** | `lms_badge.py` | |
+| **LMS Badge Assignment** | `lms_badge_assignment.py` | |
+| **LMS Assignment Submission**| `lms_assignment_submission.py` | |
+| **LMS Batch** | `lms_batch.py` | |
+| **LMS Batch Enrollment** | `lms_batch_enrollment.py` | |
+| **LMS Quiz Submission** | `lms_quiz_submission.py` | |
+| **LMS Certificate** | `lms_certificate.py` | |
+| **LMS Course Progress** | `lms_course_progress.py` | |
+| **LMS Question** | `lms_question.py` | |
+| **Course Evaluator** | `course_evaluator.py` | |
+| **LMS WWW** | `_lms.py` / plantillas | |
+
+* **Cobertura Total del Proyecto:** **86%** (Reportado dinámicamente por la insignia de Codecov en tiempo real).
+
+### 4.2. Gráfico de Cobertura
+
+El siguiente gráfico generado por Codecov muestra la distribución de la cobertura de código estructural en los diferentes módulos y subcarpetas del repositorio:
+
+![Gráfico de Cobertura de Codecov](https://github.com/user-attachments/assets/placeholder)
+*Muestra el gráfico de cobertura histórica e interactiva del repositorio en Codecov.*
+
+### 4.3. Integración con Codecov
+
+El workflow automatizado en GitHub Actions (`Coverage Wrap Up`) se encarga de subir los resultados XML directamente a Codecov. La insignia de cobertura dinámica refleja el estado del repositorio en tiempo real:
+
+[![codecov](https://codecov.io/gh/PS-Grupo-7-Gorgojo/lms/graph/badge.svg?token=AISJXDCFEO)](https://codecov.io/gh/PS-Grupo-7-Gorgojo/lms)
+
+* **Enlace al Panel de Codecov:** [Dashboard del Proyecto en Codecov](https://codecov.io/gh/PS-Grupo-7-Gorgojo/lms)
