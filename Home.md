@@ -19,7 +19,7 @@ Para evaluar objetivamente nuestro LMS, basamos nuestros criterios en el modelo 
 
 ---
 
-## Equipo y Roles (Roles y Responsabilidades)
+## Equipo y Roles
 
 Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las responsabilidades de QA. Cada rol es fundamental para cubrir desde la arquitectura inicial hasta la validación manual de cada iteración.
 
@@ -32,21 +32,40 @@ Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las r
 
 ---
 
-## Índice de Documentación (Navegación)
+## Índice de Documentación
 
-Explora las siguientes secciones de nuestro proyecto, enfocado exclusivamente en el planeamiento, configuración y diseño de las pruebas unitarias del framework:
-
+### HITO 1
 1. **[Plan de Pruebas Unitarias](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-Unitarias)**
    *Definición del alcance, la estrategia, los objetos de prueba y los criterios de cobertura estructural específicos para los componentes del LMS.*
-2. **[Entorno y Herramientas](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Entorno-y-Herramientas)**
-   *Guía de configuración del entorno local de Frappe y especificación de los frameworks utilizados para la ejecución de pruebas unitarias.*
-3. **[Módulos del proyecto](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Módulos-del-proyecto)**
-   *Documentación de los módulos hallados en la aplicacion.*
-4. **[Automatización de Pruebas Unitarias con GitHub Actions](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Automatizaci%C3%B3n-de-Pruebas-Unitarias-con-GitHub-Actions)**
-   *Configuración del workflow de integración continua, ejecución de pruebas de servidor y reportes de cobertura en Codecov.*
-5. **[Estrategia de Ramificación y Pull Requests](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Estrategia-de-Ramificaci%C3%B3n-y-Pull-Requests)**
-   *Nomenclatura oficial de ramas, proceso de integración, reglas de Peer Review y criterios de aprobación para Pull Requests.*
-6. **[Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)**
-   *Detalles del despliegue en Google Cloud Platform, Docker y el flujo unificado del pipeline de CI/CD.*
-7. **[Documento de Despliegue](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Documento-de-Despliegue)**
-   *Configuración del entorno en localhost con Docker y el despliegue en producción en Google Cloud Platform.*
+2. **[Módulos del proyecto](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/M%C3%B3dulos-del-proyecto)**
+   *Documentación y descripción de los módulos funcionales identificados en la aplicación seleccionada.*
+3. **[Documento Requisitos de Software](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Documento-Requisitos-de-Software)**
+   *Especificación de los requisitos funcionales y no funcionales que definen el comportamiento de la plataforma.*
+
+### HITO 2
+4. **[Informe de pruebas unitarias](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-pruebas-unitarias)**
+   *Resultados detallados de la ejecución de las pruebas unitarias y porcentaje de cobertura de código alcanzado.*
+5. **[Plan de Pruebas de Integración](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-de-Integraci%C3%B3n)**
+   *Estrategia y diseño de las pruebas orientadas a verificar la correcta interacción entre los diferentes módulos del sistema.*
+6. **[Informe de pruebas de integración](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-pruebas-de-integraci%C3%B3n)**
+   *Resultados y validación del comportamiento del software durante el proceso de combinación de componentes.*
+7. **[Automatización de Pruebas Unitarias con GitHub Actions](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Automatizaci%C3%B3n-de-Pruebas-Unitarias-con-GitHub-Actions)**
+   *Configuración del workflow de integración continua (CI) para la ejecución de pruebas de servidor y reportes automáticos.*
+8. **[Documento de diseño de casos de pruebas](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Documento-de-dise%C3%B1o-de-casos-de-pruebas)**
+   *Estructura, precondiciones y pasos detallados diseñados para la ejecución formal de las pruebas.*
+9. **[Informe de Casos de Prueba Funcionales](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-Casos-de-Prueba-Funcionales)**
+   *Reporte final y estado de las pruebas de caja negra enfocadas en las funciones del negocio.*
+
+### HITO 3
+10. **[Plan de Pruebas de Sistema y Aceptación](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-de-Sistema-y-Aceptaci%C3%B3n)**
+    *Planificación de las pruebas de extremo a extremo (E2E) y los criterios de validación acordados con el usuario final.*
+11. **[Informe de Pruebas de Sistema Y Aceptación – FRAPPE LMS](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-Pruebas-de-Sistema-Y-Aceptaci%C3%B3n-%E2%80%93-FRAPPE-LMS)**
+    *Resultados y conformidad de la validación integral del sistema sobre la plataforma Frappe LMS.*
+12. **[Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)**
+    *Detalles de la arquitectura del pipeline automatizado para la entrega continua y puesta en producción.*
+13. **[Documento de Despliegue](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Documento-de-Despliegue)**
+    *Guía técnica paso a paso para la configuración del entorno en localhost con Docker y producción en Google Cloud Platform.*
+
+### DOCUMENTACIÓN ADICIONAL
+14. **[Estrategia de Ramificación y Pull Requests](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Estrategia-de-Ramificaci%C3%B3n-y-Pull-Requests)**
+    *Nomenclatura oficial de ramas, flujo de trabajo en Git, reglas de Peer Review y criterios obligatorios de aprobación.*

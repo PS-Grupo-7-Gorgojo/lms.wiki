@@ -4881,10 +4881,10 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.test_utils
 ```
 
 **Resultado en Consola:**
-![Evidencia LMS Utils](https://github.com/user-attachments/assets/1178401e-fa01-4f41-a7de-bf0ce30f0b43)
-![Evidencia LMS Utils](https://github.com/user-attachments/assets/6155d1d1-6bb5-4424-86b1-d554ff68ecf8)
-![Evidencia LMS Utils](https://github.com/user-attachments/assets/df2bc8b5-2cb0-4fb6-8096-cb3c3e22e48a)
-![Evidencia LMS Utils](https://github.com/user-attachments/assets/dea1114e-2527-4b7e-ae22-5a451b01625f)
+![Evidencia LMS Utils](https://github.com/user-attachments/assets/2aab1a7c-3e16-4756-b1e8-1b1510eea211)
+![Evidencia LMS Utils](https://github.com/user-attachments/assets/ba85a401-c4fb-4b36-8c38-0a7534e7c5f8)
+![Evidencia LMS Utils](https://github.com/user-attachments/assets/af865834-a3a4-41a4-9782-5ddfb3a6f129)
+![Evidencia LMS Utils](https://github.com/user-attachments/assets/24259ec8-db31-4d15-81e2-d581b343f237)
 *Muestra la ejecución exitosa de los 225 casos de prueba para funciones de utilidad, helpers y lógica interna en LMS Utils.*
 
 # LMS API
