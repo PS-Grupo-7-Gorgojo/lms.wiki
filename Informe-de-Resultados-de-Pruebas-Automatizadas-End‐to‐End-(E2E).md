@@ -3,7 +3,7 @@
 
 ### 1.1. Propósito
 
-Este documento presenta el informe formal de ejecución de las pruebas de sistema y de aceptación (UAT) para el ecosistema unificado de Frappe LMS. El objetivo principal es consolidar los resultados obtenidos en la verificación funcional de extremo a extremo (E2E), garantizando que el cliente SPA construido en Vue 3 y la persistencia transaccional administrada por el backend en Frappe Framework (Python, MariaDB) coexistan correctamente sin errores lógicos ni caídas de servidor.
+Este documento presenta el informe formal de ejecución de las pruebas automatizadas para el ecosistema unificado de Frappe LMS. El objetivo principal es consolidar los resultados obtenidos en la verificación funcional de extremo a extremo (E2E), garantizando que el cliente SPA construido en Vue 3 y la persistencia transaccional administrada por el backend en Frappe Framework (Python, MariaDB) coexistan correctamente sin errores lógicos ni caídas de servidor.
 
 ### 1.2. Alcance
 
@@ -22,7 +22,7 @@ El alcance de este informe se circunscribe estrictamente a la ejecución automat
 - Validaciones directas de pasarelas de pago reales (Razorpay/Stripe) con dinero real en producción.
 
 ### 1.3. Referencias
-- Plan de Pruebas de Sistema y Aceptación: [Documento](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-de-Sistema-y-Aceptaci%C3%B3n)
+- Plan de Pruebas Automatizadas E2E: [Documento Wiki](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-Automatizadas-E2E)
 - Repositorio del Proyecto: [PS-Grupo-7-Gorgojo/lms](https://github.com/PS-Grupo-7-Gorgojo/lms).
 - Pipeline de CI/CD: `.github/workflows/ui-tests.yml`.
 - Rama de ejecución: `feature/e2e-student-flows`.
@@ -121,7 +121,7 @@ https://github.com/user-attachments/assets/b2022514-2c42-417e-ade1-ea550a268673
 
 ---
 
-### 3.1.3. SYS-03 / quiz_submission.cy.js: Validación de acceso a contenidos de evaluación
+### 3.1.3. SYS-03 / course_navigation.cy.js: Validación de acceso a contenidos de evaluación
 
 | Elemento | Detalle |
 |-----------|----------|
