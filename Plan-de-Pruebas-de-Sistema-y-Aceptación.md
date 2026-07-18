@@ -1,7 +1,4 @@
 # Plan de Pruebas de Sistema y Aceptación
-
-Este documento detalla el **Plan de Pruebas de Sistema y Aceptación** para el proyecto **Frappe LMS** (Learning Management System).
-
 ---
 
 ## Índice
@@ -29,7 +26,6 @@ Este documento detalla el **Plan de Pruebas de Sistema y Aceptación** para el p
 * [11. Criterios de Aceptación por Escenario](#11-criterios-de-aceptación-por-escenario)
 * [12. Entregables del Proceso de Pruebas](#12-entregables-del-proceso-de-pruebas)
 * [13. Cronograma y Ejecución](#13-cronograma-y-ejecución)
-* [14. Resultados de Ejecución](#14-resultados-de-ejecución)
 
 ---
 
@@ -335,18 +331,6 @@ Al finalizar los ciclos de pruebas del sistema y aceptación, se deben entregar 
 2.  **Reporte Headless de Cypress:** Archivos de reporte generados de forma automática durante la ejecución en consola (capturas de pantalla de aserciones fallidas).
 3.  **Matriz de Validación de Roles (UAT):** Tabla firmada y validada por los dueños de producto simulando los flujos de estudiante, instructor, tutor y administrador.
 4.  **Informe de Errores e Incidencias (Bug Log):** Registro en el gestor de issues del proyecto que clasifique las fallas de integración encontradas por nivel de severidad y prioridad de atención.
-
----
-
-## 13. Cronograma y Ejecución
-
-| Fase | Duración | Actividad | Resultado |
-|------|----------|-----------|-----------|
-| Setup de CI/CD | Hito 2 | Configuración de `ui-tests.yml`, `pipeline.yml`, `frontend-tests.yml` en GitHub Actions | Pipelines funcionales |
-| Automatización SYS-01, SYS-04 | Hito 2 | Reutilización de specs existentes (`course_creation.cy.js`, `batch_creation.cy.js`) | 2 specs heredados |
-| Automatización SYS-02, SYS-03, SYS-05 | Hito 3 | Desarrollo de 3 nuevos specs Cypress para flujos de estudiante | 3 specs nuevos |
-| Ejecución CI | Hito 3 | Ejecución de 5 specs en GitHub Actions vía `workflow_dispatch` | 5/5 specs en verde |
-| Documentación | Hito 3 | Actualización del plan de pruebas e informe de resultados | Este documento |
 
 ---
 
