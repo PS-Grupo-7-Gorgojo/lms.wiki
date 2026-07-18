@@ -14,7 +14,7 @@
 
 ### 1.1. Propósito
 
-El presente informe tiene como objetivo documentar la ejecución y dejar constancia de los resultados obtenidos, los defectos identificados y el grado de cumplimiento de los requisitos evaluados en las pruebas funcionales realizadas sobre la plataforma **Frappe Learning (LMS)**. El propósito fundamental de este documento es definir y estructurar el diseño de casos de prueba funcionales para asegurar la calidad del sistema mediante la aplicación sistemática de técnicas de prueba de caja negra, proporcionando información útil para la validación de la calidad del producto. Se busca validar que las funcionalidades críticas del ecosistema —tales como la gestión de cursos, lecciones interactivas, ejercicios de programación, evaluaciones y la emisión de certificados— operen correctamente y conforme a los requerimientos establecidos desde la perspectiva de sus usuarios finales (estudiantes, instructores y administradores).
+El presente informe tiene como objetivo documentar la ejecución y dejar constancia de los resultados obtenidos, los defectos identificados y el grado de cumplimiento de los requisitos evaluados en las pruebas funcionales realizadas sobre la plataforma **Frappe Learning (LMS)**. El propósito fundamental de este documento es definir y estructurar el diseño de casos de prueba funcionales para asegurar la calidad del sistema mediante la aplicación sistemática de técnicas de prueba de caja negra, proporcionando información útil para la validación de la calidad del producto.
 
 Entre los objetivos específicos de este documento se incluyen:
 
@@ -24,15 +24,13 @@ Entre los objetivos específicos de este documento se incluyen:
 * **Proporcionar una guía de referencia estandarizada** para la ejecución, el reporte de defectos, el seguimiento y la mejora continua del proceso de control de calidad dentro de nuestro flujo de trabajo ágil.
 
 ### 1.2. Alcance
-
-El alcance de este documento se limita estrictamente al diseño, estructuración y registro de resultados de los casos de prueba para la plataforma Frappe Learning, evaluando el sistema de manera externa desde la perspectiva del usuario final (instructores y estudiantes). Las pruebas se aplicarán directamente sobre los requerimientos funcionales críticos identificados y descritos en las secciones de este documento (tales como la gestión de contenido interactivo, ejercicios de programación, cálculo de progreso y emisión de certificados).
+El alcance de este documento se limita estrictamente al diseño, estructuración y registro de resultados de los casos de prueba para la plataforma Frappe Learning, evaluando el sistema de manera externa desde la perspectiva del usuario final. Las pruebas se aplicarán directamente sobre los requerimientos funcionales críticos identificados y descritos en las secciones de este documento (tales como la gestión de contenido interactivo, ejercicios de programación, cálculo de progreso y emisión de certificados).
 
 Para el diseño de estos casos, se utilizarán exclusivamente técnicas de prueba de caja negra, abarcando únicamente los siguientes cuatro métodos formales:
 
 1. Partición de Equivalencia (PE)
 2. Análisis de Valores Límite (AVL)
 3. Tablas de Decisión
-4. Transiciones de Estado
 
 **Fuera de alcance:** Quedan excluidas de este documento y de esta fase de evaluación las pruebas de caja blanca (análisis lógico o estructural del código fuente), las pruebas no funcionales (como pruebas de rendimiento, carga, estrés o seguridad profunda) y las validaciones internas a nivel de base de datos que no tengan un reflejo directo en la interfaz y funcionalidad del usuario final.
 
@@ -49,7 +47,6 @@ El diseño de pruebas funcionales del sistema Frappe Learning LMS se fundamenta 
 ## 2. Entorno de Pruebas
 
 ### 2.1. Configuración
-
 Para asegurar que la plataforma Frappe Learning LMS funcione correctamente y sin errores antes de ser utilizada en producción, se estableció un entorno de pruebas específico. Este entorno simula el uso real del sistema de manera controlada y segura, ejecutándose localmente en una computadora personal. Esto permite realizar pruebas detalladas sin interferir con datos reales o afectar la experiencia de usuarios activos.
 
 **Configuración de la Arquitectura del Entorno:**
@@ -60,24 +57,17 @@ Las pruebas se llevaron a cabo en una instalación local clonada del proyecto y 
 3. **Contenedor Frappe LMS:** Servidor de aplicaciones principal encargado de ejecutar la lógica de negocio y renderizar la interfaz de usuario de Frappe Learning.
 
 **Navegadores Utilizados:**
-
-* **Google Chrome:** Utilizado como el navegador principal de pruebas por su alto rendimiento y uso generalizado en el mercado.
 * **Brave:** Elegido por su arquitectura basada en Chromium y su enfoque estricto en la privacidad y bloqueo automático de scripts, ideal para evaluar la compatibilidad de funciones multimedia e interactivas bajo restricciones de contenido.
-* **Opera GX:** Utilizado para verificar el comportamiento, adaptabilidad y rendimiento visual de la interfaz del LMS en navegadores modernos con características visuales personalizadas.
 
 **Sistemas Operativos Utilizados:**
-Las pruebas se distribuyeron en dos entornos de sistemas operativos Windows para validar la consistencia en el renderizado y estabilidad del software:
-
-* **Windows 11 Home Single Language:** Utilizado en computadoras de uso doméstico estándar.
-* **Windows 10 Pro:** Empleado para simular estaciones corporativas y laboratorios educativos.
+Las pruebas se distribuyeron en un entorno de sistema operativo Windows para validar la consistencia en el renderizado y estabilidad del software:
+* **Windows 11:** Utilizado en computadoras de uso doméstico estándar.
 
 **Herramientas de Registro de Pruebas Manuales:**
-
 * Interfaz nativa de la Plataforma **Frappe Learning LMS** (Visualización del objeto de prueba).
 * **GitHub Wiki: ** Herramienta compartida para el seguimiento, registro transaccional de los estados (Pass/Fail) y catalogación de los casos ejecutados.
 
 ### 2.2. Limitaciones
-
 * **Acceso a servicios externos acotado:** El acceso y validación de servicios de terceros (como el despacho real de correos de notificación, webhooks vivos de pasarelas de pago o flujos de autenticación OAuth de Google) se encuentran estrictamente limitados a las respuestas visualmente observables en la interfaz gráfica del usuario de Frappe.
 * **Aislamiento de Infraestructura:** Las evaluaciones se limitan a la capa lógica funcional de la aplicación dentro de los contenedores Docker locales, por lo tanto, no incluyen métricas ni validaciones sobre la escalabilidad o el rendimiento de servidores Cloud externos.
 * **Ausencia de intervención en código:** Las actividades de corrección de errores (bug fixing) quedan fuera del alcance del equipo de aseguramiento de la calidad; el personal de pruebas no alterará ni modificará directamente el código fuente del repositorio open source.
