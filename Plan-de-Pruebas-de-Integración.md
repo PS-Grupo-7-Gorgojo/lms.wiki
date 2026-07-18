@@ -244,7 +244,7 @@ El orden está definido por dependencias reales. Por ejemplo: no hay matrícula 
 |:---|:---|:---|:---|:---|:---|:---|
 | INT-023 | P1 | (4) Enrollment + (3) Course | Matricularse a curso ya completado | Estudiante ya completó curso al 100% (progreso cerrado) | `enroll` nuevamente | **Opción esperada:** Error `already_completed` o permitir "repetición" pero resetear progreso. Validar cuál implementa LMS. |
 | INT-024 | P2 | (9) Payment + (3) Course + (6) Batch | Webhook de pago llega dos veces (idempotencia) | Pago único completado | Mismo `payment_id` procesado dos veces | Solo un `LMS Payment` creado. Segundo webhook retorna `200 OK` sin cambios. |
-| INT-027 | P1 | (5) Programming Exercise + (5) Test Cases | Ejecutar código con tiempo de ejecución infinito (bucle while True) | Ejercicio con test cases | Código malicioso / bug | Timeout después de N segundos → submission marcada como `Timeout` (no cuelga el scheduler) |
+
 
 ### 7.13 Concurrencia y consistencia
 
@@ -262,21 +262,8 @@ El orden está definido por dependencias reales. Por ejemplo: no hay matrícula 
 
 | ID      | Prioridad | Módulos integrados                                           | Escenario                                                                                          | Precondición   | Entrada                                                                                  | Salida esperada                                                                                                                                     |
 | :------ | :-------- | :----------------------------------------------------------- | :------------------------------------------------------------------------------------------------- | :------------- | :--------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
-| INT-028 | P2        | (3) Course + (4) Enrollment + (11) Badge + (13) MariaDB Index | Cadena completa: crear curso → matricular usuario → completar lección → badge → índice actualizado | Entorno limpio | 1. Crear curso con 1 lección<br>2. Matricular estudiante<br>3. Marcar lección completada | Verificar secuencialmente:<br>- Enrollment activo<br>- Progreso=100%<br>- Badge asignado (si aplica)<br>- Búsqueda encuentra curso por nuevo título |
+| INT-027 | P2        | (3) Course + (4) Enrollment + (11) Badge + (13) MariaDB Index | Cadena completa: crear curso → matricular usuario → completar lección → badge → índice actualizado | Entorno limpio | 1. Crear curso con 1 lección<br>2. Matricular estudiante<br>3. Marcar lección completada | Verificar secuencialmente:<br>- Enrollment activo<br>- Progreso=100%<br>- Badge asignado (si aplica)<br>- Búsqueda encuentra curso por nuevo título |
 
----
 
-## 8. CRONOGRAMA DE HITOS 
-
-| Semana | Día | Hito | Responsable | Entregable |
-|:---|:---|:---|:---|:---|
-| **Semana 1** | Día 1-2 | Setup de entorno + validación de entry criteria | Test Architect | Entorno listo, entry criteria validados |
-| | Día 3-4 | Integración 1-2-3 (Configuración, Usuarios, Cursos) | Test Design | Casos INT-001 a INT-004 ejecutados |
-| | Día 5-6 | Integración 4-5 (Matrículas, Evaluaciones) | Test Analyst | Casos INT-005 a INT-008 ejecutados |
-| | Día 7-8 | Integración 6-7-8 (Batches, Clases Vivo, Certificaciones) | Test Design | Casos INT-009 a INT-010 ejecutados |
-| **Semana 2** | Día 9-10 | Integración 9-10 (Pagos, Programas) | Test Analyst | Casos INT-011 a INT-012 ejecutados |
-| | Día 11-12 | Integración 11-12-13 (Badges, Import/Export, Búsqueda) | Test Design | Casos INT-013 a INT-018 ejecutados |
-| | Día 13 | Regresión general + cobertura | Test Architect | Reporte de cobertura (≥75%) |
-| | Día 14 | Cierre, reporte final, aprobaciones | Test Lead | Plan firmado + reporte al Docente |
 
 
