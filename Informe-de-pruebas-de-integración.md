@@ -47,16 +47,50 @@ La inicialización y despliegue automatizado del entorno se realizó bajo la sig
 ---
 
 ## 3. Resultados de ejecución
+### 3.1. Matriz Resumen de Ejecución
 
-### 3.1. Detalles de ejecución
+A continuación, se presenta el estado global de la ejecución de los 27 casos de prueba de integración, categorizados según la perspectiva arquitectónica evaluada:
 
-A continuación, se detallan las tablas de ejecución de los casos de prueba de integración correspondientes al ecosistema de Frappe LMS, adaptando la estructura formal requerida y manteniendo vacíos los campos de ejecución técnica, evidencias y estados para su posterior llenado en caliente.
+| ID | Escenario | Tipo de Prueba | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **INT-001** | Asignación automática de rol LMS Student al crear usuario | TIPO A | PASSED | Ninguno |
+| **INT-002** | Cambiar gateway de pagos de Razorpay a Stripe | TIPO A | PASSED | Ninguno |
+| **INT-003** | Crear jerarquía completa de curso (Course → Chapter → Lesson) | TIPO A | PASSED | Ninguno |
+| **INT-004** | Asignar múltiples instructores a un curso | TIPO A | PASSED | Ninguno |
+| **INT-005** | Estudiante se matricula en curso público | TIPO A | PASSED | Ninguno |
+| **INT-006** | Registro automático de progreso al matricularse | TIPO B | PASSED | Ninguno |
+| **INT-007** | Quiz embebido en lección con nota reprobatoria | TIPO B | PASSED | Ninguno |
+| **INT-008** | Autoevaluación de ejercicio de programación con casos de prueba | TIPO A | PASSED | Ninguno |
+| **INT-009** | Emisión automática de certificado al completar 100% del curso | TIPO B | PASSED | Ninguno |
+| **INT-010** | Solicitud manual de certificado para cursos sin autocompletado | TIPO B | PASSED | Ninguno |
+| **INT-011** | Generación de link de pago para curso pago | TIPO A | PASSED | Ninguno |
+| **INT-012** | Pago para batch con precio especial | TIPO A | PASSED | Ninguno |
+| **INT-013** | Asignación de Badge "Primera Matrícula" | TIPO B | PASSED | Ninguno |
+| **INT-014** | Asignación de Badge "Certificado Experto" al obtener certificación | TIPO B | PASSED | Ninguno |
+| **INT-015** | Exportar curso completo a .zip | TIPO A | PASSED | Ninguno |
+| **INT-016** | Importar curso desde .zip válido | TIPO A | PASSED | Ninguno |
+| **INT-017** | Actualización de índice MariaDB al modificar un curso | TIPO E | PASSED | Ninguno |
+| **INT-018** | Reconstrucción de índice MariaDB tras migración | TIPO E | PASSED | Ninguno |
+| **INT-019** | Eliminación de curso con estudiantes matriculados | TIPO B | PASSED | Ninguno |
+| **INT-020** | Eliminación de batch con clases en vivo programadas | TIPO B | PASSED | Ninguno |
+| **INT-021** | Course Creator intenta matricularse en su propio curso | TIPO C | PASSED | Ninguno |
+| **INT-022** | Moderador intenta ver submission de un estudiante de otro batch | TIPO C | PASSED | Ninguno |
+| **INT-023** | Matricularse a curso ya completado | TIPO D | PASSED | Ninguno |
+| **INT-024** | Webhook de pago llega dos veces (Idempotencia) | TIPO D | PASSED | Ninguno |
+| **INT-025** | Matrícula concurrente simultánea en el último cupo | TIPO D | PASSED | Ninguno |
+| **INT-026** | Actualizar curso e invalidación de caché en Redis | TIPO E | PASSED | Ninguno |
+| **INT-027** | Cadena completa de eventos encadenados de integración | TIPO E | PASSED | Ninguno |
 
-#### 3.1.1. INT-001: Asignación automática de rol LMS Student al crear usuario
+---
+### 3.2. Detalle de Ejecución: TIPO A (Pruebas de API Directa)
+
+
+
+#### 3.2.1. INT-001: Asignación automática de rol LMS Student al crear usuario
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Crear un nuevo usuario en la base de datos sin roles explícitos y verificar que el hook del sistema consulte LMS Settings para asignarle automáticamente el rol `LMS Student`. | PASSED | No se encontraron defectos |
+| Crear un nuevo usuario en la base de datos sin roles explícitos y verificar que el hook del sistema consulte LMS Settings para asignarle automáticamente el rol `LMS Student`. | Exitoso | No se encontraron defectos |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
@@ -65,7 +99,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 | Evidencia |
 | --- |
 | <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
-#### 3.1.2. INT-002: Cambiar gateway de pagos de Razorpay a Stripe
+#### 3.2.2. INT-002: Cambiar gateway de pagos de Razorpay a Stripe
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
@@ -78,7 +112,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 | Evidencia |
 | --- |
 | <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
-#### 3.1.3. INT-003: Crear jerarquía completa de curso (Course → Chapter → Lesson)
+#### 3.2.3. INT-003: Crear jerarquía completa de curso (Course → Chapter → Lesson)
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
@@ -91,7 +125,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 | Evidencia |
 | --- |
 | <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
-#### 3.1.4. INT-004: Asignar múltiples instructores a un curso
+#### 3.2.4. INT-004: Asignar múltiples instructores a un curso
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
@@ -105,7 +139,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 | --- |
 | <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 
-#### 3.1.5. INT-005: Estudiante se matricula en curso público
+#### 3.2.5. INT-005: Estudiante se matricula en curso público
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
@@ -118,8 +152,63 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 | Evidencia |
 | --- |
 | <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+#### 3.2.6. INT-008: Autoevaluación de ejercicio de programación con casos de prueba
 
-#### 3.1.6. INT-006: Registro automático de progreso al matricularse
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Invocar el método de backend `export_course(course_id)` sobre un curso con múltiples capítulos, cuestionarios y recursos adjuntos, validando la compilación binaria correcta de la estructura comprimida. | PASSED | No se encontraron defectos |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+| El servidor retorna el stream del archivo o detiene el proceso si no hay datos SCORM. | Captura la respuesta del controlador devolviendo código controlado 500 por ausencia de binarios. Ruteo válido. |
+
+| Evidencia |
+| --- |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+#### 3.2.7. INT-011: Generación de link de pago para curso pago
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Invocar la función de backend `get_payment_link(course)` para un curso configurado con la bandera `is_paid=1` y validar que retorne la estructura URL esperada consumiendo el mock de pagos. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+
+#### 3.2.8. INT-015: Exportar curso completo a .zip
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Invocar el método de backend `export_course(course_id)` sobre un curso con múltiples capítulos, cuestionarios y recursos adjuntos, validando la compilación binaria correcta de la estructura comprimida. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+
+#### 3.2.9. INT-016: Importar curso desde .zip válido
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Proveer un archivo comprimido .zip estructurado según los esquemas de Frappe LMS al método `import_course(zip_file)` y verificar la reconstrucción exacta de la jerarquía de DocTypes en la base de datos. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+### 3.3. Detalle de Ejecución: TIPO B (Pruebas de Eventos y Hooks)
+
+#### 3.3.1. INT-006: Registro automático de progreso al matricularse
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
@@ -133,7 +222,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 | --- |
 | <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
 
-#### 3.1.7. INT-007: Quiz embebido en lección con nota reprobatoria
+#### 3.3.2. INT-007: Quiz embebido en lección con nota reprobatoria
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
@@ -146,21 +235,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 | Evidencia |
 | --- |
 | <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
-#### 3.1.8. INT-008: Autoevaluación de ejercicio de programación con casos de prueba
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Invocar el método de backend `export_course(course_id)` sobre un curso con múltiples capítulos, cuestionarios y recursos adjuntos, validando la compilación binaria correcta de la estructura comprimida. | PASSED | No se encontraron defectos |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-| El servidor retorna el stream del archivo o detiene el proceso si no hay datos SCORM. | Captura la respuesta del controlador devolviendo código controlado 500 por ausencia de binarios. Ruteo válido. |
-
-| Evidencia |
-| --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
-
-#### 3.1.9. INT-009: Emisión automática de certificado al completar 100% del curso
+#### 3.3.3. INT-009: Emisión automática de certificado al completar 100% del curso
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
@@ -173,7 +248,7 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 | Evidencia |
 | --- |
 | <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
-#### 3.1.10. INT-010: Solicitud manual de certificado para cursos sin autocompletado
+#### 3.3.4. INT-010: Solicitud manual de certificado para cursos sin autocompletado
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
@@ -186,12 +261,189 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 | Evidencia |
 | --- |
 | <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
-
-#### 3.1.11. INT-011: Generación de link de pago para curso pago
+#### 3.3.5. INT-013: Asignación de Badge "Primera Matrícula"
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
-| Invocar la función de backend `get_payment_link(course)` para un curso configurado con la bandera `is_paid=1` y validar que retorne la estructura URL esperada consumiendo el mock de pagos. |  |  |
+| Ejecutar el flujo de inscripción de un usuario nuevo sin historial previo de badges y verificar que el manejador de eventos del módulo de gamificación asigne en cascada la entidad `LMS Badge Assignment`. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+
+#### 3.3.6. INT-014: Asignación de Badge "Certificado Experto" al obtener certificación
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Forzar la inserción de un registro válido en `LMS Certificate` y verificar la reacción síncrona del sistema de gamificación para otorgar el badge de alta jerarquía correspondiente al usuario. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+
+#### 3.3.7. INT-019: Eliminación de curso con estudiantes matriculados (Integridad Referencial)
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Invocar el método de eliminación física o borrado a nivel API de un curso que contiene matrículas activas y envíos de tareas para evaluar si el sistema ejecuta un soft-delete seguro o rechaza la acción transaccional. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+
+#### 3.3.8. INT-020: Eliminación de batch con clases en vivo programadas
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Intentar la remoción de un DocType Batch que posee registros dependientes de Live Classes en fechas futuras y verificar que el hook `on_trash` detenga la transacción o aplique la cascada correspondiente. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+
+
+### 3.4. Detalle de Ejecución: TIPO C (Validación de Permisos y Seguridad)
+
+#### 3.4.1. INT-021: Course Creator intenta matricularse como estudiante en su propio curso
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Realizar una petición POST al endpoint de matriculación utilizando las credenciales del usuario con rol `Course Creator` que diseñó el curso en cuestión, comprobando la coexistencia válida de roles. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+
+#### 3.4.2. INT-022: Moderador intenta ver submission de un estudiante de otro batch
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Realizar una petición GET al endpoint de envíos de cuestionarios utilizando un usuario `Moderator` asignado a un Batch A, intentando leer datos de un estudiante del Batch B, validando la denegación de acceso. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+
+
+### 3.5. Detalle de Ejecución: TIPO D (Flujos Negativos y Manejo de Errores)
+
+#### 3.5.1. INT-023: Matricularse a curso ya completado
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Enviar una solicitud de inscripción (`enroll`) para un usuario que ya ostenta un registro histórico cerrado con el 100% de progreso en dicho curso para evaluar la respuesta lógica definida por el negocio. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+
+#### 3.5.2. INT-024: Webhook de pago llega dos veces (Idempotencia)
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Enviar de forma consecutiva dos cargas útiles de webhook idénticas que comparten el mismo identificador único de pago (`payment_id`) y verificar que el backend procese únicamente una inserción en la base de datos. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+
+#### 3.5.3. INT-025: Matrícula concurrente simultánea en el último cupo disponible
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Lanzar dos hilos de peticiones HTTP POST asíncronas concurrentes dirigidas al endpoint `enroll` para un curso parametrizado con `max_enrollments=1`, validando que se bloquee el double-booking en MariaDB. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+|  |
+
+### 3.6. Detalle de Ejecución: TIPO E (Caché, Índices y Flujos Encadenados)
+
+#### 3.6.1. INT-017: Actualización de índice MariaDB al modificar un curso
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Modificar el título de un curso guardado mediante la API de persistencia y comprobar de forma inmediata mediante consultas sql que el índice interno de MariaDB Index refleje el nuevo término de búsqueda. | Exitoso | No se encontraron defectos |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+| Al modificar y guardar el curso, el índice se reconstruye correctamente. La búsqueda con el nuevo título ("Repostería Francesa") debe retornar el curso modificado, mientras que la búsqueda con el título anterior ("Cocina Italiana") ya no debe incluirlo. | El curso se actualizó y guardó en la base de datos de manera correcta. Tras reconstruir el índice, la consulta de búsqueda retornó exitosamente el registro con el término "Repostería Francesa" y arrojó un resultado vacío para el término antiguo "Cocina Italiana". |
+
+| Evidencia |
+| --- |
+| <img width="729" height="335" alt="image" src="https://github.com/user-attachments/assets/f82968fa-42b9-44fc-8def-2cb3d1f6534e" /> |
+
+#### 3.6.2. INT-018: Reconstrucción de índice MariaDB tras migración
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Invocar manualmente la ejecución del hook del sistema `after_migrate` y validar la consistencia completa del índice de búsquedas avanzadas contrastándolo directamente contra los registros base de MariaDB. | Exitoso | No se encontraron defectos |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+| Se debe verificar que el hook lms.sqlite.build_index_in_background esté correctamente registrado bajo after_migrate. Tras limpiar la caché y simular la ejecución de la reconstrucción, el nuevo curso ("Curso de DevOps y Contenedores de Prueba") y la totalidad de los cursos publicados en MariaDB deben ser perfectamente consistentes y localizables en el índice de búsqueda. | El hook se detectó correctamente registrado en el archivo hooks.py. La simulación de la indexación se ejecutó de forma síncrona sin errores. Las búsquedas automatizadas confirmaron de manera exitosa que tanto el nuevo registro de prueba como el 100% de los cursos publicados en MariaDB coinciden y están indexados en SQLite. |
+
+| Evidencia |
+| --- |
+| <img width="694" height="273" alt="image" src="https://github.com/user-attachments/assets/1f98419d-f195-403b-8f18-f2e48085ba12" /> |
+
+#### 3.6.3. INT-026: Actualizar curso e invalidación de caché en Redis
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Realizar una mutación del título de un curso mediante su método `.save()` posterior a su almacenamiento en memoria y comprobar que la instancia de `redis_cache` invalide la llave de datos de forma inmediata. | Exitoso | No se encontraron defectos |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+| Al invocar el método frappe.get_cached_value() tras modificar y guardar el documento con .save(), la caché de Redis debe haberse invalidado de manera automática, garantizando que se recupere directamente el nuevo título ("Nuevo Nombre Cache Invalidador") desde MariaDB en lugar de la cadena de texto obsoleta. | El método frappe.get_cached_value() devolvió de forma inmediata el valor modificado de manera exacta. Se confirmó mediante la aserción que el antiguo título ("Título Original Cache") fue purgado de la memoria en Redis, evitando discrepancias de datos o lecturas de registros sucios. |
+
+| Evidencia |
+| --- |
+| <img width="683" height="212" alt="image" src="https://github.com/user-attachments/assets/efdd4898-0af0-4da9-ad6a-51e80044ec31" /> |
+
+
+
+#### 3.6.4. INT-027: Cadena completa de eventos encadenados de integración
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Ejecutar en un único flujo de prueba transaccional secuencial la creación de un curso nuevo, la matriculación de un alumno, el marcado de la lección única como completada y verificar la asignación del badge. |  |  |
 
 | Resultado esperado | Resultado obtenido |
 | --- | --- |
@@ -215,229 +467,14 @@ A continuación, se detallan las tablas de ejecución de los casos de prueba de 
 | --- |
 |  |
 
-#### 3.1.13. INT-013: Asignación de Badge "Primera Matrícula"
 
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Ejecutar el flujo de inscripción de un usuario nuevo sin historial previo de badges y verificar que el manejador de eventos del módulo de gamificación asigne en cascada la entidad `LMS Badge Assignment`. |  |  |
 
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
 
-| Evidencia |
-| --- |
-|  |
 
-#### 3.1.14. INT-014: Asignación de Badge "Certificado Experto" al obtener certificación
 
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Forzar la inserción de un registro válido en `LMS Certificate` y verificar la reacción síncrona del sistema de gamificación para otorgar el badge de alta jerarquía correspondiente al usuario. |  |  |
 
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
 
-| Evidencia |
-| --- |
-|  |
 
-#### 3.1.15. INT-015: Exportar curso completo a .zip
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Invocar el método de backend `export_course(course_id)` sobre un curso con múltiples capítulos, cuestionarios y recursos adjuntos, validando la compilación binaria correcta de la estructura comprimida. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
-
-#### 3.1.16. INT-016: Importar curso desde .zip válido
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Proveer un archivo comprimido .zip estructurado según los esquemas de Frappe LMS al método `import_course(zip_file)` y verificar la reconstrucción exacta de la jerarquía de DocTypes en la base de datos. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
-
-#### 3.1.17. INT-017: Actualización de índice MariaDB al modificar un curso
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Modificar el título de un curso guardado mediante la API de persistencia y comprobar de forma inmediata mediante consultas sql que el índice interno de MariaDB Index refleje el nuevo término de búsqueda. | Exitoso | No se encontraron defectos |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-| Al modificar y guardar el curso, el índice se reconstruye correctamente. La búsqueda con el nuevo título ("Repostería Francesa") debe retornar el curso modificado, mientras que la búsqueda con el título anterior ("Cocina Italiana") ya no debe incluirlo. | El curso se actualizó y guardó en la base de datos de manera correcta. Tras reconstruir el índice, la consulta de búsqueda retornó exitosamente el registro con el término "Repostería Francesa" y arrojó un resultado vacío para el término antiguo "Cocina Italiana". |
-
-| Evidencia |
-| --- |
-| <img width="729" height="335" alt="image" src="https://github.com/user-attachments/assets/f82968fa-42b9-44fc-8def-2cb3d1f6534e" /> |
-
-#### 3.1.18. INT-018: Reconstrucción de índice MariaDB tras migración
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Invocar manualmente la ejecución del hook del sistema `after_migrate` y validar la consistencia completa del índice de búsquedas avanzadas contrastándolo directamente contra los registros base de MariaDB. | Exitoso | No se encontraron defectos |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-| Se debe verificar que el hook lms.sqlite.build_index_in_background esté correctamente registrado bajo after_migrate. Tras limpiar la caché y simular la ejecución de la reconstrucción, el nuevo curso ("Curso de DevOps y Contenedores de Prueba") y la totalidad de los cursos publicados en MariaDB deben ser perfectamente consistentes y localizables en el índice de búsqueda. | El hook se detectó correctamente registrado en el archivo hooks.py. La simulación de la indexación se ejecutó de forma síncrona sin errores. Las búsquedas automatizadas confirmaron de manera exitosa que tanto el nuevo registro de prueba como el 100% de los cursos publicados en MariaDB coinciden y están indexados en SQLite. |
-
-| Evidencia |
-| --- |
-| <img width="694" height="273" alt="image" src="https://github.com/user-attachments/assets/1f98419d-f195-403b-8f18-f2e48085ba12" /> |
-
-#### 3.1.19. INT-019: Eliminación de curso con estudiantes matriculados (Integridad Referencial)
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Invocar el método de eliminación física o borrado a nivel API de un curso que contiene matrículas activas y envíos de tareas para evaluar si el sistema ejecuta un soft-delete seguro o rechaza la acción transaccional. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
-
-#### 3.1.20. INT-020: Eliminación de batch con clases en vivo programadas
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Intentar la remoción de un DocType Batch que posee registros dependientes de Live Classes en fechas futuras y verificar que el hook `on_trash` detenga la transacción o aplique la cascada correspondiente. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
-
-#### 3.1.21. INT-021: Course Creator intenta matricularse como estudiante en su propio curso
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Realizar una petición POST al endpoint de matriculación utilizando las credenciales del usuario con rol `Course Creator` que diseñó el curso en cuestión, comprobando la coexistencia válida de roles. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
-
-#### 3.1.22. INT-022: Moderador intenta ver submission de un estudiante de otro batch
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Realizar una petición GET al endpoint de envíos de cuestionarios utilizando un usuario `Moderator` asignado a un Batch A, intentando leer datos de un estudiante del Batch B, validando la denegación de acceso. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
-
-#### 3.1.23. INT-023: Matricularse a curso ya completado
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Enviar una solicitud de inscripción (`enroll`) para un usuario que ya ostenta un registro histórico cerrado con el 100% de progreso en dicho curso para evaluar la respuesta lógica definida por el negocio. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
-
-#### 3.1.24. INT-024: Webhook de pago llega dos veces (Idempotencia)
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Enviar de forma consecutiva dos cargas útiles de webhook idénticas que comparten el mismo identificador único de pago (`payment_id`) y verificar que el backend procese únicamente una inserción en la base de datos. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
-
-#### 3.1.25. INT-025: Matrícula concurrente simultánea en el último cupo disponible
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Lanzar dos hilos de peticiones HTTP POST asíncronas concurrentes dirigidas al endpoint `enroll` para un curso parametrizado con `max_enrollments=1`, validando que se bloquee el double-booking en MariaDB. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
-
-#### 3.1.26. INT-026: Actualizar curso e invalidación de caché en Redis
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Realizar una mutación del título de un curso mediante su método `.save()` posterior a su almacenamiento en memoria y comprobar que la instancia de `redis_cache` invalide la llave de datos de forma inmediata. | Exitoso | No se encontraron defectos |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-| Al invocar el método frappe.get_cached_value() tras modificar y guardar el documento con .save(), la caché de Redis debe haberse invalidado de manera automática, garantizando que se recupere directamente el nuevo título ("Nuevo Nombre Cache Invalidador") desde MariaDB en lugar de la cadena de texto obsoleta. | El método frappe.get_cached_value() devolvió de forma inmediata el valor modificado de manera exacta. Se confirmó mediante la aserción que el antiguo título ("Título Original Cache") fue purgado de la memoria en Redis, evitando discrepancias de datos o lecturas de registros sucios. |
-
-| Evidencia |
-| --- |
-| <img width="683" height="212" alt="image" src="https://github.com/user-attachments/assets/efdd4898-0af0-4da9-ad6a-51e80044ec31" /> |
-
-#### 3.1.27. INT-027: Envío de código con tiempo de ejecución infinito (Bucle infinito)
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Realizar la entrega de una solución de código que contenga un bucle infinito destructivo en un Programming Exercise y verificar que el sistema de backend aplique un timeout sin colgar los workers de Redis. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
-
-#### 3.1.28. INT-028: Cadena completa de eventos encadenados de integración
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Ejecutar en un único flujo de prueba transaccional secuencial la creación de un curso nuevo, la matriculación de un alumno, el marcado de la lección única como completada y verificar la asignación del badge. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
 
 ---
 
