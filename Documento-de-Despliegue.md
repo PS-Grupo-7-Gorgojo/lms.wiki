@@ -1,4 +1,6 @@
-# Documento de Despliegue de Frappe LMS - Grupo 7 Gorgojo
+# Documento de Despliegue de Frappe LMS
+
+---
 
 # Índice
 * [1. Introducción](#1-introducción)
@@ -9,10 +11,19 @@
     * [2.1. Requisitos Previos](#21-requisitos-previos)
     * [2.2. Descarga y Puesta en Marcha](#22-descarga-y-puesta-en-marcha)
 * [3. Despliegue en la Nube (Google Cloud Platform)](#3-despliegue-en-la-nube-google-cloud-platform)
-    * [3.1. Infraestructura en Producción](#31-infraestructura-en-producción)
-    * [3.2. Gestión de Seguridad (SSL/TLS)](#32-gestión-de-seguridad-ssl-tls)
-    * [3.3. Persistencia de Datos](#33-persistencia-de-datos)
-    * [3.4. Descripción de los Archivos de Despliegue y Pipeline](#34-descripción-de-los-archivos-de-despliegue-y-pipeline)
+    * [3.1. Especificación de Infraestructura en Producción](#31-especificación-de-infraestructura-en-producción)
+    * [3.2. Guía de Configuración e Instalación del Servidor en GCP](#32-guía-de-configuración-e-instalación-del-servidor-en-gcp)
+        * [3.2.1. Creación del Proyecto e Instancia de VM en GCP](#321-creación-del-proyecto-e-instancia-de-vm-en-gcp)
+        * [3.2.2. Reserva de IP Estática Externa](#322-reserva-de-ip-estática-externa)
+        * [3.2.3. Configuración de Reglas de Firewall en GCP](#323-configuración-de-reglas-de-firewall-en-gcp)
+        * [3.2.4. Conexión SSH e Instalación de Docker](#324-conexión-ssh-e-instalación-de-docker)
+        * [3.2.5. Instalación y Ejecución de Dokploy](#325-instalación-y-ejecución-de-dokploy)
+        * [3.2.6. Acceso Inicial al Panel de Dokploy](#326-acceso-inicial-al-panel-de-dokploy)
+        * [3.2.7. Configuración del Dominio en DuckDNS](#327-configuración-del-dominio-en-duckdns)
+        * [3.2.8. Enlace del Dominio en Dokploy (Apartado Domains)](#328-enlace-del-dominio-en-dokploy-apartado-domains)
+    * [3.3. Gestión de Seguridad (SSL/TLS)](#33-gestión-de-seguridad-ssl-tls)
+    * [3.4. Persistencia de Datos](#34-persistencia-de-datos)
+    * [3.5. Descripción de los Archivos de Despliegue y Pipeline](#35-descripción-de-los-archivos-de-despliegue-y-pipeline)
 
 ---
 
@@ -31,7 +42,10 @@ El propósito de este documento es definir y detallar el procedimiento y los req
 
 El documento cubre:
 *   Configuración y despliegue del entorno local en localhost utilizando Docker.
-*   Descripción de la infraestructura en la nube bajo Google Cloud Platform (GCP) y el orquestador Dokploy.
+*   Aprovisionamiento paso a paso de la infraestructura en la nube en Google Cloud Platform (GCP).
+*   Instalación de Docker y del orquestador de contenedores **Dokploy** en el servidor de producción.
+*   Configuración de reglas de firewall, direcciones IP estáticas y gestión de dominio en DuckDNS.org.
+*   Configuración del apartado **Domains** en Dokploy para el ruteo de puertos y certificados SSL/TLS automáticos.
 *   Enlace técnico a las especificaciones de los archivos de despliegue y del pipeline de CI/CD.
 
 ### 1.3. Referencias
@@ -39,6 +53,9 @@ El documento cubre:
 *   [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)
 *   [Informe de Análisis Estático con SonarQube](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-An%C3%A1lisis-Est%C3%A1tico-con-SonarQube)
 *   Documentación oficial de Frappe Framework: [https://frappeframework.com/docs](https://frappeframework.com/docs)
+*   Documentación oficial de Instalación en VPS Dokploy: [https://docs.dokploy.com/docs/core/installation#virtual-private-server-vps](https://docs.dokploy.com/docs/core/installation#virtual-private-server-vps)
+*   Documentación oficial de Instalación de Docker en Ubuntu: [https://docs.docker.com/engine/install/ubuntu](https://docs.docker.com/engine/install/ubuntu)
+*   Sitio oficial de DuckDNS: [https://www.duckdns.org](https://www.duckdns.org)
 *   Repositorio oficial del proyecto: [https://github.com/PS-Grupo-7-Gorgojo/lms](https://github.com/PS-Grupo-7-Gorgojo/lms)
 
 ---
@@ -71,32 +88,214 @@ Asegúrate de contar con los siguientes componentes activos en tu máquina local
     *   **Usuario por defecto:** `Administrator`
     *   **Contraseña por defecto:** `admin`
 
+<img src="ruta_o_url_de_la_imagen_localhost.png" alt="Despliegue en entorno local en localhost:8000" width="100%" />
+*Figura 1: Vista de la plataforma Frappe LMS ejecutándose en el entorno local (localhost:8000).*
+
 ---
 
 ## 3. Despliegue en la Nube (Google Cloud Platform)
 
 El entorno de producción se gestiona de forma profesional sobre una máquina virtual en la nube y se actualiza a través de un webhook automatizado.
 
-### 3.1. Infraestructura en Producción
+### 3.1. Especificación de Infraestructura en Producción
 
 *   **Proveedor de Nube:** Google Cloud Platform (GCP)
-*   **Tipo de Instancia:** `e2-custom-4-6144` (4 vCPUs, 6 GB RAM, 50 GB SSD).
+*   **IP Estática Externa:** `34.176.254.123`
+*   **Tipo de Instancia:** `e2-custom-4-6144` (4 vCPUs, 6 GB RAM).
+*   **Disco de Arranque:** Ubuntu Server (`ubuntu-minimal-2604-resolute-amd64-v20260701`), 50 GB de almacenamiento SSD.
 *   **Zona de disponibilidad:** `southamerica-west1-b`.
-*   **Panel de Gestión:** **Dokploy** (orquesta los contenedores en producción y provee el ruteo HTTPS seguro).
+*   **Orquestador y Panel de Gestión:** **Dokploy** (orquesta los contenedores en producción y provee el ruteo HTTPS seguro).
 
-### 3.2. Gestión de Seguridad (SSL/TLS)
+### 3.2. Guía de Configuración e Instalación del Servidor en GCP
+
+A continuación se detalla el procedimiento paso a paso para el aprovisionamiento de la infraestructura, configuración de red, instalación de Docker, despliegue del orquestador Dokploy y vinculación del dominio de producción.
+
+#### 3.2.1. Creación del Proyecto e Instancia de VM en GCP
+
+1.  Ingresar a la consola oficial de [Google Cloud Console](https://console.cloud.google.com/).
+2.  En la barra superior de navegación, seleccionar o crear un proyecto nuevo para la plataforma LMS.
+3.  Navegar en el menú lateral izquierdo hacia **Compute Engine -> Instancias de VM**.
+4.  Hacer clic en **Crear instancia** y configurar los siguientes parámetros obligatorios:
+    *   **Nombre:** `mi-servidor`
+    *   **Región / Zona:** `southamerica-west1-b` (o la región más cercana a la audiencia de usuarios).
+    *   **Tipo de máquina:** Personalizada `e2-custom-4-6144` (4 CPUs virtuales, 6 GB de memoria RAM).
+5.  En la sección **Disco de arranque**, seleccionar **Cambiar** y configurar:
+    *   **Sistema operativo:** Ubuntu.
+    *   **Versión:** `Ubuntu (ubuntu-minimal-2604-resolute-amd64-v20260701)` o versión LTS reciente.
+    *   **Tamaño del disco:** `50 GB`.
+6.  En la sección **Cortafuegos (Firewall)**, marcar obligatoriamente las siguientes casillas:
+    *   [x] **Permitir tráfico HTTP**
+    *   [x] **Permitir tráfico HTTPS**
+7.  Hacer clic en **Crear** y esperar la inicialización de la máquina virtual.
+
+<img src="ruta_o_url_de_la_imagen_instancia_gcp.png" alt="Creación de la instancia VM mi-servidor en Google Cloud Console" width="100%" />
+*Figura 2: Configuración de la instancia de máquina virtual mi-servidor en Google Cloud Console.*
+
+#### 3.2.2. Reserva de IP Estática Externa
+
+Por defecto, GCP asigna una dirección IP efímera que cambia ante reinicios del servidor. Para garantizar la estabilidad del servicio y la resolución de nombres de dominio, se reservó la IP pública estática **`34.176.254.123`**:
+
+1.  Navegar a **Red de VPC -> Direcciones IP externas**.
+2.  Localizar la dirección IP pública asignada a la instancia `mi-servidor` (`34.176.254.123`).
+3.  Cambiar el tipo de asignación de **Efeméride** a **Estática**.
+4.  Asignar un nombre identificativo (ej. `ip-estatica-1`) y guardar la configuración.
+
+<img src="ruta_o_url_de_la_imagen_ip_estatica.png" alt="Reserva de dirección IP estática externa en GCP" width="100%" />
+*Figura 3: Asignación de la dirección IP pública estática 34.176.254.123 a la instancia mi-servidor.*
+
+#### 3.2.3. Configuración de Reglas de Firewall en GCP
+
+Además del tráfico web estándar (80/443), el acceso inicial al panel de administración de Dokploy requiere habilitar el puerto `3000`:
+
+1.  En la consola de GCP, ingresar a **Red de VPC -> Firewall**.
+2.  Hacer clic en el botón **Crear regla de firewall**.
+3.  Configurar los campos con los siguientes valores exactos:
+    *   **Nombre:** `permitir-dokploy-3000`
+    *   **Destinos:** `Todas las instancias de la red`
+    *   **Filtro de origen:** `Rangos de IP`
+    *   **Rangos de IP de origen:** `0.0.0.0/0` (permite el acceso de administración desde cualquier red externa).
+    *   **Protocolos y puertos:** Marcar `Protocolos y puertos especificados`, seleccionar la casilla `TCP` y escribir `3000`.
+4.  Hacer clic en **Crear** para aplicar la regla de firewall.
+
+<img src="ruta_o_url_de_la_imagen_firewall_gcp.png" alt="Creación de regla de firewall permitir-dokploy-3000 en GCP" width="100%" />
+*Figura 4: Regla de firewall permitir-dokploy-3000 creada para habilitar el puerto TCP 3000 en GCP.*
+
+#### 3.2.4. Conexión SSH e Instalación de Docker
+
+1.  Volver a la vista **Compute Engine -> Instancias de VM**.
+2.  En la fila correspondiente a `mi-servidor`, hacer clic en la opción **SSH** para abrir una consola interactiva web en el navegador.
+3.  **Configuración del repositorio `apt` de Docker:**
+
+```bash
+# Agregar la clave GPG oficial de Docker:
+sudo apt update
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Agregar el repositorio a las fuentes de Apt:
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+```
+
+4.  **Instalación de paquetes de Docker:**
+
+```bash
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+5.  **Configuración para usuario no root:**
+
+```bash
+# Crear el grupo docker:
+sudo groupadd docker
+
+# Agregar el usuario al grupo docker:
+sudo usermod -aG docker $USER
+```
+
+> [!NOTE]
+> Cierra la sesión y vuelve a iniciar sesión (o reconecta la consola SSH en GCP) para que la pertenencia al grupo sea reevaluada y los cambios surtan efecto.
+
+<img src="ruta_o_url_de_la_imagen_instalacion_docker.png" alt="Instalación y verificación de Docker Engine mediante terminal SSH" width="100%" />
+*Figura 5: Verificación de la instalación de Docker Engine en la terminal SSH del servidor.*
+
+#### 3.2.5. Instalación y Ejecución de Dokploy
+
+1.  Al reconectarse a la sesión SSH, verificar la correcta instalación de Docker ejecutando:
+
+```bash
+docker --version
+```
+
+2.  Ejecutar el comando de instalación oficial de Dokploy:
+
+```bash
+curl -sSL https://dokploy.com/install.sh | sh
+```
+
+El script descargará los contenedores de Dokploy, configurará la red interna y levantará el servicio en segundo plano.
+
+<img src="ruta_o_url_de_la_imagen_instalacion_dokploy.png" alt="Ejecución exitosa del script de instalación de Dokploy" width="100%" />
+*Figura 6: Confirmación del despliegue del orquestador Dokploy desde la consola SSH.*
+
+#### 3.2.6. Acceso Inicial al Panel de Dokploy
+
+1.  Copiar la dirección **IP externa (estática)** asignada a la máquina virtual en GCP.
+2.  Abrir una pestaña en el navegador e ingresar a la URL de administración: `http://34.176.254.123:3000`.
+3.  Completar el formulario de registro del usuario administrador inicial en Dokploy.
+4.  Vincular el repositorio de GitHub del proyecto (`PS-Grupo-7-Gorgojo/lms`) y configurar la variable de entorno `DOKPLOY_WEBHOOK_URL` para la automatización del despliegue continuo.
+
+<img src="ruta_o_url_de_la_imagen_panel_dokploy.png" alt="Acceso inicial y formulario de registro en el panel de Dokploy" width="100%" />
+*Figura 7: Panel de administración inicial de Dokploy accesible en http://34.176.254.123:3000.*
+
+#### 3.2.7. Configuración del Dominio en DuckDNS
+
+Para disponer de un nombre de dominio público con resolución DNS gratuita vinculado a la infraestructura en la nube:
+
+1.  Ingresar al portal de [DuckDNS.org](https://www.duckdns.org/).
+2.  Iniciar sesión con la cuenta del equipo.
+3.  En la sección **domains**, crear o asignar el subdominio correspondiente a la aplicación: `gorgojo-lms`.
+4.  En el campo **current ip**, ingresar la **IP Estática Externa** asignada a la máquina virtual en GCP (`34.176.254.123`).
+5.  Hacer clic en el botón **update ip** para guardar los cambios en la red global de DNS.
+6.  Verificar mediante consola local la resolución de nombres:
+    ```bash
+    ping gorgojo-lms.duckdns.org
+    ```
+
+<img src="ruta_o_url_de_la_imagen_duckdns_config.png" alt="Asignación del subdominio gorgojo-lms en DuckDNS.org" width="100%" />
+*Figura 8: Configuración del subdominio gorgojo-lms.duckdns.org vinculado a la IP 34.176.254.123 en DuckDNS.org.*
+
+#### 3.2.8. Enlace del Dominio en Dokploy (Apartado Domains)
+
+Una vez confirmado que `gorgojo-lms.duckdns.org` apunta hacia la dirección IP de GCP, se configura el proxy inverso de Dokploy para redirigir el tráfico hacia el contenedor web de Frappe LMS:
+
+1.  Ingresar al panel de administración web de Dokploy (`http://34.176.254.123:3000`).
+2.  Ir al proyecto activo y seleccionar la aplicación **Frappe LMS** (`gorgojo-lms`).
+3.  En el menú lateral de la aplicación, ingresar al apartado **Domains** (Dominios).
+4.  Hacer clic en el botón **Add Domain** (Agregar Dominio).
+5.  Completar los siguientes campos de configuración:
+    *   **Host / Domain Name:** `gorgojo-lms.duckdns.org`
+    *   **Path:** `/`
+    *   **Port:** `8000` (puerto interno del servicio web de Frappe LMS configurado en Docker Compose).
+    *   **HTTPS / SSL:** Activar la casilla de verificación SSL (Let's Encrypt).
+6.  Presionar **Create** (Crear).
+7.  Dokploy / Traefik procesará la solicitud, generará automáticamente el certificado cifrado SSL/TLS con Let's Encrypt y habilitará la conectividad segura en: `https://gorgojo-lms.duckdns.org/`.
+
+<img src="ruta_o_url_de_la_imagen_dokploy_domains.png" alt="Apartado Domains en Dokploy para el enrutamiento de puerto y certificado SSL" width="100%" />
+*Figura 9: Vinculación del dominio gorgojo-lms.duckdns.org con el puerto 8000 y certificado SSL en Dokploy.*
+
+---
+
+### 3.3. Gestión de Seguridad (SSL/TLS)
 
 El tráfico hacia la aplicación en producción se enruta bajo HTTPS utilizando el dominio configurado:
 *   **Dominio:** `gorgojo-lms.duckdns.org`
 *   **SSL:** Dokploy gestiona automáticamente la solicitud, emisión y renovación del certificado de seguridad SSL/TLS mediante la entidad certificadora gratuita **Let's Encrypt**. No se requiere intervención manual para el mantenimiento del cifrado de tráfico.
 
-### 3.3. Persistencia de Datos
+<img src="ruta_o_url_de_la_imagen_produccion_https.png" alt="Acceso en producción con certificado SSL habilitado" width="100%" />
+*Figura 10: Navegación pública cifrada mediante HTTPS en https://gorgojo-lms.duckdns.org/.*
+
+---
+
+### 3.4. Persistencia de Datos
 
 La persistencia de la base de datos de producción y los archivos cargados por los usuarios está asegurada a través del mapeo de volúmenes de Docker Compose gestionados por Dokploy en el disco de la máquina de GCP:
 *   **Base de Datos (MariaDB):** Los datos se almacenan de manera persistente en el volumen `mariadb-data` (mapeado a `/var/lib/mysql` dentro del contenedor).
 *   **Sitios y Adjuntos (Frappe/LMS):** Los archivos públicos y privados cargados por estudiantes y docentes, así como las configuraciones de los sitios, se resguardan en el volumen persistente `lms-sites` (mapeado a `/home/frappe/frappe-bench/sites` en el contenedor).
 
-### 3.4. Descripción de los Archivos de Despliegue y Pipeline
+---
+
+### 3.5. Descripción de los Archivos de Despliegue y Pipeline
 
 El despliegue en producción se maneja de manera automatizada al hacer merge a la rama `main` del repositorio. Los elementos involucrados en este flujo son:
 
