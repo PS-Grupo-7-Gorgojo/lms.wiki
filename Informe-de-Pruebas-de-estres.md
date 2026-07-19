@@ -13,7 +13,7 @@ Se ejecutaron pruebas de estrés contra el LMS desplegado, simulando hasta 200 u
 
 ---
 
-## 2. Configuración de la Prueba
+## 2. Configuración de las Pruebas
 
 ### 2.1 Entorno
 
