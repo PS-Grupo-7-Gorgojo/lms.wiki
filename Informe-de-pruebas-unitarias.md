@@ -12,8 +12,7 @@
 3. [Resultados de Ejecución](#3-resultados-de-ejecución)
 4. [Resultados de Cobertura](#4-resultados-de-cobertura)
    - [4.1. Resumen de Cobertura por Módulo](#41-resumen-de-cobertura-por-módulo)
-   - [4.2. Gráfico de Cobertura](#42-gráfico-de-cobertura)
-   - [4.3. Integración con Codecov](#43-integración-con-codecov)
+   - [4.2. Integración con Codecov](#43-integración-con-codecov)
 
 ---
 
@@ -6453,33 +6452,29 @@ A continuación se detallan los componentes y controladores críticos bajo prueb
 
 | Módulo / Componente | Archivo de Código | Cobertura de Líneas (%) |
 | :--- | :--- | :--- |
-| **LMS Course** | `lms_course.py` |  |
-| **LMS Quiz** | `lms_quiz.py` |  |
-| **LMS Enrollment** | `lms_enrollment.py` |  |
-| **LMS Utils** | `utils.py` | |
-| **LMS API** | `api.py` | |
-| **LMS Badge** | `lms_badge.py` | |
-| **LMS Badge Assignment** | `lms_badge_assignment.py` | |
-| **LMS Assignment Submission**| `lms_assignment_submission.py` | |
-| **LMS Batch** | `lms_batch.py` | |
-| **LMS Batch Enrollment** | `lms_batch_enrollment.py` | |
-| **LMS Quiz Submission** | `lms_quiz_submission.py` | |
-| **LMS Certificate** | `lms_certificate.py` | |
-| **LMS Course Progress** | `lms_course_progress.py` | |
-| **LMS Question** | `lms_question.py` | |
-| **Course Evaluator** | `course_evaluator.py` | |
-| **LMS WWW** | `_lms.py` / plantillas | |
+| **LMS Course** | `lms_course.py` | 68.14% |
+| **LMS Quiz** | `lms_quiz.py` | 95.45% |
+| **LMS Enrollment** | `lms_enrollment.py` | 84.31% |
+| **LMS Utils** | `utils.py` | 87.29% |
+| **LMS API** | `api.py` | 91.72% |
+| **LMS Badge** | `lms_badge.py` | 96.83% |
+| **LMS Badge Assignment** | `lms_badge_assignment.py` | 100.00% |
+| **LMS Assignment Submission**| `lms_assignment_submission.py` | 100.00% |
+| **LMS Batch** | `lms_batch.py` | 100.00% |
+| **LMS Batch Enrollment** | `lms_batch_enrollment.py` | 80.00% |
+| **LMS Quiz Submission** | `lms_quiz_submission.py` | 100.00% |
+| **LMS Certificate** | `lms_certificate.py` | 63.41% |
+| **LMS Course Progress** | `lms_course_progress.py` | 100.00% |
+| **LMS Question** | `lms_question.py` | 100.00% |
+| **Course Evaluator** | `course_evaluator.py` | 48.62% |
+| **LMS WWW** | `_lms.py` / plantillas | 99.21% |
 
-* **Cobertura Total del Proyecto:** **86%** (Reportado dinámicamente por la insignia de Codecov en tiempo real).
+* **Cobertura Total del Proyecto:** **85.71%**.
 
-### 4.2. Gráfico de Cobertura
+![Gráfico de Cobertura de Codecov](https://github.com/user-attachments/assets/3c76875b-e786-48b1-8be3-8dc7063d6be4)
+*Gráfico de cobertura histórica e interactiva del repositorio en Codecov.*
 
-El siguiente gráfico generado por Codecov muestra la distribución de la cobertura de código estructural en los diferentes módulos y subcarpetas del repositorio:
-
-![Gráfico de Cobertura de Codecov](https://github.com/user-attachments/assets/placeholder)
-*Muestra el gráfico de cobertura histórica e interactiva del repositorio en Codecov.*
-
-### 4.3. Integración con Codecov
+### 4.2. Integración con Codecov
 
 El workflow automatizado en GitHub Actions (`Coverage Wrap Up`) se encarga de subir los resultados XML directamente a Codecov. La insignia de cobertura dinámica refleja el estado del repositorio en tiempo real:
 
