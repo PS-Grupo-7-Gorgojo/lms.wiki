@@ -98,7 +98,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_user/test_user01.png" /> |
 #### 3.2.2. INT-002: Cambiar gateway de pagos de Razorpay a Stripe
 
 | Escenario | Estado | Defectos |
@@ -111,7 +111,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_settings/test_settings01.png" /> |
 #### 3.2.3. INT-003: Crear jerarquía completa de curso (Course → Chapter → Lesson)
 
 | Escenario | Estado | Defectos |
@@ -124,7 +124,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_course_chapter/test_course_chapter01.jpg" /> |
 #### 3.2.4. INT-004: Asignar múltiples instructores a un curso
 
 | Escenario | Estado | Defectos |
@@ -137,7 +137,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_course_chapter/test_course_chapter01.jpg" /> |
 
 #### 3.2.5. INT-005: Estudiante se matricula en curso público
 
@@ -151,7 +151,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_enrollment/test_enrollment01.png" /> <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_enrollment/test_enrollment02.png" /> |
 #### 3.2.6. INT-008: Autoevaluación de ejercicio de programación con casos de prueba
 
 | Escenario | Estado | Defectos |
@@ -164,7 +164,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations03.png" /> <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations04.png" /> |
 #### 3.2.7. INT-011: Generación de link de pago para curso pago
 
 | Escenario | Estado | Defectos |
@@ -177,9 +177,23 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_payments/test_payments01.png" /> |
 
-#### 3.2.8. INT-015: Exportar curso completo a .zip
+#### 3.2.8. INT-012: Pago para batch con precio especial
+
+| Escenario | Estado | Defectos |
+| --- | --- | --- |
+| Enviar un estímulo simulado de webhook de pago exitoso para un DocType Batch que posee un precio diferenciado del curso base, comprobando el alta en el batch y el registro en `LMS Payment`. |  |  |
+
+| Resultado esperado | Resultado obtenido |
+| --- | --- |
+|  |  |
+
+| Evidencia |
+| --- |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_payments/test_payments02.png" /> |
+
+#### 3.2.9. INT-015: Exportar curso completo a .zip
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
@@ -191,9 +205,9 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_import_export/test_import_export01.png" /> |
 
-#### 3.2.9. INT-016: Importar curso desde .zip válido
+#### 3.2.10. INT-016: Importar curso desde .zip válido
 
 | Escenario | Estado | Defectos |
 | --- | --- | --- |
@@ -205,7 +219,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_import_export/test_import_export01.png" /> |
 ### 3.3. Detalle de Ejecución: TIPO B (Pruebas de Eventos y Hooks)
 
 #### 3.3.1. INT-006: Registro automático de progreso al matricularse
@@ -220,7 +234,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_enrollment/test_enrollment03.png" /> |
 
 #### 3.3.2. INT-007: Quiz embebido en lección con nota reprobatoria
 
@@ -234,7 +248,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations01.png" /> <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations02.png" /> |
 #### 3.3.3. INT-009: Emisión automática de certificado al completar 100% del curso
 
 | Escenario | Estado | Defectos |
@@ -247,7 +261,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_certificates/test_certificates01.png" /> <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_certificates/test_certificates02.png" /> |
 #### 3.3.4. INT-010: Solicitud manual de certificado para cursos sin autocompletado
 
 | Escenario | Estado | Defectos |
@@ -260,7 +274,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/c7d8eefbfd03a95b8c75ce269ec02a9799ce8f22/lms/lms/pruebas%20integraci%C3%B3n.jpg" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_certificates/test_certificates03.png" /> <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_certificates/test_certificates04.png" /> |
 #### 3.3.5. INT-013: Asignación de Badge "Primera Matrícula"
 
 | Escenario | Estado | Defectos |
@@ -273,7 +287,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_badges/test_badges02.png" /> |
 
 #### 3.3.6. INT-014: Asignación de Badge "Certificado Experto" al obtener certificación
 
@@ -287,7 +301,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_badges/test_badges03.png" /> |
 
 #### 3.3.7. INT-019: Eliminación de curso con estudiantes matriculados (Integridad Referencial)
 
@@ -301,7 +315,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_course_deletion/test_course_deletion01.png" /> <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_course_deletion/test_course_deletion02.png" /> |
 
 #### 3.3.8. INT-020: Eliminación de batch con clases en vivo programadas
 
@@ -315,7 +329,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_batch/test_batch01.jpg" /> |
 
 
 ### 3.4. Detalle de Ejecución: TIPO C (Validación de Permisos y Seguridad)
@@ -332,7 +346,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations03.png" /> |
 
 #### 3.4.2. INT-022: Moderador intenta ver submission de un estudiante de otro batch
 
@@ -346,7 +360,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations03.png" /> |
 
 
 ### 3.5. Detalle de Ejecución: TIPO D (Flujos Negativos y Manejo de Errores)
@@ -363,7 +377,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations03.png" /> |
 
 #### 3.5.2. INT-024: Webhook de pago llega dos veces (Idempotencia)
 
@@ -377,7 +391,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations03.png" /> |
 
 #### 3.5.3. INT-025: Matrícula concurrente simultánea en el último cupo disponible
 
@@ -391,7 +405,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations03.png" /> |
 
 ### 3.6. Detalle de Ejecución: TIPO E (Caché, Índices y Flujos Encadenados)
 
@@ -451,21 +465,8 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-|  |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations03.png" /> |
 
-#### 3.1.12. INT-012: Pago para batch con precio especial
-
-| Escenario | Estado | Defectos |
-| --- | --- | --- |
-| Enviar un estímulo simulado de webhook de pago exitoso para un DocType Batch que posee un precio diferenciado del curso base, comprobando el alta en el batch y el registro en `LMS Payment`. |  |  |
-
-| Resultado esperado | Resultado obtenido |
-| --- | --- |
-|  |  |
-
-| Evidencia |
-| --- |
-|  |
 
 
 
