@@ -346,7 +346,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations03.png" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_permissions/test_permissions01.jpg" /> |
 
 #### 3.4.2. INT-022: Moderador intenta ver submission de un estudiante de otro batch
 
@@ -360,7 +360,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_evaluations/test_evaluations03.png" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_permissions/test_permissions01.jpg" /> |
 
 
 ### 3.5. Detalle de Ejecución: TIPO D (Flujos Negativos y Manejo de Errores)
