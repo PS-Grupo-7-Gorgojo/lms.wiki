@@ -108,7 +108,8 @@ Para garantizar la autonomía, aislamiento de procesos y rendimiento del entorno
 4.  Guardar los cambios y presionar el botón **Deploy**.
 5.  Generar la URL pública dinámica en Dokploy utilizando el servicio `sslip.io` (`http://frappe-lms-sonarqubestack-1ja3ka-3f901c-34-176-254-123.sslip.io/`).
 
-<img src="ruta_o_url_de_la_imagen_despliegue_dokploy_sonar.png" alt="Despliegue de sonarqube-stack en Dokploy" width="100%" />
+<img alt="image" src="https://github.com/user-attachments/assets/b91591ea-b4ad-4c17-927b-25ef793558e7" />
+
 *Figura 2: Creación y despliegue del servicio sonarqube-stack en Dokploy (GCP)*
 
 #### 2.3.2. Configuración del Proyecto en la Interfaz de SonarQube
@@ -121,8 +122,9 @@ Para garantizar la autonomía, aislamiento de procesos y rendimiento del entorno
 5.  En la sección **Analysis Method**, seleccionar la opción **With GitHub Actions**.
 6.  Seguir el asistente interactivo para generar el token de acceso del proyecto (**SonarQube Token**) y copiar la clave generada.
 
-<img src="ruta_o_url_de_la_imagen_config_proyecto_sonar.png" alt="Configuración manual del proyecto frappe-lms en SonarQube" width="100%" />
-*Figura 3: Configuración manual del proyecto frappe-lms y generación del token en SonarQube*
+<img alt="image" src="https://github.com/user-attachments/assets/c75a5cf4-6e26-429d-b888-77641f90ff45" />
+
+*Figura 3: Configuración manual del proyecto frappe-lms*
 
 #### 2.3.3. Configuración de Credenciales Secretas en GitHub
 Para que el pipeline de integración continua pueda transmitir los resultados de análisis estático hacia el servidor en GCP, se registraron los secretos de autenticación en el repositorio:
@@ -131,7 +133,8 @@ Para que el pipeline de integración continua pueda transmitir los resultados de
     *   `SONAR_TOKEN`: Token de acceso único generado previamente en la interfaz de SonarQube.
     *   `SONAR_HOST_URL`: URL pública del servidor SonarQube (`http://frappe-lms-sonarqubestack-1ja3ka-3f901c-34-176-254-123.sslip.io/`).
 
-<img src="ruta_o_url_de_la_imagen_secrets_github_sonar.png" alt="Registro de secretos en GitHub Actions" width="100%" />
+<img alt="image" src="https://github.com/user-attachments/assets/6af1b4d8-2ae2-43a8-96aa-0b154880ffd3" />
+
 *Figura 4: Registro de los secretos SONAR_TOKEN y SONAR_HOST_URL en la configuración de GitHub Actions*
 
 ### 2.4. Instalación y Configuración del Plugin CNES Report
