@@ -78,13 +78,12 @@ El servidor principal de SonarQube se encuentra alojado en un Servidor Privado V
 |:---|:---|
 | **Plataforma de Nube** | Google Cloud Platform (GCP) VPS |
 | **Orquestador** | Dokploy (Gestión de contenedores y proxy inverso HTTPS) |
-| **Servicio Docker** | Compose Stack (`sonarqube-stack`) |
 | **Imagen SonarQube** | `sonarqube:community` (Community Edition) |
 | **Base de Datos** | PostgreSQL 15 Alpine (`postgres:15-alpine`) |
 | **Red y Puertos** | Puerto interno `9000:9000` |
 | **URL Pública de Acceso** | `http://frappe-lms-sonarqubestack-1ja3ka-3f901c-34-176-254-123.sslip.io/` |
 
-<img width="500" alt="image" src="" />
+<img alt="image" src="https://github.com/user-attachments/assets/5a33b724-e197-40ec-8a54-ee87ade7942a" />
 
 *Figura 1: Panel de administración de SonarQube desplegado en Dokploy (GCP)*
 
@@ -113,7 +112,7 @@ La instalación del plugin se realizó mediante la copia directa del artefacto e
     ```
 5.  **Persistencia:** La carpeta de extensiones queda vinculada al volumen nombrado `sonarqube-extensions`, garantizando que el plugin permanezca disponible ante reinicios o despliegues en Dokploy.
 
-<img width="500" alt="image" src="" />
+<img alt="image" src="https://github.com/user-attachments/assets/fec97f40-35b1-4047-a690-42d43fc9537b" />
 
 *Figura 2: Interfaz web de SonarQube mostrando la opción instalada de CNES Report bajo el menú More*
 
@@ -126,7 +125,7 @@ El análisis de SonarQube se integró como una etapa obligatoria (job) dentro de
     *   `SONAR_HOST_URL`: Dirección pública del servidor SonarQube (`http://frappe-lms-sonarqubestack-1ja3ka-3f901c-34-176-254-123.sslip.io`).
 *   **Puerta de Calidad (Quality Gate):** El parámetro `sonar.qualitygate.wait=true` detiene la ejecución del pipeline si el escaneo no cumple con el Quality Gate. En consecuencia, si existen errores críticos, la etapa `build` se bloquea y se evita la publicación de imágenes en GHCR o la actualización en producción via Dokploy.
 
-<img width="500" alt="image" src="" />
+<img alt="image" src="https://github.com/user-attachments/assets/4b8dd0f1-5a65-4a62-b7c3-5d83f9facf31" />
 
 *Figura 3: Ejecución automatizada del Job SonarQube Analysis dentro del pipeline de GitHub Actions*
 
@@ -320,7 +319,7 @@ La siguiente tabla resume los resultados cuantitativos consolidados obtenidos en
 | **Deuda Técnica Total Acumulada** | **9d 6h 48min** | - | Esfuerzo total estimado por CNES Report |
 | **Total de Issues Abiertas** | **723** | 723 Open | 0 Confirmed, 0 Accepted, 0 False Positives |
 
-<img width="500" alt="image" src="" />
+<img alt="image" src="https://github.com/user-attachments/assets/00c59bf7-f27b-495e-9a3e-4d0e4dd3ecd6" />
 
 *Figura 4: Dashboard principal de métricas en la interfaz de SonarQube para el proyecto Frappe LMS*
 
@@ -338,7 +337,7 @@ En esta sección se presentan los análisis gráficos de distribución generados
 
 #### Gráfico 1: Número de Problemas por Tipo (Number of Issues by Type)
 
-<img width="500" alt="image" src="" />
+<img height="500" alt="image" src="https://github.com/user-attachments/assets/44144d8f-4d7d-4e2f-b73b-be905af392b1" />
 
 *Figura 5: Gráfico circular de distribución de problemas por tipo en Frappe LMS (CNES Report)*
 
@@ -351,7 +350,7 @@ En esta sección se presentan los análisis gráficos de distribución generados
 
 #### Gráfico 2: Número de Problemas por Severidad (Number of Issues by Severity)
 
-<img width="500" alt="image" src="" />
+<img height="500" alt="image" src="https://github.com/user-attachments/assets/5cc1543b-e897-40ff-8da1-89685680d1cb" />
 
 *Figura 6: Gráfico circular de distribución de problemas por severidad en Frappe LMS (CNES Report)*
 
@@ -382,9 +381,9 @@ Se identificaron un total de **11 vulnerabilidades de seguridad** divididas de l
 | **Opened windows should not have access to the originating page** | MINOR | 2 | Ventanas emergentes o enlaces con `target="_blank"` sin el atributo `rel="noopener noreferrer"`. |
 | **Clear-text protocols should not be used** | MINOR | 2 | Transmisión de datos o consumo de recursos utilizando protocolos en texto plano no cifrados (HTTP/FTP). |
 
-<img width="500" alt="image" src="" />
+<img alt="image" src="https://github.com/user-attachments/assets/b6198bbe-f03a-464f-b9e0-0fc7dab40cb6" />
 
-*Figura 7: Detalle de vulnerabilidades de seguridad identificadas en el inspector de código de SonarQube*
+*Figura 7: Detalle de vulnerabilidades de seguridad identificadas*
 
 ### 6.2. Bugs de Fiabilidad
 
@@ -395,7 +394,7 @@ Se registran **48 tipos de errores (Bugs)** categorizados por su nivel de severi
 *   **Regla:** `Operators should be used on compatible types` (1 instancia).
 *   **Descripción:** Intento de aplicar operadores de comparación o aritméticos sobre tipos de datos incompatibles o disímiles en JavaScript/TypeScript, lo que puede derivar en excepciones no controladas o valores `NaN`/`undefined` en tiempo de ejecución.
 
-<img width="500" alt="image" src="" />
+<img alt="image" src="https://github.com/user-attachments/assets/7a75d211-6bad-4e62-8fdc-09b56bb86497" />
 
 *Figura 8: Inspección de código del Bug Bloqueante (Blocker) relativo al uso de operadores en tipos incompatibles*
 
@@ -436,9 +435,9 @@ Se identificaron **664 Code Smells** en el análisis detallado de CNES Report, d
 *   **Functions and methods should not be empty (1 instancia):** Métodos definidos con cuerpo vacío sin comentarios explicativos.
 *   **Functions should not be nested too deeply (1 instancia):** Funciones anadas a más de 4 niveles de profundidad.
 
-<img width="500" alt="image" src="" />
+<img alt="image" src="https://github.com/user-attachments/assets/cb8a69a8-353b-440b-ac1c-b1d8bc8f061b" />
 
-*Figura 9: Listado de Code Smells Críticos por duplicación de literales de cadena en el panel de SonarQube*
+*Figura 9: Listado de Code Smells por duplicación en el panel de SonarQube*
 
 #### Code Smells Major (213 instancias - Principales hallazgos)
 
@@ -461,18 +460,18 @@ Se identificaron **664 Code Smells** en el análisis detallado de CNES Report, d
 
 El volumen de código inspeccionado en Frappe LMS asciende a **55,774 líneas ejecutables (NCLOC)** distribuidas entre las siguientes tecnologías:
 
-| Lenguaje | Líneas de Código (NCLOC) | Porcentaje del Total | Mediana de Líneas por Archivo |
+| Lenguaje | Líneas de Código (NCLOC) | Porcentaje del Total |
 |:---|:---:|:---:|:---:|
-| **JavaScript** | 39,205 | 70.3% | 19.0 |
-| **Python** | 11,133 | 20.0% | 24.0 |
-| **CSS** | 2,119 | 3.8% | 15.0 |
-| **TypeScript** | 1,891 | 3.4% | 18.0 |
-| **HTML** | 1,426 | 2.5% | 12.0 |
-| **TOTAL** | **55,774** | **100.0%** | **19.0** |
+| **JavaScript** | 39,205 | 70.3% |
+| **Python** | 11,133 | 20.0% |
+| **CSS** | 2,119 | 3.8% |
+| **TypeScript** | 1,891 | 3.4% |
+| **HTML** | 1,426 | 2.5% |
+| **TOTAL** | **55,774** | **100.0%** |
 
-<img width="500" alt="image" src="" />
+<img alt="image" src="https://github.com/user-attachments/assets/1b4d56bf-6a8b-419f-bd8d-b879efbc1ded" />
 
-*Figura 10: Gráfico de distribución de líneas de código por lenguaje de programación en Frappe LMS*
+*Figura 10: Grafico de distribución de líneas de código por lenguaje de programación en Frappe LMS*
 
 #### Estadísticas Adicionales de Volumen, Duplicación y Cobertura
 
@@ -482,13 +481,16 @@ El volumen de código inspeccionado en Frappe LMS asciende a **55,774 líneas ej
 *   **Funciones / Métodos:** 3,241.
 *   **Clases:** 88.
 *   **Líneas de Comentarios:** 1,198 ($2.1\%$ de densidad de comentarios).
-*   **Complejidad Ciclomática Total:** 6,650 (Máxima por archivo: 4,127.0).
-*   **Complejidad Cognitiva Total:** 3,894 (Máxima por archivo: 2,135.0).
-*   **Adherencia a Estándares de Codificación:** $96.5\%$.
+*   **Complejidad Ciclomática Total:** 6,650.
+*   **Complejidad Cognitiva Total:** 3,894.
 
-<img width="500" alt="image" src="" />
+<img alt="image" src="https://github.com/user-attachments/assets/a379cec7-ea98-49d8-a202-e623455fb1ce" />
 
-*Figura 11: Gráfico de dispersión y métricas de duplicación de código (0.8%) y cobertura de pruebas (26.6%)*
+*Figura 11: Gráfico de dispersión de duplicación de código (0.8%)*
+
+<img alt="image" src="https://github.com/user-attachments/assets/3af85741-1baf-440c-99fc-a3eb9d79113a" />
+
+*Figura 11: Métricas de cobertura de pruebas (26.6%)*
 
 ---
 
