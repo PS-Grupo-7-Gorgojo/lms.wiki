@@ -88,7 +88,8 @@ Asegúrate de contar con los siguientes componentes activos en tu máquina local
     *   **Usuario por defecto:** `Administrator`
     *   **Contraseña por defecto:** `admin`
 
-<img src="ruta_o_url_de_la_imagen_localhost.png" alt="Despliegue en entorno local en localhost:8000" width="100%" />
+<img alt="image" src="https://github.com/user-attachments/assets/0610b8a1-395a-4d16-86b5-76c2088d1a53" />
+
 *Figura 1: Vista de la plataforma Frappe LMS ejecutándose en el entorno local (localhost:8000).*
 
 ---
@@ -128,7 +129,8 @@ A continuación se detalla el procedimiento paso a paso para el aprovisionamient
     *   [x] **Permitir tráfico HTTPS**
 7.  Hacer clic en **Crear** y esperar la inicialización de la máquina virtual.
 
-<img src="ruta_o_url_de_la_imagen_instancia_gcp.png" alt="Creación de la instancia VM mi-servidor en Google Cloud Console" width="100%" />
+<img alt="image" src="https://github.com/user-attachments/assets/18ee4f9e-1b1b-4457-9416-a9aa399e7970" />
+
 *Figura 2: Configuración de la instancia de máquina virtual mi-servidor en Google Cloud Console.*
 
 #### 3.2.2. Reserva de IP Estática Externa
@@ -140,7 +142,8 @@ Por defecto, GCP asigna una dirección IP efímera que cambia ante reinicios del
 3.  Cambiar el tipo de asignación de **Efeméride** a **Estática**.
 4.  Asignar un nombre identificativo (ej. `ip-estatica-1`) y guardar la configuración.
 
-<img src="ruta_o_url_de_la_imagen_ip_estatica.png" alt="Reserva de dirección IP estática externa en GCP" width="100%" />
+<img alt="image" src="https://github.com/user-attachments/assets/a0a145a6-6389-437b-9ae3-e9f4a2133a51" />
+
 *Figura 3: Asignación de la dirección IP pública estática 34.176.254.123 a la instancia mi-servidor.*
 
 #### 3.2.3. Configuración de Reglas de Firewall en GCP
@@ -157,7 +160,9 @@ Además del tráfico web estándar (80/443), el acceso inicial al panel de admin
     *   **Protocolos y puertos:** Marcar `Protocolos y puertos especificados`, seleccionar la casilla `TCP` y escribir `3000`.
 4.  Hacer clic en **Crear** para aplicar la regla de firewall.
 
-<img src="ruta_o_url_de_la_imagen_firewall_gcp.png" alt="Creación de regla de firewall permitir-dokploy-3000 en GCP" width="100%" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/ac4e0fa8-357b-4de6-949d-014f42759890" />
+
 *Figura 4: Regla de firewall permitir-dokploy-3000 creada para habilitar el puerto TCP 3000 en GCP.*
 
 #### 3.2.4. Conexión SSH e Instalación de Docker
@@ -206,7 +211,8 @@ sudo usermod -aG docker $USER
 > [!NOTE]
 > Cierra la sesión y vuelve a iniciar sesión (o reconecta la consola SSH en GCP) para que la pertenencia al grupo sea reevaluada y los cambios surtan efecto.
 
-<img src="ruta_o_url_de_la_imagen_instalacion_docker.png" alt="Instalación y verificación de Docker Engine mediante terminal SSH" width="100%" />
+<img alt="image" src="https://github.com/user-attachments/assets/fe10eb2b-202a-4f24-850f-5936a33a9c3a" />
+
 *Figura 5: Verificación de la instalación de Docker Engine en la terminal SSH del servidor.*
 
 #### 3.2.5. Instalación y Ejecución de Dokploy
@@ -225,7 +231,8 @@ curl -sSL https://dokploy.com/install.sh | sh
 
 El script descargará los contenedores de Dokploy, configurará la red interna y levantará el servicio en segundo plano.
 
-<img src="ruta_o_url_de_la_imagen_instalacion_dokploy.png" alt="Ejecución exitosa del script de instalación de Dokploy" width="100%" />
+<img alt="image" src="https://github.com/user-attachments/assets/40b31c73-3767-4d21-809b-a902e16474c6" />
+
 *Figura 6: Confirmación del despliegue del orquestador Dokploy desde la consola SSH.*
 
 #### 3.2.6. Acceso Inicial al Panel de Dokploy
@@ -235,7 +242,8 @@ El script descargará los contenedores de Dokploy, configurará la red interna y
 3.  Completar el formulario de registro del usuario administrador inicial en Dokploy.
 4.  Vincular el repositorio de GitHub del proyecto (`PS-Grupo-7-Gorgojo/lms`) y configurar la variable de entorno `DOKPLOY_WEBHOOK_URL` para la automatización del despliegue continuo.
 
-<img src="ruta_o_url_de_la_imagen_panel_dokploy.png" alt="Acceso inicial y formulario de registro en el panel de Dokploy" width="100%" />
+<img alt="image" src="https://github.com/user-attachments/assets/ed501d4e-fad2-4abc-8d02-46052c8d5d4a" />
+
 *Figura 7: Panel de administración inicial de Dokploy accesible en http://34.176.254.123:3000.*
 
 #### 3.2.7. Configuración del Dominio en DuckDNS
@@ -252,7 +260,8 @@ Para disponer de un nombre de dominio público con resolución DNS gratuita vinc
     ping gorgojo-lms.duckdns.org
     ```
 
-<img src="ruta_o_url_de_la_imagen_duckdns_config.png" alt="Asignación del subdominio gorgojo-lms en DuckDNS.org" width="100%" />
+<img width="1890" height="972" alt="image" src="https://github.com/user-attachments/assets/c57e2347-769f-4821-afa6-6d5169f72112" />
+
 *Figura 8: Configuración del subdominio gorgojo-lms.duckdns.org vinculado a la IP 34.176.254.123 en DuckDNS.org.*
 
 #### 3.2.8. Enlace del Dominio en Dokploy (Apartado Domains)
@@ -271,7 +280,8 @@ Una vez confirmado que `gorgojo-lms.duckdns.org` apunta hacia la dirección IP d
 6.  Presionar **Create** (Crear).
 7.  Dokploy / Traefik procesará la solicitud, generará automáticamente el certificado cifrado SSL/TLS con Let's Encrypt y habilitará la conectividad segura en: `https://gorgojo-lms.duckdns.org/`.
 
-<img src="ruta_o_url_de_la_imagen_dokploy_domains.png" alt="Apartado Domains en Dokploy para el enrutamiento de puerto y certificado SSL" width="100%" />
+<img alt="image" src="https://github.com/user-attachments/assets/adf96fad-b5a6-46f0-9212-8a50e65440d2" />
+
 *Figura 9: Vinculación del dominio gorgojo-lms.duckdns.org con el puerto 8000 y certificado SSL en Dokploy.*
 
 ---
@@ -282,7 +292,8 @@ El tráfico hacia la aplicación en producción se enruta bajo HTTPS utilizando 
 *   **Dominio:** `gorgojo-lms.duckdns.org`
 *   **SSL:** Dokploy gestiona automáticamente la solicitud, emisión y renovación del certificado de seguridad SSL/TLS mediante la entidad certificadora gratuita **Let's Encrypt**. No se requiere intervención manual para el mantenimiento del cifrado de tráfico.
 
-<img src="ruta_o_url_de_la_imagen_produccion_https.png" alt="Acceso en producción con certificado SSL habilitado" width="100%" />
+<img alt="image" src="https://github.com/user-attachments/assets/21598cc5-1019-4a03-9fc6-b6f26aee9c96" />
+
 *Figura 10: Navegación pública cifrada mediante HTTPS en https://gorgojo-lms.duckdns.org/.*
 
 ---
