@@ -240,6 +240,9 @@ La revisión por pares es un requisito obligatorio para garantizar la calidad de
 | **Revisión de workflows** | Se debe verificar que eventos, ramas y secretos no comprometan la seguridad ni rompan la ejecución. |
 | **Resolución de hallazgos** | Toda observación realizada en el PR debe corregirse o justificarse antes de autorizar el merge. |
 
+![Creación y Revisión de Pull Request en GitHub](URL_DE_LA_IMAGEN_AQUI)
+*Figura 1: Interfaz de revisión de Pull Request en GitHub mostrando la aprobación por pares y el estado de los comprobadores automáticos.*
+
 ---
 
 ## 5. Checklists de Control de Calidad
@@ -283,6 +286,8 @@ Se deben configurar las siguientes reglas de protección en GitHub (`Settings ->
 | **Require status checks to pass before merging** | Activado. |
 | **Required checks obligatorios** | `Server Tests Suite`, `Coverage Wrap Up` y `SonarQube Analysis`. |
 
+![Configuración de Reglas de Protección de Ramas en GitHub](URL_DE_LA_IMAGEN_AQUI)
+*Figura 2: Panel de configuración de reglas de protección (Branch protection rules) aplicadas a las ramas principales main y develop.*
 
 ### 6.3. Cierre y Eliminación de Ramas
 
