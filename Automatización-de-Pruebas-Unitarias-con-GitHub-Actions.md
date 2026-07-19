@@ -198,18 +198,42 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: true
           verbose: true
+
+  sonar:
+    name: SonarQube Analysis
+    needs: tests-suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download coverage artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: server-coverage
+          path: .
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@7006c4492b2e0ee0f816d36501671557c97f5995
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
 ```
 
 ## 6. Explicacion tecnica del workflow
 
-El workflow de CI/CD se divide en jobs condicionales. En el ámbito de pruebas continuas, cuenta con dos jobs principales:
+El workflow de CI/CD se divide en jobs condicionales. En el ámbito de pruebas continuas e inspección estática, cuenta con tres jobs principales:
 
 | Job | Depende de | Funcion |
 | --- | --- | --- |
 | `tests-suite` | Ninguno | Levanta el entorno de Frappe LMS, instala dependencias, crea el sitio de pruebas y ejecuta las suites unitarias y de integración. |
 | `coverage` | `tests-suite` | Descarga el artefacto de cobertura y lo envia a Codecov para registrar el reporte historico. |
+| `sonar` | `tests-suite` | Realiza el análisis estático con SonarQube, evalúa vulnerabilidades, code smells y la puerta de calidad (Quality Gate). |
 
-*Nota: Los jobs `build` y `deploy` que se activan solo para la rama `main` están documentados en [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado).*
+*Nota: Los jobs `sonar`, `build` y `deploy` que se activan condicionalmente están documentados en detalle en [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado) y en el [Informe de Análisis Estático con SonarQube](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-An%C3%A1lisis-Est%C3%A1tico-con-SonarQube).*
 
 ### 6.1 Job `tests-suite`
 
@@ -505,7 +529,7 @@ La primera ejecución automática ocurre al abrir un Pull Request hacia develop 
 Ruta:
 
 ```text
-GitHub -> Actions -> Server Tests -> Run actual
+GitHub -> Actions -> CI/CD Pipeline -> Run actual
 ```
 
 Estados posibles:
@@ -513,7 +537,7 @@ Estados posibles:
 | Estado | Significado |
 | --- | --- |
 | Verde / Success | Todas las pruebas pasaron y el pipeline completo termino correctamente. |
-| Rojo / Failed | Fallo una prueba, una dependencia, la compilacion, la instalacion del sitio o el reporte de cobertura. |
+| Rojo / Failed | Fallo una prueba, una dependencia, la compilacion, la instalacion del sitio o la evaluacion de calidad. |
 | Amarillo / In progress | El workflow sigue ejecutandose. |
 | Gris / Cancelled | La ejecucion fue cancelada manualmente o reemplazada por una ejecucion posterior. |
 
@@ -522,12 +546,12 @@ Estados posibles:
 Para interpretar una ejecucion de GitHub Actions:
 
 1. Abrir la pestana **Actions** del repositorio.
-2. Seleccionar el workflow **Server Tests**.
+2. Seleccionar el workflow **CI/CD Pipeline**.
 3. Entrar a la ejecucion asociada al commit o Pull Request.
-4. Revisar primero el job `Server Tests`.
+4. Revisar primero el job `Server Tests Suite` (`tests-suite`).
 5. Identificar el step exacto que aparece en rojo.
 6. Leer el traceback o salida del comando dentro de ese step.
-7. Si `Server Tests` fue exitoso pero falla `Coverage Wrap Up`, revisar el artefacto `server-coverage` y el secreto `CODECOV_TOKEN`.
+7. Si `Server Tests Suite` fue exitoso pero falla `Coverage Wrap Up` o `SonarQube Analysis`, revisar el artefacto `server-coverage` y los secretos `CODECOV_TOKEN` / `SONAR_TOKEN`.
 
 ## 13. Evidencias generadas
 
@@ -674,7 +698,7 @@ Ejemplo:
 
 Para mantener la rama `main` estable, el equipo debe aplicar estas reglas:
 
-- No hacer merge hacia `main` si el workflow `Server Tests` está fallando.
+- No hacer merge hacia `main` si el workflow `CI/CD Pipeline` está fallando.
 - No aprobar Pull Requests sin evidencia de ejecución automatizada.
 - No desactivar pruebas para forzar un merge.
 - Si una prueba falla por un defecto real, registrar el defecto en GitHub Issues.

@@ -319,7 +319,7 @@ Configuración recomendada:
 | --- | --- |
 | Require a pull request before merging | Activado para `main` y `develop`. |
 | Require status checks to pass before merging | Activado. |
-| Required checks | `Server Tests Suite` y `Coverage Wrap Up`. |
+| Required checks | `Server Tests Suite`, `Coverage Wrap Up` y `SonarQube Analysis`. |
 
 ---
 

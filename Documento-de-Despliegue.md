@@ -37,6 +37,7 @@ El documento cubre:
 ### 1.3. Referencias
 
 *   [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)
+*   [Informe de Análisis Estático con SonarQube](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-An%C3%A1lisis-Est%C3%A1tico-con-SonarQube)
 *   Documentación oficial de Frappe Framework: [https://frappeframework.com/docs](https://frappeframework.com/docs)
 *   Repositorio oficial del proyecto: [https://github.com/PS-Grupo-7-Gorgojo/lms](https://github.com/PS-Grupo-7-Gorgojo/lms)
 
@@ -101,7 +102,7 @@ El despliegue en producción se maneja de manera automatizada al hacer merge a l
 
 *   **Dockerfile (`docker/Dockerfile`):** Define cómo empaquetar la aplicación y compilar los recursos del front-end.
 *   **Docker Compose (`docker/docker-compose.yml`):** Define la red y arranque del sitio vinculando MariaDB y Redis en producción.
-*   **Pipeline de GitHub Actions (`pipeline.yml`):** Corre las pruebas de servidor (unitarias y de integración), publica la imagen Docker en GitHub Container Registry (GHCR) y activa el webhook de Dokploy.
+*   **Pipeline de GitHub Actions (`pipeline.yml`):** Corre las pruebas de servidor (unitarias y de integración), ejecuta el análisis estático de código y evaluación de Quality Gate en SonarQube, publica la imagen Docker en GitHub Container Registry (GHCR) y activa el webhook de Dokploy.
 
 > [!TIP]
 > Los detalles y el código completo de los archivos de configuración (`pipeline.yml`, `Dockerfile` y `docker-compose.yml`) se encuentran registrados minuciosamente en la página de la wiki:
