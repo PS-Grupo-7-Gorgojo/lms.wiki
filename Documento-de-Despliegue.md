@@ -1,4 +1,4 @@
-# Documento de Despliegue de Frappe LMS
+# DOCUMENTO DE DESPLIEGUE – FRAPPE LMS
 
 ---
 
@@ -24,6 +24,10 @@
     * [3.3. Gestión de Seguridad (SSL/TLS)](#33-gestión-de-seguridad-ssl-tls)
     * [3.4. Persistencia de Datos](#34-persistencia-de-datos)
     * [3.5. Descripción de los Archivos de Despliegue y Pipeline](#35-descripción-de-los-archivos-de-despliegue-y-pipeline)
+* [4. Verificación y Evidencias del Despliegue](#4-verificación-y-evidencias-del-despliegue)
+    * [4.1. Resumen de Estado de la Infraestructura](#41-resumen-de-estado-de-la-infraestructura)
+    * [4.2. Evidencias de Conectividad y Servicios](#42-evidencias-de-conectividad-y-servicios)
+* [5. Conclusiones y Recomendaciones](#5-conclusiones-y-recomendaciones)
 
 ---
 
@@ -160,7 +164,6 @@ Además del tráfico web estándar (80/443), el acceso inicial al panel de admin
     *   **Protocolos y puertos:** Marcar `Protocolos y puertos especificados`, seleccionar la casilla `TCP` y escribir `3000`.
 4.  Hacer clic en **Crear** para aplicar la regla de firewall.
 
-
 <img alt="image" src="https://github.com/user-attachments/assets/ac4e0fa8-357b-4de6-949d-014f42759890" />
 
 *Figura 4: Regla de firewall permitir-dokploy-3000 creada para habilitar el puerto TCP 3000 en GCP.*
@@ -237,7 +240,7 @@ El script descargará los contenedores de Dokploy, configurará la red interna y
 
 #### 3.2.6. Acceso Inicial al Panel de Dokploy
 
-1.  Copiar la dirección **IP externa (estática)** asignada a la máquina virtual en GCP.
+1.  Copiar la dirección **IP externa (estática)** asignada a la máquina virtual en GCP (`34.176.254.123`).
 2.  Abrir una pestaña en el navegador e ingresar a la URL de administración: `http://34.176.254.123:3000`.
 3.  Completar el formulario de registro del usuario administrador inicial en Dokploy.
 4.  Vincular el repositorio de GitHub del proyecto (`PS-Grupo-7-Gorgojo/lms`) y configurar la variable de entorno `DOKPLOY_WEBHOOK_URL` para la automatización del despliegue continuo.
@@ -284,8 +287,6 @@ Una vez confirmado que `gorgojo-lms.duckdns.org` apunta hacia la dirección IP d
 
 *Figura 9: Vinculación del dominio gorgojo-lms.duckdns.org con el puerto 8000 y certificado SSL en Dokploy.*
 
----
-
 ### 3.3. Gestión de Seguridad (SSL/TLS)
 
 El tráfico hacia la aplicación en producción se enruta bajo HTTPS utilizando el dominio configurado:
@@ -296,15 +297,11 @@ El tráfico hacia la aplicación en producción se enruta bajo HTTPS utilizando 
 
 *Figura 10: Navegación pública cifrada mediante HTTPS en https://gorgojo-lms.duckdns.org/.*
 
----
-
 ### 3.4. Persistencia de Datos
 
 La persistencia de la base de datos de producción y los archivos cargados por los usuarios está asegurada a través del mapeo de volúmenes de Docker Compose gestionados por Dokploy en el disco de la máquina de GCP:
 *   **Base de Datos (MariaDB):** Los datos se almacenan de manera persistente en el volumen `mariadb-data` (mapeado a `/var/lib/mysql` dentro del contenedor).
 *   **Sitios y Adjuntos (Frappe/LMS):** Los archivos públicos y privados cargados por estudiantes y docentes, así como las configuraciones de los sitios, se resguardan en el volumen persistente `lms-sites` (mapeado a `/home/frappe/frappe-bench/sites` en el contenedor).
-
----
 
 ### 3.5. Descripción de los Archivos de Despliegue y Pipeline
 
@@ -317,3 +314,35 @@ El despliegue en producción se maneja de manera automatizada al hacer merge a l
 > [!TIP]
 > Los detalles y el código completo de los archivos de configuración (`pipeline.yml`, `Dockerfile` y `docker-compose.yml`) se encuentran registrados minuciosamente en la página de la wiki:
 > *   **[Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)**
+
+---
+
+## 4. Verificación y Evidencias del Despliegue
+
+### 4.1. Resumen de Estado de la Infraestructura
+
+| Componente | Proveedor / Servicio | Dirección / Acceso | Estado | Certificado SSL/TLS |
+|:---|:---|:---|:---:|:---:|
+| **Servidor VM** | GCP (`e2-custom-4-6144`) | IP Estática `34.176.254.123` | **Activo** | N/A |
+| **Panel Dokploy** | Dokploy Orquestador | `http://34.176.254.123:3000` | **Activo** | N/A (Regla Firewall 3000) |
+| **Aplicación Web** | Docker (`lms:stable`) | `https://gorgojo-lms.duckdns.org` | **Activo** | Let's Encrypt (HTTPS Válido) |
+| **Base de Datos** | MariaDB Container | Interno (Puerto 3306) | **Activo** | Volumen `mariadb-data` |
+| **DNS Dinámico** | DuckDNS.org | `gorgojo-lms.duckdns.org` | **Resuelto** | Mapeado a IP `34.176.254.123` |
+
+### 4.2. Evidencias de Conectividad y Servicios
+
+La infraestructura desplegada cuenta con verificación completa de operaciones:
+1.  **Entorno Local:** Conectividad confirmada en `http://localhost:8000` mediante Docker Compose local (Figura 1).
+2.  **Aprovisionamiento GCP:** Instancia de VM `mi-servidor` en ejecución constante con la IP estática `34.176.254.123` (Figuras 2 y 3).
+3.  **Firewall y Seguridad SSH:** Regla `permitir-dokploy-3000` habilitada y Docker Engine verificado vía terminal SSH (Figuras 4 y 5).
+4.  **Orquestación Dokploy:** Instancia Dokploy operativa en el puerto 3000 (Figuras 6 y 7).
+5.  **DNS y SSL en Producción:** Subdominio `gorgojo-lms.duckdns.org` resolviendo correctamente a la IP estática GCP y enrutado bajo HTTPS seguro con certificado Let's Encrypt en Dokploy (Figuras 8, 9 y 10).
+
+---
+
+## 5. Conclusiones y Recomendaciones
+
+1.  **Reserva de IP Estática:** Mantener la asignación de la dirección IP pública estática `34.176.254.123` en Google Cloud Platform para prevenir pérdidas de resolución de nombres en DuckDNS ante reinicios del servidor.
+2.  **Respaldo de Volúmenes Persistentes:** Realizar copias de seguridad periódicas de los volúmenes montados `mariadb-data` y `lms-sites` en el servidor host de GCP para garantizar la recuperabilidad en caso de fallos físicos o desastres.
+3.  **Renovación de Certificados SSL:** Verificar que el proxy inverso de Dokploy/Traefik mantenga la autorenovación de certificados Let's Encrypt activa antes de su expiración cada 90 días.
+4.  **Monitoreo de Recursos en GCP:** Evaluar de forma continua la utilización de CPU y memoria RAM de la instancia `e2-custom-4-6144` durante picos de tráfico de usuarios en la plataforma.
