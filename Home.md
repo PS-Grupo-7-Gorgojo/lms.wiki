@@ -59,7 +59,7 @@ Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las r
    *Guía técnica paso a paso para la configuración del entorno en localhost con Docker y producción en Google Cloud Platform.*
 
 ### HITO 3
-1. **[Plan de Pruebas de Sistema y Aceptación](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-de-Sistema-y-Aceptaci%C3%B3n)**
+1. **[Plan de Pruebas de Sistema](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-de-Sistema)**
    *Planificación de las pruebas de extremo a extremo (E2E) y los criterios de validación acordados con el usuario final.*
 2. **[Informe de Pruebas de Sistema Y Aceptación – FRAPPE LMS](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-Pruebas-de-Sistema-Y-Aceptaci%C3%B3n-%E2%80%93-FRAPPE-LMS)**
    *Resultados y conformidad de la validación integral del sistema sobre la plataforma Frappe LMS.*
