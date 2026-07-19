@@ -403,7 +403,8 @@ La ejecución del pipeline depende de variables automatizadas de GitHub, configu
     ```
 4.  **Monitoreo en GitHub:** Navegar a la pestaña **Actions** del repositorio para verificar la ejecución automática.
 
-![Monitoreo de Ejecución de GitHub Actions](URL_DE_LA_IMAGEN_AQUI)
+<img alt="image" src="https://github.com/user-attachments/assets/3badf623-8a96-4df1-9392-84dc6bae156c" />
+
 *Figura 1: Vista general de la pestaña Actions en GitHub mostrando la ejecución exitosa de la suite de pruebas automatizadas.*
 
 ### 6.2. Evidencias y Artefactos Generados
@@ -413,7 +414,8 @@ Cada ejecución del workflow produce las siguientes evidencias técnicas:
 *   **Artefacto `server-coverage`:** Archivo `coverage.xml` disponible para descarga durante 90 días en la plataforma de GitHub.
 *   **Reporte Histórico en Codecov:** Registro visual de tendencias de cobertura.
 
-![Artefacto de Cobertura Generado en GitHub Actions](URL_DE_LA_IMAGEN_AQUI)
+<img alt="image" src="https://github.com/user-attachments/assets/085dea10-1470-450d-a3b4-d0b9feffc084" />
+
 *Figura 2: Sección de artefactos de la ejecución en GitHub Actions con el paquete server-coverage disponible para descarga.*
 
 ### 6.3. Trazabilidad con Casos de Prueba Unitarios
