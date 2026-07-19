@@ -269,5 +269,34 @@ Además se reestructuró la agrupación en el plan de pruebas para reflejar con 
 | INT-027 | P2        | (3) Course + (4) Enrollment + (11) Badge + (13) MariaDB Index | Cadena completa: crear curso → matricular usuario → completar lección → badge → índice actualizado | Entorno limpio | 1. Crear curso con 1 lección<br>2. Matricular estudiante<br>3. Marcar lección completada | Verificar secuencialmente:<br>- Enrollment activo<br>- Progreso=100%<br>- Badge asignado (si aplica)<br>- Búsqueda encuentra curso por nuevo título |
 
 
+## 8. Estrategia de Ejecución por Tipos de Prueba
 
+Aunque los casos de prueba han sido diseñados y mapeados previamente en torno a los módulos de negocio (perspectiva funcional), para efectos de la **ejecución técnica en el backend de Frappe**, los escenarios se han agrupado en cinco grandes categorías (Tipos A - E). 
+
+Esta clasificación arquitectónica permite optimizar los scripts de prueba, organizar los *fixtures* (datos de preparación) y aislar el comportamiento de la infraestructura subyacente (MariaDB, Redis, Hooks).
+
+### Tipo A: Pruebas de API Directa
+* **Descripción:** Se enfocan en la validación de llamadas directas a los endpoints expuestos o métodos públicos del framework. Comprueban que los controladores reciban parámetros, procesen la lógica principal y persistan los datos base (DocTypes) correctamente.
+* **Casos de prueba incluidos:**
+  * INT-001, INT-002, INT-003, INT-004, INT-005, INT-008, INT-011, INT-015, INT-016.
+
+### Tipo B: Pruebas de Eventos y Hooks (Disparadores Automáticos)
+* **Descripción:** Validan la lógica reactiva de Frappe. En lugar de llamar a un método específico, las pruebas generan un cambio de estado en la base de datos y evalúan que los *hooks* del ciclo de vida (`on_update`, `validate`, `on_trash`) reaccionen en cascada de manera automática (ej. asignar insignias o emitir certificados tras completar un curso).
+* **Casos de prueba incluidos:**
+  * INT-006, INT-007, INT-009, INT-010, INT-013, INT-014, INT-019, INT-020.
+
+### Tipo C: Pruebas de Validación de Permisos y Seguridad
+* **Descripción:** Verifican las restricciones del Control de Acceso Basado en Roles (RBAC) de Frappe. Los scripts inician sesión simulando diferentes perfiles (`Course Creator`, `LMS Student`, `Moderator`) para asegurar que los usuarios no puedan acceder a registros de otros *batches* o saltarse las validaciones de negocio.
+* **Casos de prueba incluidos:**
+  * INT-021, INT-022.
+
+### Tipo D: Pruebas de Flujos Negativos y Manejo de Errores
+* **Descripción:** Evalúan la robustez, concurrencia y defensas del backend. Estas pruebas inyectan errores intencionales, peticiones concurrentes (para estresar los límites de cupos) o cargas duplicadas (validando la idempotencia en webhooks de pago) garantizando que el servidor maneje las excepciones sin colapsar.
+* **Casos de prueba incluidos:**
+  * INT-023, INT-024, INT-025.
+
+### Tipo E: Pruebas de Caché, Índices y Flujos Encadenados
+* **Descripción:** Validan la infraestructura transaccional de soporte. Verifican que la memoria temporal (`Redis Cache`) se invalide correctamente tras una actualización y que los motores de búsqueda avanzada (`MariaDB Index`) mantengan consistencia estructural, además de simular flujos largos de eventos encadenados.
+* **Casos de prueba incluidos:**
+  * INT-017, INT-018, INT-026, INT-027.
 
