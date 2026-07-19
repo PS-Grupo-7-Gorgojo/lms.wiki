@@ -10,9 +10,13 @@
 * [2. Entorno de Análisis Estático](#2-entorno-de-análisis-estático)
     * [2.1. Prerrequisitos e Infraestructura](#21-prerrequisitos-e-infraestructura)
     * [2.2. Descripción de Herramientas](#22-descripción-de-herramientas)
-    * [2.3. Instalación y Configuración del Plugin CNES Report](#23-instalación-y-configuración-del-plugin-cnes-report)
-    * [2.4. Integración en el Pipeline de CI/CD](#24-integración-en-el-pipeline-de-cicd)
-    * [2.5. Archivos de Configuración del Entorno](#25-archivos-de-configuración-del-entorno)
+    * [2.3. Instalación y Configuración del Servidor de SonarQube](#23-instalación-y-configuración-del-servidor-de-sonarqube)
+        * [2.3.1. Aprovisionamiento del Servicio en Dokploy](#231-aprovisionamiento-del-servicio-en-dokploy)
+        * [2.3.2. Configuración del Proyecto en la Interfaz de SonarQube](#232-configuración-del-proyecto-en-la-interfaz-de-sonarqube)
+        * [2.3.3. Configuración de Credenciales Secretas en GitHub](#233-configuración-de-credenciales-secretas-en-github)
+    * [2.4. Instalación y Configuración del Plugin CNES Report](#24-instalación-y-configuración-del-plugin-cnes-report)
+    * [2.5. Integración en el Pipeline de CI/CD](#25-integración-en-el-pipeline-de-cicd)
+    * [2.6. Archivos de Configuración del Entorno](#26-archivos-de-configuración-del-entorno)
 * [3. Proceso de Ejecución](#3-proceso-de-ejecución)
     * [3.1. Flujo Automatizado en CI/CD](#31-flujo-automatizado-en-cicd)
     * [3.2. Generación del Reporte Ejecutivo con CNES Report](#32-generación-del-reporte-ejecutivo-con-cnes-report)
@@ -93,7 +97,44 @@ El servidor principal de SonarQube se encuentra alojado en un Servidor Privado V
 2.  **SonarQube Scan Action (`SonarSource/sonarqube-scan-action`):** Runner ejecutor en el pipeline de GitHub Actions que analiza el árbol de fuentes local, aplica los patrones de inclusión/exclusión y envía el reporte al servidor.
 3.  **Plugin CNES Report (v5.0.4):** Extensión desarrollada por el CAT Lab (Centre National d'Études Spatiales) que convierte las métricas internas de la API de SonarQube en reportes ejecutivos en formatos Markdown (`.md`), Word (`.docx`), Excel (`.xlsx`) y CSV.
 
-### 2.3. Instalación y Configuración del Plugin CNES Report
+### 2.3. Instalación y Configuración del Servidor de SonarQube
+
+Para garantizar la autonomía, aislamiento de procesos y rendimiento del entorno de análisis estático, el servidor de SonarQube se desplegó como un servicio independiente en Dokploy sobre la infraestructura VPS en GCP.
+
+#### 2.3.1. Aprovisionamiento del Servicio en Dokploy
+1.  Ingresar al panel de administración web de **Dokploy** (`http://34.176.254.123:3000`).
+2.  Navegar al proyecto correspondiente y hacer clic en **Create Service -> Compose** (nombrando el servicio `sonarqube-stack` para mantenerlo aislado de la aplicación principal).
+3.  Ingresar la configuración oficial optimizada de Docker Compose (`sonarqube/docker-compose.yml`), la cual despliega los contenedores enlazados de PostgreSQL 15 y SonarQube Community Edition.
+4.  Guardar los cambios y presionar el botón **Deploy**.
+5.  Generar la URL pública dinámica en Dokploy utilizando el servicio `sslip.io` (`http://frappe-lms-sonarqubestack-1ja3ka-3f901c-34-176-254-123.sslip.io/`).
+
+<img src="ruta_o_url_de_la_imagen_despliegue_dokploy_sonar.png" alt="Despliegue de sonarqube-stack en Dokploy" width="100%" />
+*Figura 2: Creación y despliegue del servicio sonarqube-stack en Dokploy (GCP)*
+
+#### 2.3.2. Configuración del Proyecto en la Interfaz de SonarQube
+1.  Una vez iniciado el contenedor, acceder desde el navegador a la URL pública del servicio.
+2.  Iniciar sesión con las credenciales por defecto (`Usuario: admin` / `Contraseña: admin`) y realizar el cambio de contraseña solicitado inmediatamente.
+3.  En la pantalla principal, seleccionar la opción **Manually** (Crear proyecto manualmente).
+4.  Definir los identificadores del proyecto:
+    *   **Project Key:** `frappe-lms`
+    *   **Display Name:** `Frappe LMS`
+5.  En la sección **Analysis Method**, seleccionar la opción **With GitHub Actions**.
+6.  Seguir el asistente interactivo para generar el token de acceso del proyecto (**SonarQube Token**) y copiar la clave generada.
+
+<img src="ruta_o_url_de_la_imagen_config_proyecto_sonar.png" alt="Configuración manual del proyecto frappe-lms en SonarQube" width="100%" />
+*Figura 3: Configuración manual del proyecto frappe-lms y generación del token en SonarQube*
+
+#### 2.3.3. Configuración de Credenciales Secretas en GitHub
+Para que el pipeline de integración continua pueda transmitir los resultados de análisis estático hacia el servidor en GCP, se registraron los secretos de autenticación en el repositorio:
+1.  Ingresar al repositorio oficial en GitHub -> **Settings -> Secrets and variables -> Actions**.
+2.  Agregar las siguientes variables secretas (**Repository secrets**):
+    *   `SONAR_TOKEN`: Token de acceso único generado previamente en la interfaz de SonarQube.
+    *   `SONAR_HOST_URL`: URL pública del servidor SonarQube (`http://frappe-lms-sonarqubestack-1ja3ka-3f901c-34-176-254-123.sslip.io/`).
+
+<img src="ruta_o_url_de_la_imagen_secrets_github_sonar.png" alt="Registro de secretos en GitHub Actions" width="100%" />
+*Figura 4: Registro de los secretos SONAR_TOKEN y SONAR_HOST_URL en la configuración de GitHub Actions*
+
+### 2.4. Instalación y Configuración del Plugin CNES Report
 
 La instalación del plugin se realizó mediante la copia directa del artefacto ejecutable JAR dentro del volumen persistente del contenedor de SonarQube en Dokploy:
 
@@ -114,22 +155,20 @@ La instalación del plugin se realizó mediante la copia directa del artefacto e
 
 <img alt="image" src="https://github.com/user-attachments/assets/fec97f40-35b1-4047-a690-42d43fc9537b" />
 
-*Figura 2: Interfaz web de SonarQube mostrando la opción instalada de CNES Report bajo el menú More*
+*Figura 5: Interfaz web de SonarQube mostrando la opción instalada de CNES Report bajo el menú More*
 
-### 2.4. Integración en el Pipeline de CI/CD
+### 2.5. Integración en el Pipeline de CI/CD
 
-El análisis de SonarQube se integró como una etapa obligatoria (job) dentro del flujo de integración continua en `.github/workflows/pipeline.yml`.
+La ejecución del análisis estático se integra en la cadena de integración continua como un mecanismo de control de calidad automatizado previo al empaquetamiento y despliegue:
 
-*   **Secretos configurados en GitHub (`Settings -> Secrets and variables -> Actions`):**
-    *   `SONAR_TOKEN`: Token de autenticación único generado en la interfaz web de SonarQube para el proyecto `frappe-lms`.
-    *   `SONAR_HOST_URL`: Dirección pública del servidor SonarQube (`http://frappe-lms-sonarqubestack-1ja3ka-3f901c-34-176-254-123.sslip.io`).
-*   **Puerta de Calidad (Quality Gate):** El parámetro `sonar.qualitygate.wait=true` detiene la ejecución del pipeline si el escaneo no cumple con el Quality Gate. En consecuencia, si existen errores críticos, la etapa `build` se bloquea y se evita la publicación de imágenes en GHCR o la actualización en producción via Dokploy.
+*   **Orquestación de Dependencias:** El job `sonar` se ejecuta de forma secuencial inmediatamente después de `tests-suite`, aprovechando el artefacto `coverage.xml` empaquetado durante las pruebas unitarias e integración.
+*   **Evaluación y Bloqueo (Quality Gate):** Mediante la directiva `sonar.qualitygate.wait=true`, la acción `sonarqube-scan-action` consulta el veredicto del servidor en GCP. Si el escaneo detecta vulnerabilidades bloqueantes o no cumple las métricas del Quality Gate, el pipeline aborta la ejecución y detiene la etapa `build`, impidiendo la publicación de imágenes en GHCR y el despliegue automático en Dokploy.
 
 <img alt="image" src="https://github.com/user-attachments/assets/4b8dd0f1-5a65-4a62-b7c3-5d83f9facf31" />
 
-*Figura 3: Ejecución automatizada del Job SonarQube Analysis dentro del pipeline de GitHub Actions*
+*Figura 6: Ejecución automatizada del Job SonarQube Analysis dentro del pipeline de GitHub Actions*
 
-### 2.5. Archivos de Configuración del Entorno
+### 2.6. Archivos de Configuración del Entorno
 
 #### Archivo `sonarqube/docker-compose.yml`
 
@@ -321,7 +360,7 @@ La siguiente tabla resume los resultados cuantitativos consolidados obtenidos en
 
 <img alt="image" src="https://github.com/user-attachments/assets/00c59bf7-f27b-495e-9a3e-4d0e4dd3ecd6" />
 
-*Figura 4: Dashboard principal de métricas en la interfaz de SonarQube para el proyecto Frappe LMS*
+*Figura 7: Dashboard principal de métricas en la interfaz de SonarQube para el proyecto Frappe LMS*
 
 ### 5.2. Evaluación por Categorías de Calidad
 
@@ -339,7 +378,7 @@ En esta sección se presentan los análisis gráficos de distribución generados
 
 <img height="500" alt="image" src="https://github.com/user-attachments/assets/44144d8f-4d7d-4e2f-b73b-be905af392b1" />
 
-*Figura 5: Gráfico circular de distribución de problemas por tipo en Frappe LMS (CNES Report)*
+*Figura 8: Gráfico circular de distribución de problemas por tipo en Frappe LMS (CNES Report)*
 
 *   **Distribución de Datos:**
     *   **CODE_SMELL:** $92\%$ (664 problemas)
@@ -352,7 +391,7 @@ En esta sección se presentan los análisis gráficos de distribución generados
 
 <img height="500" alt="image" src="https://github.com/user-attachments/assets/5cc1543b-e897-40ff-8da1-89685680d1cb" />
 
-*Figura 6: Gráfico circular de distribución de problemas por severidad en Frappe LMS (CNES Report)*
+*Figura 9: Gráfico circular de distribución de problemas por severidad en Frappe LMS (CNES Report)*
 
 *   **Distribución de Datos:**
     *   **MINOR:** $40\%$ (286 problemas)
@@ -383,7 +422,7 @@ Se identificaron un total de **11 vulnerabilidades de seguridad** divididas de l
 
 <img alt="image" src="https://github.com/user-attachments/assets/b6198bbe-f03a-464f-b9e0-0fc7dab40cb6" />
 
-*Figura 7: Detalle de vulnerabilidades de seguridad identificadas*
+*Figura 10: Detalle de vulnerabilidades de seguridad identificadas*
 
 ### 6.2. Bugs de Fiabilidad
 
@@ -396,7 +435,7 @@ Se registran **48 tipos de errores (Bugs)** categorizados por su nivel de severi
 
 <img alt="image" src="https://github.com/user-attachments/assets/7a75d211-6bad-4e62-8fdc-09b56bb86497" />
 
-*Figura 8: Inspección de código del Bug Bloqueante (Blocker) relativo al uso de operadores en tipos incompatibles*
+*Figura 11: Inspección de código del Bug Bloqueante (Blocker) relativo al uso de operadores en tipos incompatibles*
 
 #### Bugs de Severidad Major (34 instancias)
 
@@ -437,7 +476,7 @@ Se identificaron **664 Code Smells** en el análisis detallado de CNES Report, d
 
 <img alt="image" src="https://github.com/user-attachments/assets/cb8a69a8-353b-440b-ac1c-b1d8bc8f061b" />
 
-*Figura 9: Listado de Code Smells por duplicación en el panel de SonarQube*
+*Figura 12: Listado de Code Smells por duplicación en el panel de SonarQube*
 
 #### Code Smells Major (213 instancias - Principales hallazgos)
 
@@ -471,7 +510,7 @@ El volumen de código inspeccionado en Frappe LMS asciende a **55,774 líneas ej
 
 <img alt="image" src="https://github.com/user-attachments/assets/1b4d56bf-6a8b-419f-bd8d-b879efbc1ded" />
 
-*Figura 10: Grafico de distribución de líneas de código por lenguaje de programación en Frappe LMS*
+*Figura 13: Gráfico de distribución de líneas de código por lenguaje de programación en Frappe LMS*
 
 #### Estadísticas Adicionales de Volumen, Duplicación y Cobertura
 
@@ -486,11 +525,11 @@ El volumen de código inspeccionado en Frappe LMS asciende a **55,774 líneas ej
 
 <img alt="image" src="https://github.com/user-attachments/assets/a379cec7-ea98-49d8-a202-e623455fb1ce" />
 
-*Figura 11: Gráfico de dispersión de duplicación de código (0.8%)*
+*Figura 14: Gráfico de dispersión de duplicación de código (0.8%)*
 
 <img alt="image" src="https://github.com/user-attachments/assets/3af85741-1baf-440c-99fc-a3eb9d79113a" />
 
-*Figura 12: Métricas de cobertura de pruebas (26.6%)*
+*Figura 15: Métricas de cobertura de pruebas (26.6%)*
 
 ---
 
