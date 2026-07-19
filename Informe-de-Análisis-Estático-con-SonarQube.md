@@ -490,7 +490,7 @@ El volumen de código inspeccionado en Frappe LMS asciende a **55,774 líneas ej
 
 <img alt="image" src="https://github.com/user-attachments/assets/3af85741-1baf-440c-99fc-a3eb9d79113a" />
 
-*Figura 11: Métricas de cobertura de pruebas (26.6%)*
+*Figura 12: Métricas de cobertura de pruebas (26.6%)*
 
 ---
 
