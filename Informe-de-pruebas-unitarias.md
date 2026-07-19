@@ -1,22 +1,25 @@
-# Informe de Pruebas Unitarias — Frappe LMS
-
-## Índice General del Documento
-
-1. [Introducción](#1-introducción)
-   - [1.1. Propósito](#11-propósito)
-   - [1.2. Alcance](#12-alcance)
-   - [1.3. Referencias](#13-referencias)
-2. [Entorno de Pruebas](#2-entorno-de-pruebas)
-   - [2.1. Configuración](#21-configuración)
-   - [2.2. Limitaciones](#22-limitaciones)
-3. [Resultados de Ejecución](#3-resultados-de-ejecución)
-4. [Resultados de Cobertura](#4-resultados-de-cobertura)
-   - [4.1. Resumen de Cobertura por Módulo](#41-resumen-de-cobertura-por-módulo)
-   - [4.2. Integración con Codecov](#43-integración-con-codecov)
+# INFORME DE PRUEBAS UNITARIAS – FRAPPE LMS
 
 ---
 
-## Índice de Resultados de Ejecución (Sección 3)
+# Índice
+* [1. Introducción](#1-introducción)
+    * [1.1. Propósito](#11-propósito)
+    * [1.2. Alcance](#12-alcance)
+    * [1.3. Referencias](#13-referencias)
+* [2. Entorno y Especificaciones de Pruebas](#2-entorno-y-especificaciones-de-pruebas)
+    * [2.1. Configuración del Entorno](#21-configuración-del-entorno)
+    * [2.2. Limitaciones del Entorno](#22-limitaciones-del-entorno)
+* [3. Resultados de Cobertura de Código](#3-resultados-de-cobertura-de-código)
+    * [3.1. Resumen de Cobertura por Módulo](#31-resumen-de-cobertura-por-módulo)
+    * [3.2. Integración con Codecov](#32-integración-con-codecov)
+* [4. Resumen Ejecutivo de Ejecución de Pruebas](#4-resumen-ejecutivo-de-ejecución-de-pruebas)
+* [5. Resultados Detallados por Módulo (Casos de Prueba y Evidencias)](#5-resultados-detallados-por-módulo-casos-de-prueba-y-evidencias)
+* [6. Conclusiones y Recomendaciones](#6-conclusiones-y-recomendaciones)
+
+---
+
+## Índice de Resultados Detallados por Módulo (Sección 5)
 
 - [LMS Course](#lms-course)
   - [UT-LMS-CRS-001](#ut-lms-crs-001): **Método:** `LMSCourse.validate_published()` – Curso con `published=True` y `published_on` vacío asigna la fecha actual.
@@ -525,17 +528,18 @@
 
 ## 1. Introducción
 
+El presente informe tiene como objetivo documentar la ejecución y dejar constancia de los resultados obtenidos, el comportamiento de la lógica interna y el grado de cumplimiento de las especificaciones en las **pruebas unitarias** realizadas sobre la plataforma **Frappe Learning (LMS)**.
+
 ### 1.1. Propósito
 
-El presente informe tiene como objetivo documentar la ejecución y dejar constancia de los resultados obtenidos, el comportamiento de la lógica interna y el grado de cumplimiento de las especificaciones en las **pruebas unitarias** realizadas sobre la plataforma **Frappe Learning (LMS)**. El propósito fundamental de este documento es definir, estructurar y registrar el diseño de casos de prueba unitarios para asegurar la robustez, estabilidad y correcto funcionamiento de los componentes individuales del software (clases, métodos, hooks de DocTypes y endpoints de la API) mediante la aplicación de pruebas de caja blanca y validaciones a nivel de backend, proporcionando información clave sobre la calidad estructural del producto. Se busca garantizar que el núcleo de negocio de la plataforma —incluyendo la gestión de cursos, asignaciones, calificaciones de quizzes, emisión de certificados y utilidades del sistema— responda de manera óptima y libre de regresiones ante cambios en el código.
+El propósito fundamental de este documento es definir, estructurar y registrar el diseño de casos de prueba unitarios para asegurar la robustez, estabilidad y correcto funcionamiento de los componentes individuales del software (clases, métodos, hooks de DocTypes y endpoints de la API) mediante la aplicación de pruebas de caja blanca y validaciones a nivel de backend, proporcionando información clave sobre la calidad estructural del producto.
 
 Entre los objetivos específicos de este documento se incluyen:
-
 * **Validar el comportamiento de métodos y funciones críticas** del LMS a nivel unitario, asegurando que las reglas de negocio implementadas en Python se ejecuten de acuerdo con lo especificado.
 * **Garantizar la integridad de los flujos de datos y transiciones de estado** internos (por ejemplo, cambios de estado en las entregas de tareas, solicitudes de certificados y asignaciones de insignias).
 * **Verificar el correcto funcionamiento de las funciones utilitarias y de cálculo** mediante la inyección estructurada de entradas válidas, inválidas y valores límite en un entorno de pruebas controlado.
-* **Proporcionar una base de pruebas de regresión automatizables** que sirva de guía para mantener la estabilidad del sistema durante el desarrollo continuo y la incorporación de nuevas características al LMS.
-* **Medir y monitorear la cobertura de código (Code Coverage) mediante Codecov**, asegurando que las pruebas cubran de manera exhaustiva las líneas de código del backend y previniendo regresiones de calidad.
+* **Proporcionar una base de pruebas de regresión automatizables** que sirva de guía para mantener la estabilidad del sistema durante el desarrollo continuo.
+* **Medir y monitorear la cobertura de código (Code Coverage) mediante Codecov**, asegurando que las pruebas cubran de manera exhaustiva las líneas de código del backend.
 
 ### 1.2. Alcance
 
@@ -545,56 +549,121 @@ El alcance de este informe de pruebas se circunscribe a la verificación de la l
 2. **LMS Badge / LMS Badge Assignment:** Reglas de otorgamiento y asignación automática de insignias a estudiantes.
 3. **LMS Assignment Submission:** Control de estados de entrega, límites de carga de archivos y lógica de calificación de tareas.
 4. **LMS www:** Rutas del portal web, renderizado de páginas públicas y lógica de control de acceso a cursos.
-5. **LMS Quiz:** Lógica interna de calificación de cuestionarios, intentos máximos permitidos y evaluación de respuestas.
+5. **LMS Quiz / LMS Question / LMS Quiz Submission:** Lógica interna de calificación de cuestionarios, intentos máximos permitidos y evaluación de respuestas.
 6. **LMS Utils:** Funciones de formateo de fechas, cálculo de progreso, parseo de URLs y validaciones de tipos de datos.
 7. **LMS API:** Endpoints REST expuestos, permisos de acceso por rol y payloads de entrada/salida.
-8. **LMS Batch:** Creación de cohortes, límites de capacidad de estudiantes y control de fechas de inicio/fin.
+8. **LMS Batch / LMS Batch Enrollment:** Creación de cohortes, límites de capacidad de estudiantes y control de fechas de inicio/fin.
+9. **LMS Certificate:** Emisión, permisos y validación de elegibilidad de titulación.
+10. **Course Evaluator:** Agenda, superposición de horarios y asignación de roles a evaluadores.
 
 **Fuera de alcance:** Quedan excluidas de este documento las pruebas visuales y de interfaz de usuario (UI/UX), las pruebas de integración de extremo a extremo (E2E) que requieran simulación visual del navegador, las pruebas no funcionales (desempeño, seguridad de la infraestructura Cloud, concurrencia extrema) y cualquier validación que involucre servicios externos de terceros no emulados o mockeados.
 
 ### 1.3. Referencias
 
-El diseño y ejecución de las pruebas unitarias de Frappe Learning LMS se basan en los siguientes documentos y recursos de referencia:
-
-* **Documento de Requisitos de Software (SRS):** Especificación de requisitos funcionales y de negocio que sirvió de base para definir las reglas validadas en cada prueba. Disponible en: [SRS - Wiki Gorgojo](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Documento-Requisitos-de-Software)
-* **Guía de Pruebas de Frappe Framework:** Documentación oficial para el desarrollo y ejecución de pruebas unitarias usando el bench y la suite integrada. Disponible en: [Frappe Framework Testing Guide](https://frappeframework.com/docs/user/en/testing)
-* **Módulos del proyecto:** Estructura técnica de DocTypes y sus ganchos (hooks) programáticos. Disponible en: [Módulos del Proyecto - Wiki Gorgojo](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/M%C3%B3dulos-del-proyecto)
+* [Plan de Pruebas Unitarias](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-Unitarias)
+* [Documento de Despliegue](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Documento-de-Despliegue)
+* [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)
+* [Automatización de Pruebas Unitarias con GitHub Actions](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Automatizaci%C3%B3n-de-Pruebas-Unitarias-con-GitHub-Actions)
+* [Informe de Análisis Estático con SonarQube](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-An%C3%A1lisis-Est%C3%A1tico-con-SonarQube)
+* [SRS - Wiki Gorgojo](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Documento-Requisitos-de-Software)
+* Guía de Pruebas de Frappe Framework: [https://frappeframework.com/docs/user/en/testing](https://frappeframework.com/docs/user/en/testing)
 
 ---
 
-## 2. Entorno de Pruebas
+## 2. Entorno y Especificaciones de Pruebas
 
-### 2.1. Configuración
+### 2.1. Configuración del Entorno
 
 Para garantizar la fiabilidad y repetibilidad de las pruebas unitarias, se ha establecido un entorno de pruebas automatizado que aísla la base de datos y la lógica de ejecución. Este entorno permite ejecutar pruebas a nivel de código fuente en un contenedor de desarrollo local sin alterar datos reales y asegurando que cada prueba comience y termine en un estado consistente gracias a la gestión transaccional automática de Frappe.
 
-**Configuración de la Arquitectura del Entorno:**
-La ejecución de las pruebas se realizó de forma local en un entorno virtualizado utilizando **Docker** bajo la arquitectura de **Frappe Bench**. Los componentes clave de este entorno de pruebas son:
-
-1. **Contenedor MariaDB:** Motor de base de datos relacional. Durante la ejecución de las pruebas, Frappe crea una base de datos temporal de pruebas basada en el esquema de la aplicación, ejecutando las migraciones correspondientes.
-2. **Contenedor Redis:** Encargado del almacenamiento en caché y la gestión de colas de tareas asíncronas para evaluar tareas en segundo plano en modo síncrono/aislado.
-3. **Contenedor Frappe LMS:** Servidor de ejecución que hospeda el entorno de **Frappe Bench** y en el cual se ejecuta el comando de pruebas unitarias.
+**Arquitectura del Entorno:**
+La ejecución de las pruebas se realizó de forma local en un entorno virtualizado utilizando **Docker** bajo la arquitectura de **Frappe Bench**:
+1. **Contenedor MariaDB:** Motor de base de datos relacional. Durante la ejecución de las pruebas, Frappe crea una base de datos temporal de pruebas basada en el esquema de la aplicación.
+2. **Contenedor Redis:** Almacenamiento en caché y gestión de colas de tareas asíncronas para evaluar tareas en segundo plano.
+3. **Contenedor Frappe LMS:** Servidor de ejecución que hospeda el entorno de **Frappe Bench** y en el cual se ejecuta la suite de pruebas unitarias.
 
 **Herramientas y Framework de Pruebas:**
-
-* **Framework de Pruebas de Frappe:** Basado en la biblioteca estándar `unittest` de Python, que permite estructurar las pruebas en clases derivadas de `UnitTestCase`.
+* **Framework de Pruebas de Frappe:** Basado en la biblioteca estándar `unittest` de Python (`UnitTestCase`).
 * **Comando de Ejecución:** `bench --site lms.localhost run-tests --app lms --coverage`
-* **Gestión de Base de Datos:** Aislamiento transaccional nativo. Después de cada método de prueba, Frappe ejecuta un rollback automático (`frappe.db.rollback()`) para descartar cualquier modificación realizada sobre la base de datos de pruebas.
+* **Gestión de Base de Datos:** Aislamiento transaccional nativo. Después de cada método de prueba, Frappe ejecuta un rollback automático (`frappe.db.rollback()`).
 
-**Sistemas Operativos Utilizados:**
-La inicialización del contenedor de desarrollo y la ejecución de la suite de pruebas unitarias se validaron sobre:
-* **Windows 11 Home Single Language** (bajo WSL2 - WSL2 Ubuntu).
-* **Windows 10 Pro** (bajo WSL2 - WSL2 Ubuntu).
+### 2.2. Limitaciones del Entorno
 
-### 2.2. Limitaciones
-
-* **Aislamiento de la Base de Datos:** Aunque la mayoría de las pruebas se ejecutan bajo rollback transaccional automático, ciertas operaciones que realicen confirmaciones explícitas de base de datos (`frappe.db.commit()`) o que alteren el esquema físico (DDL) pueden interferir con el aislamiento y requerir limpieza explícita en métodos `tearDown`.
-* **Simulación de Terceros (Mocking):** Los servicios externos, tales como integraciones con pasarelas de pago, servicios de correo SMTP y APIs de almacenamiento de video externas, se evalúan mediante simulaciones (`unittest.mock`), por lo que no se valida su comportamiento real en red viva o posibles fallas de comunicación externa.
-* **Contexto de Sesión de Usuario:** La simulación de permisos de usuario y roles se realiza programáticamente cambiando el usuario activo en el hilo de ejecución (`frappe.set_user()`). Esto puede diferir sutilmente del manejo de sesiones basado en cookies y cabeceras HTTP que ocurre en solicitudes reales del navegador.
+* **Aislamiento de la Base de Datos:** Las operaciones con confirmaciones explícitas (`frappe.db.commit()`) o cambios DDL requieren limpieza manual en el método `tearDown`.
+* **Simulación de Terceros (Mocking):** Las pasarelas de pago, servicios de correo SMTP y APIs de almacenamiento se evalúan mediante simulaciones (`unittest.mock`).
+* **Contexto de Sesión de Usuario:** La simulación de permisos se realiza programáticamente cambiando el usuario activo en el hilo de ejecución (`frappe.set_user()`).
 
 ---
 
-## 3. Resultados de Ejecución
+## 3. Resultados de Cobertura de Código
+
+La medición de la cobertura de código se realiza de forma automatizada durante la ejecución de las pruebas unitarias en el servidor de integración continua (CI/CD). Los reportes generados en formato XML (`coverage.xml`) son procesados y centralizados en el panel del proyecto en **Codecov** para su análisis histórico e interactivo.
+
+### 3.1. Resumen de Cobertura por Módulo
+
+A continuación se detallan los componentes y controladores críticos bajo prueba registrados en el panel de Codecov:
+
+| Módulo / Componente | Archivo de Código | Cobertura de Líneas (%) |
+|:---|:---|:---:|
+| **LMS Course** | `lms_course.py` | 68.14% |
+| **LMS Quiz** | `lms_quiz.py` | 95.45% |
+| **LMS Enrollment** | `lms_enrollment.py` | 84.31% |
+| **LMS Utils** | `utils.py` | 87.29% |
+| **LMS API** | `api.py` | 91.72% |
+| **LMS Badge** | `lms_badge.py` | 96.83% |
+| **LMS Badge Assignment** | `lms_badge_assignment.py` | 100.00% |
+| **LMS Assignment Submission**| `lms_assignment_submission.py` | 100.00% |
+| **LMS Batch** | `lms_batch.py` | 100.00% |
+| **LMS Batch Enrollment** | `lms_batch_enrollment.py` | 80.00% |
+| **LMS Quiz Submission** | `lms_quiz_submission.py` | 100.00% |
+| **LMS Certificate** | `lms_certificate.py` | 63.41% |
+| **LMS Course Progress** | `lms_course_progress.py` | 100.00% |
+| **LMS Question** | `lms_question.py` | 100.00% |
+| **Course Evaluator** | `course_evaluator.py` | 48.62% |
+| **LMS WWW** | `_lms.py` / plantillas | 99.21% |
+
+* **Cobertura Total del Proyecto:** **85.71%**.
+
+![Gráfico de Cobertura de Codecov](https://github.com/user-attachments/assets/3c76875b-e786-48b1-8be3-8dc7063d6be4)
+*Figura 1: Gráfico de cobertura histórica e interactiva del repositorio en Codecov.*
+
+### 3.2. Integración con Codecov
+
+El workflow automatizado en GitHub Actions (`Coverage Wrap Up`) se encarga de subir los resultados XML directamente a Codecov. La insignia de cobertura dinámica refleja el estado del repositorio en tiempo real:
+
+[![codecov](https://codecov.io/gh/PS-Grupo-7-Gorgojo/lms/graph/badge.svg?token=AISJXDCFEO)](https://codecov.io/gh/PS-Grupo-7-Gorgojo/lms)
+
+* **Enlace al Panel de Codecov:** [Dashboard del Proyecto en Codecov](https://codecov.io/gh/PS-Grupo-7-Gorgojo/lms)
+
+---
+
+## 4. Resumen Ejecutivo de Ejecución de Pruebas
+
+La siguiente tabla resume los resultados cuantitativos consolidados obtenidos en la ejecución automatizada de la suite de pruebas unitarias sobre los controladores y DocTypes de **Frappe LMS**:
+
+| Módulo / Doctype | Casos de Prueba Ejecutados | Casos Aprobados (ÉXITO) | Casos Fallidos | Porcentaje de Éxito | Estado de la Suite |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| **LMS Course** | 19 | 19 | 0 | 100% | **ÉXITO** |
+| **LMS Course Progress** | 3 | 3 | 0 | 100% | **ÉXITO** |
+| **LMS Enrollment** | 7 | 7 | 0 | 100% | **ÉXITO** |
+| **LMS Badge** | 22 | 22 | 0 | 100% | **ÉXITO** |
+| **LMS Badge Assignment** | 12 | 12 | 0 | 100% | **ÉXITO** |
+| **LMS Certificate** | 6 | 6 | 0 | 100% | **ÉXITO** |
+| **LMS Assignment Submission** | 18 | 18 | 0 | 100% | **ÉXITO** |
+| **LMS WWW** | 23 | 23 | 0 | 100% | **ÉXITO** |
+| **LMS Quiz** | 15 | 15 | 0 | 100% | **ÉXITO** |
+| **LMS Question** | 5 | 5 | 0 | 100% | **ÉXITO** |
+| **LMS Quiz Submission** | 4 | 4 | 0 | 100% | **ÉXITO** |
+| **Course Evaluator** | 6 | 6 | 0 | 100% | **ÉXITO** |
+| **LMS Utils** | 203 | 203 | 0 | 100% | **ÉXITO** |
+| **LMS API** | 96 | 96 | 0 | 100% | **ÉXITO** |
+| **LMS Batch** | 25 | 25 | 0 | 100% | **ÉXITO** |
+| **LMS Batch Enrollment** | 8 | 8 | 0 | 100% | **ÉXITO** |
+| **TOTALES CONSOLIDADOS** | **472** | **472** | **0** | **100%** | **PASSED (Aprobado)** |
+
+---
+
+## 5. Resultados Detallados por Módulo (Casos de Prueba y Evidencias)
 
 # LMS Course
 
@@ -6442,42 +6511,10 @@ bench --site lms.localhost run-tests --app lms --module lms.lms.doctype.lms_batc
 
 ---
 
-## 4. Resultados de Cobertura
+## 6. Conclusiones y Recomendaciones
 
-La medición de la cobertura de código se realiza de forma automatizada durante la ejecución de las pruebas unitarias en el servidor de integración continua (CI/CD). Los reportes generados en formato XML (`coverage.xml`) son procesados y centralizados en el panel del proyecto en **Codecov** para su análisis histórico e interactivo.
+1. **Mantenimiento de la Cobertura de Código:** Mantener la meta de cobertura del proyecto por encima del **80.0%** (actualmente en **85.71%**) para prevenir la acumulación de Deuda Técnica en nuevos módulos.
+2. **Ejecución Automatizada Continua:** Garantizar que el job `Server Tests Suite` se ejecute y apruebe en el 100% de los Pull Requests hacia `develop` y `main` antes de autorizar cualquier merge.
+3. **Aislamiento e Idempotencia:** Asegurar que los métodos de prueba mantengan la independencia transaccional mediante el mecanismo de rollback automático de Frappe (`frappe.db.rollback()`).
+4. **Trazabilidad de Casos de Prueba:** Mantener la correspondencia directa entre las claves de prueba documentadas (`UT-LMS-*`) y las implementaciones de métodos de prueba en los archivos `test_*.py`.
 
-### 4.1. Resumen de Cobertura por Módulo
-
-A continuación se detallan los componentes y controladores críticos bajo prueba registrados en el panel de Codecov:
-
-| Módulo / Componente | Archivo de Código | Cobertura de Líneas (%) |
-| :--- | :--- | :--- |
-| **LMS Course** | `lms_course.py` | 68.14% |
-| **LMS Quiz** | `lms_quiz.py` | 95.45% |
-| **LMS Enrollment** | `lms_enrollment.py` | 84.31% |
-| **LMS Utils** | `utils.py` | 87.29% |
-| **LMS API** | `api.py` | 91.72% |
-| **LMS Badge** | `lms_badge.py` | 96.83% |
-| **LMS Badge Assignment** | `lms_badge_assignment.py` | 100.00% |
-| **LMS Assignment Submission**| `lms_assignment_submission.py` | 100.00% |
-| **LMS Batch** | `lms_batch.py` | 100.00% |
-| **LMS Batch Enrollment** | `lms_batch_enrollment.py` | 80.00% |
-| **LMS Quiz Submission** | `lms_quiz_submission.py` | 100.00% |
-| **LMS Certificate** | `lms_certificate.py` | 63.41% |
-| **LMS Course Progress** | `lms_course_progress.py` | 100.00% |
-| **LMS Question** | `lms_question.py` | 100.00% |
-| **Course Evaluator** | `course_evaluator.py` | 48.62% |
-| **LMS WWW** | `_lms.py` / plantillas | 99.21% |
-
-* **Cobertura Total del Proyecto:** **85.71%**.
-
-![Gráfico de Cobertura de Codecov](https://github.com/user-attachments/assets/3c76875b-e786-48b1-8be3-8dc7063d6be4)
-*Gráfico de cobertura histórica e interactiva del repositorio en Codecov.*
-
-### 4.2. Integración con Codecov
-
-El workflow automatizado en GitHub Actions (`Coverage Wrap Up`) se encarga de subir los resultados XML directamente a Codecov. La insignia de cobertura dinámica refleja el estado del repositorio en tiempo real:
-
-[![codecov](https://codecov.io/gh/PS-Grupo-7-Gorgojo/lms/graph/badge.svg?token=AISJXDCFEO)](https://codecov.io/gh/PS-Grupo-7-Gorgojo/lms)
-
-* **Enlace al Panel de Codecov:** [Dashboard del Proyecto en Codecov](https://codecov.io/gh/PS-Grupo-7-Gorgojo/lms)
