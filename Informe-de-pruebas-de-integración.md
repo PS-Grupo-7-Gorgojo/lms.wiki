@@ -465,7 +465,7 @@ A continuación, se presenta el estado global de la ejecución de los 27 casos d
 
 | Evidencia |
 | --- |
-| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/miguel/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_integration_chain/test_integration_chain01.png" /> <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/miguel/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_integration_chain/test_integration_chain01.png" /> <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/miguel/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_integration_chain/test_integration_chain03.png" /> |
+| <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/miguel/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_integration_chain/test_integration_chain01.png" /> <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/miguel/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_integration_chain/test_integration_chain01.png" /> <img width="500" alt="image" src="https://github.com/PS-Grupo-7-Gorgojo/lms/blob/miguel/lms/lms/tests/integration/Resultados%20de%20Pruebas%20Integraci%C3%B3n/test_integration_chain/test_integration_test03.png" /> |
 
 
 
