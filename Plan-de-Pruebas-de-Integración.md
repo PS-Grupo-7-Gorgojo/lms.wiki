@@ -114,6 +114,10 @@ Este documento define el plan, la estrategia, los recursos y los casos de prueba
 | 13 | Búsqueda MariaDB Index (Índice MariaDB) | (independiente) | Paralelo |
 
 El orden está definido por dependencias reales. Por ejemplo: no hay matrícula sin curso, no hay certificado sin evaluación completada. Los badges se prueban al final porque reaccionan a cambios en cualquier otro módulo.
+Además se reestructuró la agrupación en el plan de pruebas para reflejar con precisión las inteconexiones del sistema (DocTypes, Hooks y colas de procesos) que realmente se están sometiendo a estrés transaccional, alejándonos de la representación puramente visual o comercial de los módulos generales.
+
+
+
 
 ---
 
