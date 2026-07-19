@@ -260,7 +260,7 @@ Para disponer de un nombre de dominio público con resolución DNS gratuita vinc
     ping gorgojo-lms.duckdns.org
     ```
 
-<img width="1890" height="972" alt="image" src="https://github.com/user-attachments/assets/c57e2347-769f-4821-afa6-6d5169f72112" />
+<img alt="image" src="https://github.com/user-attachments/assets/c57e2347-769f-4821-afa6-6d5169f72112" />
 
 *Figura 8: Configuración del subdominio gorgojo-lms.duckdns.org vinculado a la IP 34.176.254.123 en DuckDNS.org.*
 
