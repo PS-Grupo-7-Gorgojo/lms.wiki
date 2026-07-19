@@ -135,7 +135,7 @@ Cuando Dokploy recibe la señal del webhook y recrea el contenedor de la aplicac
 
 *Figura 2: Vista del panel de administración en Dokploy VPS registrando el despliegue automático del contenedor de producción.*
 
-<img width="1914" height="976" alt="image" src="https://github.com/user-attachments/assets/5afe439e-7d4d-4f3c-8316-e61764dd35c5" />
+<img alt="image" src="https://github.com/user-attachments/assets/5afe439e-7d4d-4f3c-8316-e61764dd35c5" />
 
 *Figura 3: Interfaz principal de Frappe LMS desplegada y operativa en la URL pública de producción (gorgojo-lms.duckdns.org).*
 
