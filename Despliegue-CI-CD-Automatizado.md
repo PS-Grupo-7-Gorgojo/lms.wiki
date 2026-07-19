@@ -1,25 +1,28 @@
-# Despliegue CI/CD Automatizado
+# DESPLIEGUE CI/CD AUTOMATIZADO – FRAPPE LMS
+
+---
 
 # Índice
 * [1. Introducción](#1-introducción)
     * [1.1. Propósito](#11-propósito)
     * [1.2. Alcance](#12-alcance)
     * [1.3. Referencias](#13-referencias)
-* [2. Diagrama de Flujo Completo del CI/CD](#2-diagrama-de-flujo-completo-del-cicd)
+* [2. Arquitectura y Diagrama del Pipeline CI/CD](#2-arquitectura-y-diagrama-del-pipeline-cicd)
 * [3. Detalle de los Trabajos (Jobs) y Pasos del Pipeline](#3-detalle-de-los-trabajos-jobs-y-pasos-del-pipeline)
     * [3.1. Etapa 1: tests-suite (Server Tests Suite)](#31-etapa-1-tests-suite-server-tests-suite)
     * [3.2. Etapa 2: coverage (Coverage Wrap Up)](#32-etapa-2-coverage-coverage-wrap-up)
     * [3.3. Etapa 3: sonar (SonarQube Analysis)](#33-etapa-3-sonar-sonarqube-analysis)
     * [3.4. Etapa 4: build (Build & Push Docker Image)](#34-etapa-4-build-build--push-docker-image)
     * [3.5. Etapa 5: deploy (Trigger Deploy)](#35-etapa-5-deploy-trigger-deploy)
-* [4. Comportamiento del Arranque en el Servidor (CD en Dokploy)](#4-comportamiento-del-arranque-en-el-servidor-cd-en-dokploy)
+* [4. Comportamiento del CD en Dokploy (Servidor de Producción)](#4-comportamiento-del-cd-en-dokploy-servidor-de-producción)
 * [5. Configuración de Secretos en el Repositorio](#5-configuración-de-secretos-en-el-repositorio)
+* [6. Conclusiones y Recomendaciones](#6-conclusiones-y-recomendaciones)
 
 ---
 
 ## 1. Introducción
 
-Este documento describe detalladamente la solución técnica implementada para la automatización del flujo de integración continua (CI) y despliegue continuo (CD) del proyecto **Frappe LMS** en producción. El pipeline unifica las fases de ejecución de pruebas unitarias, análisis de cobertura, análisis estático con **SonarQube**, compilación de imágenes Docker y despliegue automático en caliente en el servidor de Google Cloud Platform (GCP) a través de la herramienta **Dokploy**.
+Este documento describe detalladamente la solución técnica implementada para la automatización del flujo de integración continua (CI) y despliegue continuo (CD) del proyecto **Frappe LMS** en producción. El pipeline unifica las fases de ejecución de pruebas unitarias, análisis de cobertura, análisis estático de código con **SonarQube**, compilación de imágenes Docker y despliegue automático en caliente en el servidor de Google Cloud Platform (GCP) a través de la herramienta **Dokploy**.
 
 El uso de prácticas de Integración Continua y Despliegue Continuo (CI/CD) es fundamental para garantizar que las nuevas características y correcciones se prueben de manera rigurosa y se desplieguen sin fricción en el entorno productivo.
 
@@ -40,12 +43,13 @@ El alcance cubre el diseño y la secuencia de GitHub Actions para el repositorio
 *   [Estrategia de Ramificación y Pull Requests](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Estrategia-de-Ramificaci%C3%B3n-y-Pull-Requests)
 *   [Automatización de Pruebas Unitarias con GitHub Actions](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Automatizaci%C3%B3n-de-Pruebas-Unitarias-con-GitHub-Actions)
 *   [Informe de Análisis Estático con SonarQube](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-An%C3%A1lisis-Est%C3%A1tico-con-SonarQube)
+*   [Informe de Pruebas Unitarias](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-pruebas-unitarias)
 *   Código fuente del pipeline: `.github/workflows/pipeline.yml`
 *   Documentación de GitHub Actions: [https://docs.github.com/actions](https://docs.github.com/actions)
 
 ---
 
-## 2. Diagrama de Flujo Completo del CI/CD
+## 2. Arquitectura y Diagrama del Pipeline CI/CD
 
 El siguiente gráfico ilustra la interacción entre el desarrollador, el pipeline de GitHub Actions, el servidor de SonarQube, el registro de imágenes de GitHub (GHCR) y el servidor de producción con Dokploy:
 
@@ -112,7 +116,7 @@ Es el paso final del pipeline y depende directamente del éxito de la compilaci�
 
 ---
 
-## 4. Comportamiento del Arranque en el Servidor (CD en Dokploy)
+## 4. Comportamiento del CD en Dokploy (Servidor de Producción)
 
 Cuando Dokploy recibe la señal del webhook y recrea el contenedor de la aplicación `frappe` utilizando la imagen con etiqueta `stable`, se ejecuta una secuencia interna automatizada de puesta en marcha:
 
@@ -129,7 +133,18 @@ Cuando Dokploy recibe la señal del webhook y recrea el contenedor de la aplicac
 
 Para resguardar las credenciales sensibles del pipeline, se configuraron los siguientes secretos en GitHub (`Settings -> Secrets and variables -> Actions`):
 
-*   `CODECOV_TOKEN`: Clave de vinculación para enviar los datos de cobertura del job `coverage` al dashboard de Codecov.
-*   `SONAR_TOKEN`: Token de autenticación para vincular las ejecuciones de escaneo del job `sonar` con el proyecto en el servidor de SonarQube.
-*   `SONAR_HOST_URL`: Dirección pública donde responde la instancia de SonarQube en GCP (`http://frappe-lms-sonarqubestack-1ja3ka-3f901c-34-176-254-123.sslip.io`).
-*   `DOKPLOY_WEBHOOK_URL`: Dirección HTTP única generada en la configuración de la aplicación dentro del panel Dokploy en GCP. Sirve para indicarle al servidor que inicie la actualización de la imagen Docker en producción.
+| Nombre del Secreto | Consumido por Job | Descripción y Propósito |
+|:---|:---|:---|
+| `CODECOV_TOKEN` | `coverage` | Clave de vinculación para enviar los datos de cobertura del job `coverage` al dashboard del proyecto en Codecov. |
+| `SONAR_TOKEN` | `sonar` | Token de autenticación para vincular las ejecuciones de escaneo del job `sonar` con el proyecto en el servidor de SonarQube. |
+| `SONAR_HOST_URL` | `sonar` | Dirección pública donde responde la instancia de SonarQube en GCP (`http://frappe-lms-sonarqubestack-1ja3ka-3f901c-34-176-254-123.sslip.io`). |
+| `DOKPLOY_WEBHOOK_URL` | `deploy` | Dirección HTTP única generada en la configuración de la aplicación dentro del panel Dokploy en GCP. Sirve para indicarle al servidor que inicie la actualización de la imagen Docker en producción. |
+
+---
+
+## 6. Conclusiones y Recomendaciones
+
+1.  **Protección de la Rama Principal:** Mantener la restricción de que solo las construcciones con Quality Gate aprobatorio en `sonar` y pruebas exitosas en `tests-suite` puedan activar el job `build` y el subsecuente despliegue a producción.
+2.  **Aislamiento de Entornos:** Verificar periódicamente que el webhook de Dokploy permanezca protegido y accesible únicamente desde los runners de GitHub Actions mediante solicitudes de tipo `POST`.
+3.  **Monitoreo del Registro de Contenedores:** Limpiar imágenes obsoletas o no etiquetadas en GitHub Container Registry (GHCR) para optimizar el almacenamiento y agilizar el tiempo de pull en Dokploy.
+4.  **Gestión de Migraciones:** Asegurar que los cambios en DocTypes y modelos de datos incluyan scripts de migración compatibles con `bench migrate` para evitar fallos de esquema durante el arranque en Dokploy.
