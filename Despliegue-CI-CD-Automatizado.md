@@ -74,7 +74,8 @@ flowchart TD
     Dokploy -->|Recrea contenedor y corre bench migrate| Prod_App([Producción: gorgojo-lms.duckdns.org])
 ```
 
-![Pipeline CI/CD Completo en GitHub Actions](URL_DE_LA_IMAGEN_AQUI)
+<img alt="image" src="https://github.com/user-attachments/assets/f728d501-e1f1-43a4-990b-4fb14b3bcaaf" />
+
 *Figura 1: Ejecución exitosa de todas las etapas del pipeline de integración y despliegue continuo en GitHub Actions.*
 
 ---
@@ -130,10 +131,12 @@ Cuando Dokploy recibe la señal del webhook y recrea el contenedor de la aplicac
     *   **Si el sitio ya existe:** Ejecuta el comando `bench --site lms.localhost migrate`. Esto aplica migraciones sobre la base de datos de producción (modificaciones de DocTypes, agregación de campos o actualización de registros de sistema) de forma segura y controlada sin interferir con los datos de producción existentes.
 4.  **Ejecución:** Inicia el servidor web en producción mediante la directiva `bench start`.
 
-![Panel de Control y Despliegue en Dokploy GCP](URL_DE_LA_IMAGEN_AQUI)
+<img alt="image" src="https://github.com/user-attachments/assets/2d7857c1-106a-448d-8cde-8f9a81641308" />
+
 *Figura 2: Vista del panel de administración en Dokploy VPS registrando el despliegue automático del contenedor de producción.*
 
-![Plataforma Frappe LMS Desplegada en Producción](URL_DE_LA_IMAGEN_AQUI)
+<img width="1914" height="976" alt="image" src="https://github.com/user-attachments/assets/5afe439e-7d4d-4f3c-8316-e61764dd35c5" />
+
 *Figura 3: Interfaz principal de Frappe LMS desplegada y operativa en la URL pública de producción (gorgojo-lms.duckdns.org).*
 
 ---
