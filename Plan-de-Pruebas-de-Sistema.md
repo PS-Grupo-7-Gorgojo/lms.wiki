@@ -1,4 +1,3 @@
-# Pruebas de Sistema
 
 ## Índice
 
