@@ -1,29 +1,69 @@
-# Automatizacion de Pruebas Unitarias con GitHub Actions - Frappe LMS
+# AUTOMATIZACIÓN DE PRUEBAS UNITARIAS CON GITHUB ACTIONS – FRAPPE LMS
 
-## 1. Proposito del documento
+---
 
-Este documento define la configuracion completa para ejecutar automaticamente las pruebas unitarias del repositorio usando **GitHub Actions**.
+# Índice
+* [1. Introducción](#1-introducción)
+    * [1.1. Propósito](#11-propósito)
+    * [1.2. Alcance](#12-alcance)
+    * [1.3. Referencias](#13-referencias)
+* [2. Eventos de Ejecución y Repositorio](#2-eventos-de-ejecución-y-repositorio)
+    * [2.1. Triggers y Eventos Recomendados](#21-triggers-y-eventos-recomendados)
+    * [2.2. Relación con la Estrategia de Ramificación](#22-relación-con-la-estrategia-de-ramificación)
+* [3. Workflow de Integración Continua](#3-workflow-de-integración-continua)
+    * [3.1. Especificación del Pipeline en YAML](#31-especificación-del-pipeline-en-yaml)
+    * [3.2. Diagrama de Flujo del CI/CD](#32-diagrama-de-flujo-del-cicd)
+* [4. Explicación Técnica de Jobs y Steps](#4-explicación-técnica-de-jobs-y-steps)
+    * [4.1. Resumen de Jobs](#41-resumen-de-jobs)
+    * [4.2. Job de Pruebas: tests-suite](#42-job-de-pruebas-tests-suite)
+    * [4.3. Job de Cobertura: coverage](#43-job-de-cobertura-coverage)
+    * [4.4. Job de Análisis Estático: sonar](#44-job-de-análisis-estático-sonar)
+    * [4.5. Matriz Detallada de Steps](#45-matriz-detallada-de-steps)
+* [5. Variables, Secretos y Dependencias del Entorno](#5-variables-secretos-y-dependencias-del-entorno)
+    * [5.1. Variables de Entorno y Secretos del Repositorio](#51-variables-de-entorno-y-secretos-del-repositorio)
+    * [5.2. Matriz de Dependencias del Entorno](#52-matriz-de-dependencias-del-entorno)
+* [6. Procedimiento de Uso y Evidencias](#6-procedimiento-de-uso-y-evidencias)
+    * [6.1. Guía de Ejecución Local y Remota](#61-guía-de-ejecución-local-y-remota)
+    * [6.2. Evidencias y Artefactos Generados](#62-evidencias-y-artefactos-generados)
+    * [6.3. Trazabilidad con Casos de Prueba Unitarios](#63-trazabilidad-con-casos-de-prueba-unitarios)
+* [7. Diagnóstico e Interpretación de Fallos Frecuentes](#7-diagnóstico-e-interpretación-de-fallos-frecuentes)
+    * [7.1. Lectura e Interpretación de Logs](#71-lectura-e-interpretación-de-logs)
+    * [7.2. Matriz de Diagnóstico y Solución de Errores](#72-matriz-de-diagnóstico-y-solución-de-errores)
+* [8. Conclusiones y Políticas de Calidad](#8-conclusiones-y-políticas-de-calidad)
 
-La automatizacion permite validar que cada cambio enviado al repositorio pase por una suite de pruebas antes de integrarse a ramas compartidas como `develop` o `main`. De esta forma, el equipo evita subir codigo defectuoso, conserva una rama estable para integracion y obtiene evidencia tecnica de la ejecucion de pruebas mediante reportes de cobertura.
+---
 
-**Objetivo:** Facilitar la comprension, mantenimiento y escalabilidad del pipeline para que cualquier miembro del equipo pueda gestionar las ejecuciones, entender los triggers y leer los logs sin dependencias.
+## 1. Introducción
 
-## 2. Repositorio objetivo
+La automatización del ciclo de pruebas es una práctica fundamental dentro de la integración continua para validar que cada cambio enviado al repositorio cumpla con los estándares de calidad y funcionalidad antes de ser integrado a las ramas compartidas.
 
-Ya que el proyecto es un fork, la configuración de GitHub Actions puede partir del workflow de pruebas de servidor existente, pero debe revisarse para que los eventos de ejecución y las ramas coincidan con el flujo de trabajo del equipo.
+Este documento define la configuración técnica para ejecutar automáticamente la suite de pruebas unitarias y de integración de **Frappe LMS** utilizando **GitHub Actions**.
 
-## 3. Estrategia de ramificacion
+### 1.1. Propósito
 
-La nomenclatura de ramas, el flujo de integracion, las reglas de Peer Review y los criterios para aprobar Pull Requests se documentan en:
+El propósito de esta guía es proporcionar una referencia clara para comprender, gestionar y mantener el pipeline de automatización de pruebas unitarias. Facilita que los miembros del equipo puedan administrar las ejecuciones, entender los disparadores (triggers), interpretar los logs de salida y analizar los reportes de cobertura sin dependencias.
 
-[Estrategia de Ramificacion y Pull Requests](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Estrategia-de-Ramificaci%C3%B3n-y-Pull-Requests)
+### 1.2. Alcance
 
-Este documento de automatizacion solo describe como GitHub Actions ejecuta las pruebas unitarias sobre las ramas y Pull Requests definidos por dicha estrategia.
+El alcance abarca la configuración del archivo `.github/workflows/pipeline.yml` en el repositorio objetivo de Frappe LMS. Incluye el aprovisionamiento de servicios de base de datos y memoria (MariaDB y Redis), la instalación de dependencias, la ejecución de la suite de pruebas unitarias y de integración, el empaquetado del artefacto de cobertura `coverage.xml`, el envío de métricas a **Codecov** y la evaluación de calidad con **SonarQube**.
 
+### 1.3. Referencias
 
-## 4. Eventos de ejecución recomendados
+*   [Estrategia de Ramificación y Pull Requests](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Estrategia-de-Ramificaci%C3%B3n-y-Pull-Requests)
+*   [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)
+*   [Informe de Análisis Estático con SonarQube](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-An%C3%A1lisis-Est%C3%A1tico-con-SonarQube)
+*   [Informe de Pruebas Unitarias](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-pruebas-unitarias)
+*   Documentación de GitHub Actions: [https://docs.github.com/actions](https://docs.github.com/actions)
 
-La configuración del bloque `on` es:
+---
+
+## 2. Eventos de Ejecución y Repositorio
+
+El repositorio opera sobre una arquitectura de fork. La suite de pruebas de servidor parte del flujo original pero ha sido adaptada para reaccionar a los eventos de trabajo del equipo.
+
+### 2.1. Triggers y Eventos Recomendados
+
+La configuración del bloque `on` dentro del workflow de GitHub Actions se define como:
 
 ```yaml
 on:
@@ -37,16 +77,22 @@ on:
       - develop
 ```
 
-Esta configuracion garantiza lo siguiente:
+Esta configuración garantiza la validación continua bajo las siguientes condiciones:
+*   **Cada `push` a `develop`:** Valida que las integraciones recurrentes no rompan la estabilidad general del código.
+*   **Cada `pull_request` a `develop` o `main`:** Protege las ramas principales ejecutando la suite automatizada antes de autorizar cualquier merge.
+*   **Cada `push` a `main`:** Confirma la integridad final de la versión antes de activar el despliegue automático.
 
-- Cada `push` a `develop` valida que la integracion siga funcionando.
-- Cada Pull Request hacia `develop` o `main` queda protegido por una ejecucion automatica.
-- Cada merge a `main` vuelve a ejecutar la suite para confirmar la estabilidad final.
+### 2.2. Relación con la Estrategia de Ramificación
 
+Los criterios de aprobación para Pull Requests, reglas de Peer Review y nomenclatura de ramas son detallados formalmente en la [Estrategia de Ramificación y Pull Requests](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Estrategia-de-Ramificaci%C3%B3n-y-Pull-Requests). El pipeline automatizado actúa como el mecanismo de control técnico que soporta dicha estrategia.
 
-## 5. Workflow
+---
 
-El siguiente [workflow](https://github.com/PS-Grupo-7-Gorgojo/lms/blob/main/.github/workflows/pipeline.yml) instala el entorno necesario para Frappe LMS, configura los servicios requeridos, instala la app `lms`, ejecuta las pruebas unitarias con cobertura y sube el reporte `coverage.xml` como artefacto. Además, en la rama `main` gestiona la compilación y el despliegue automático a producción (detallados en la sección de [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)).
+## 3. Workflow de Integración Continua
+
+El archivo `.github/workflows/pipeline.yml` inicializa el entorno de ejecución, configura los servicios requeridos por Frappe LMS, instala la aplicación `lms`, ejecuta las pruebas con cobertura y sube el reporte `coverage.xml`.
+
+### 3.1. Especificación del Pipeline en YAML
 
 ```yaml
 name: CI/CD Pipeline
@@ -223,206 +269,9 @@ jobs:
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
 ```
 
-## 6. Explicacion tecnica del workflow
+### 3.2. Diagrama de Flujo del CI/CD
 
-El workflow de CI/CD se divide en jobs condicionales. En el ámbito de pruebas continuas e inspección estática, cuenta con tres jobs principales:
-
-| Job | Depende de | Funcion |
-| --- | --- | --- |
-| `tests-suite` | Ninguno | Levanta el entorno de Frappe LMS, instala dependencias, crea el sitio de pruebas y ejecuta las suites unitarias y de integración. |
-| `coverage` | `tests-suite` | Descarga el artefacto de cobertura y lo envia a Codecov para registrar el reporte historico. |
-| `sonar` | `tests-suite` | Realiza el análisis estático con SonarQube, evalúa vulnerabilidades, code smells y la puerta de calidad (Quality Gate). |
-
-*Nota: Los jobs `sonar`, `build` y `deploy` que se activan condicionalmente están documentados en detalle en [Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado) y en el [Informe de Análisis Estático con SonarQube](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-An%C3%A1lisis-Est%C3%A1tico-con-SonarQube).*
-
-### 6.1 Job `tests-suite`
-
-El job `tests-suite` construye el ambiente completo de pruebas para Frappe LMS.
-
-| Elemento | Descripcion |
-| --- | --- |
-| `runs-on: ubuntu-latest` | Ejecuta el pipeline en una maquina Linux administrada por GitHub. |
-| `fail-fast: false` | Evita cancelar matrices de ejecución si un job falla. |
-| `redis-cache` | Servicio Redis usado por Frappe para cache. |
-| `redis-queue` | Servicio Redis usado para colas de trabajos. |
-| `redis-socketio` | Servicio Redis usado por funcionalidades en tiempo real. |
-| `mariadb` | Base de datos usada por el sitio Frappe de pruebas. |
-
-### 6.2 Instalacion de herramientas
-
-El workflow prepara dos runtimes principales:
-
-- **Python:** necesario para Frappe, Bench y la ejecucion de pruebas unitarias.
-- **Node.js:** necesario para compilar assets del frontend del proyecto con `bench build`.
-
-Luego instala **Frappe Bench**:
-
-```bash
-pip3 install frappe-bench
-```
-
-Bench es la herramienta principal para crear el entorno Frappe, instalar aplicaciones y ejecutar pruebas.
-
-### 6.3 Cache de Bench
-
-El paso `Setup cache for Bench` guarda una copia comprimida del entorno `frappe-bench` para acelerar futuras ejecuciones.
-
-La primera ejecucion suele ser mas lenta porque debe inicializar todo el entorno. Las ejecuciones posteriores reutilizan:
-
-```text
-~/bench-cache/bench.tgz
-```
-
-### 6.4 Instalacion de aplicaciones
-
-El workflow instala dos aplicaciones dentro del Bench:
-
-```bash
-bench get-app https://github.com/frappe/payments
-bench get-app lms $GITHUB_WORKSPACE
-```
-
-La app **payments** es necesaria porque Frappe LMS contiene funcionalidades de monetizacion y dependencias relacionadas con pagos.
-
-La app **lms** se instala desde:
-
-```text
-$GITHUB_WORKSPACE
-```
-
-`$GITHUB_WORKSPACE` es importante ya que apunta al codigo del repositorio donde se esta ejecutando GitHub Actions. Por tanto, no es necesario clonar manualmente el repositorio original de Frappe LMS para probar el fork.
-
-### 6.5 Creacion del sitio de pruebas
-
-El sitio se crea con:
-
-```bash
-bench new-site --mariadb-root-password root --admin-password admin frappe.local
-```
-
-Este comando crea un sitio llamado:
-
-```text
-frappe.local
-```
-
-El sitio se usa unicamente durante la ejecucion del pipeline.
-
-### 6.6 Instalacion de LMS
-
-La app se instala en el sitio con:
-
-```bash
-bench --site frappe.local install-app lms
-```
-
-Este paso registra DocTypes, migraciones, permisos y configuraciones necesarias para que las pruebas puedan ejecutarse con el contexto real de Frappe.
-
-### 6.7 Configuracion de modo pruebas
-
-Antes de ejecutar la suite, se configuran dos valores importantes:
-
-```bash
-bench --site frappe.local set-config block_endpoints 1
-bench --site frappe.local set-config allow_tests true
-```
-
-| Configuracion | Proposito |
-| --- | --- |
-| `block_endpoints 1` | Bloquea endpoints durante pruebas para reducir superficie de riesgo y evitar llamadas no deseadas. |
-| `allow_tests true` | Permite que Frappe ejecute pruebas en el sitio. |
-
-### 6.8 Compilacion de assets
-
-El paso:
-
-```bash
-bench --site frappe.local build
-```
-
-compila los recursos del proyecto. Aunque las pruebas unitarias se concentran en backend, Frappe puede requerir assets generados para completar correctamente la instalacion y preparacion del sitio.
-
-### 6.9 Ejecucion de pruebas unitarias
-
-La suite se ejecuta con:
-
-```bash
-bench --site frappe.local run-tests --app lms --coverage
-```
-
-Este comando:
-
-- Ejecuta las pruebas asociadas a la app `lms`.
-- Usa el runner de pruebas integrado con Frappe.
-- Genera reporte de cobertura.
-- Produce el archivo `coverage.xml` en el directorio del sitio.
-
-### 6.10 Steps configurados
-
-| Step | Job | Funcion dentro del pipeline |
-| --- | --- | --- |
-| `Checkout repository` | `tests-suite` | Descarga el codigo fuente del repositorio en el runner. |
-| `Setup Python` | `tests-suite` | Instala la version de Python requerida por Bench y Frappe. |
-| `Setup Node` | `tests-suite` | Instala Node.js para compilar assets. |
-| `Setup cache for Bench` | `tests-suite` | Restaura o guarda el entorno Bench para acelerar ejecuciones futures. |
-| `Install Bench` | `tests-suite` | Instala `frappe-bench` mediante `pip3`. |
-| `Initialize Bench` | `tests-suite` | Crea o recupera el directorio `frappe-bench`. |
-| `Add payments app to Bench` | `tests-suite` | Instala la aplicacion `payments`, requerida por funcionalidades de monetizacion. |
-| `Add LMS app to Bench` | `tests-suite` | Instala la app `lms` desde `$GITHUB_WORKSPACE`. |
-| `Create Bench site` | `tests-suite` | Crea el sitio temporal `frappe.local`. |
-| `Install LMS app` | `tests-suite` | Registra la app LMS dentro del sitio de pruebas. |
-| `Setup requirements` | `tests-suite` | Instala dependencias de desarrollo del entorno Frappe. |
-| `Block endpoints` | `tests-suite` | Configura `block_endpoints` para reducir llamadas no deseadas. |
-| `Allow tests` | `tests-suite` | Habilita `allow_tests` para permitir la ejecucion de pruebas. |
-| `Build assets` | `tests-suite` | Compila recursos requeridos por el proyecto. |
-| `Run unit tests` | `tests-suite` | Ejecuta `bench run-tests --app lms --coverage`. |
-| `Run integration tests` | `tests-suite` | Ejecuta las pruebas del módulo de integración con la variable `RUN_INTEGRATION_TESTS: "1"`. |
-| `Upload coverage artifact` | `tests-suite` | Publica `coverage.xml` como artefacto de GitHub Actions. |
-| `Checkout repository` | `coverage` | Descarga el repositorio para el job de cobertura. |
-| `Download coverage artifact` | `coverage` | Recupera el artefacto `server-coverage`. |
-| `Upload coverage data to Codecov` | `coverage` | Envia el reporte de cobertura a Codecov usando `CODECOV_TOKEN`. |
-
-## 7. Job de cobertura
-
-El job `coverage` depende del job `tests-suite`:
-
-```yaml
-needs: tests-suite
-```
-
-Esto significa que solo se ejecuta cuando las pruebas terminan correctamente.
-
-Su objetivo es:
-
-1. Descargar el artefacto `server-coverage`.
-2. Enviar `coverage.xml` a Codecov.
-3. Marcar el pipeline como fallido si Codecov no puede procesar el reporte.
-
-Para que este paso funcione, se debe tener configurado el secreto:
-
-```text
-CODECOV_TOKEN
-```
-
-Ruta en GitHub:
-
-```text
-Settings -> Secrets and variables -> Actions -> New repository secret
-```
-
-Nombre del secreto:
-
-```text
-CODECOV_TOKEN
-```
-
-Valor:
-
-```text
-Token generado desde Codecov para el repositorio del equipo
-```
-
-## 8. Flujo de ejecucion del CI
+El siguiente diagrama detalla la secuencia de ejecución desde la recepción del evento Git hasta la publicación del reporte de cobertura:
 
 ```mermaid
 flowchart TD
@@ -442,266 +291,161 @@ flowchart TD
     N --> O[Codecov procesa el reporte]
 ```
 
-Este flujo permite leer los logs de forma ordenada: si un paso falla, se debe revisar primero el bloque inmediatamente anterior, porque cada fase depende del entorno preparado por la fase previa.
-
-## 9. Variables, secretos y configuracion requerida
-
-El workflow utiliza variables de entorno generadas por GitHub Actions, valores declarados en el archivo `.yml` y secretos configurados en el repositorio.
-
-| Nombre | Tipo | Donde se define | Uso |
-| --- | --- | --- | --- |
-| `GITHUB_WORKSPACE` | Variable automatica de GitHub Actions | GitHub Actions | Ruta local donde el runner descarga el repositorio. Se usa para instalar la app `lms` dentro del Bench. |
-| `MYSQL_ROOT_PASSWORD` | Variable de entorno del servicio MariaDB | Workflow `.yml` | Define la contrasena root de MariaDB usada por `bench new-site`. |
-| `CODECOV_TOKEN` | Secreto del repositorio | `Settings -> Secrets and variables -> Actions` | Permite subir el reporte `coverage.xml` a Codecov. |
-| `block_endpoints` | Configuracion del sitio Frappe | Comando `bench set-config` | Bloquea endpoints durante la ejecucion de pruebas. |
-| `allow_tests` | Configuracion del sitio Frappe | Comando `bench set-config` | Habilita la ejecucion de pruebas dentro del sitio. |
-
-El secreto requerido debe crearse con este nombre exacto:
-
-```text
-CODECOV_TOKEN
-```
-
-Si el secreto no existe o no corresponde al repositorio, el job `Coverage Wrap Up` puede fallar aunque las pruebas unitarias hayan terminado correctamente.
-
-## 10. Dependencias necesarias del entorno
-
-El entorno de CI necesita dependencias de sistema, servicios y herramientas de desarrollo para levantar Frappe LMS de forma reproducible.
-
-| Dependencia | Version/configuracion usada | Proposito |
-| --- | --- | --- |
-| Ubuntu runner | `ubuntu-latest` | Sistema operativo base del pipeline. |
-| Python | `3.14` | Runtime usado por Frappe, Bench y las pruebas. |
-| Node.js | `24` | Compilacion de assets mediante `bench build`. |
-| Frappe Bench | Instalado con `pip3 install frappe-bench` | Inicializacion del entorno Frappe y ejecucion de comandos `bench`. |
-| Redis cache | `redis:alpine`, puerto `13000:6379` | Servicio de cache requerido por Frappe. |
-| Redis queue | `redis:alpine`, puerto `11000:6379` | Servicio de colas requerido por Frappe. |
-| Redis socketio | `redis:alpine`, puerto `12000:6379` | Servicio para funcionalidades en tiempo real. |
-| MariaDB | `anandology/mariadb-utf8mb4:10.3`, puerto `3306:3306` | Base de datos usada para crear el sitio de pruebas. |
-| Payments app | `https://github.com/frappe/payments` | Dependencia funcional requerida por modulos de monetizacion de LMS. |
-| LMS app | `$GITHUB_WORKSPACE` | Codigo del repositorio bajo prueba. |
-| Codecov Action | `codecov/codecov-action@v5` | Publicacion del reporte de cobertura. |
-
-## 11. Procedimiento de uso
-
-### 11.1 Agregar o modificar pruebas unitarias
-
-Las pruebas deben seguir la estructura del proyecto Frappe LMS y usar nombres compatibles con el runner de Frappe:
-
-```text
-test_*.py
-```
-
-Ejemplos de ubicacion esperada:
-
-```text
-lms/lms/doctype/lms_course/test_lms_course.py
-lms/lms/doctype/course_lesson/test_course_lesson.py
-lms/lms/doctype/lms_quiz/test_lms_quiz.py
-```
-
-### 11.2 Ejecutar pruebas localmente antes del push
-
-Antes de subir cambios, se recomienda ejecutar la suite local:
-
-```bash
- bench --site learning.test run-tests --app lms
-```
-
-Para ejecutar con cobertura:
-
-```bash
- bench --site learning.test run-tests --app lms --coverage
-```
-
-### 11.3 Subir cambios
-
-```bash
-git add .
-git commit -m "test: add unit tests for course module"
-git push origin feature/course-tests
-```
-
-### 11.4 Revisar resultados en GitHub
-
-La primera ejecución automática ocurre al abrir un Pull Request hacia develop o main.
-
-Ruta:
-
-```text
-GitHub -> Actions -> CI/CD Pipeline -> Run actual
-```
-
-Estados posibles:
-
-| Estado | Significado |
-| --- | --- |
-| Verde / Success | Todas las pruebas pasaron y el pipeline completo termino correctamente. |
-| Rojo / Failed | Fallo una prueba, una dependencia, la compilacion, la instalacion del sitio o la evaluacion de calidad. |
-| Amarillo / In progress | El workflow sigue ejecutandose. |
-| Gris / Cancelled | La ejecucion fue cancelada manualmente o reemplazada por una ejecucion posterior. |
-
-## 12. Lectura de logs
-
-Para interpretar una ejecucion de GitHub Actions:
-
-1. Abrir la pestana **Actions** del repositorio.
-2. Seleccionar el workflow **CI/CD Pipeline**.
-3. Entrar a la ejecucion asociada al commit o Pull Request.
-4. Revisar primero el job `Server Tests Suite` (`tests-suite`).
-5. Identificar el step exacto que aparece en rojo.
-6. Leer el traceback o salida del comando dentro de ese step.
-7. Si `Server Tests Suite` fue exitoso pero falla `Coverage Wrap Up` o `SonarQube Analysis`, revisar el artefacto `server-coverage` y los secretos `CODECOV_TOKEN` / `SONAR_TOKEN`.
-
-## 13. Evidencias generadas
-
-Cada ejecucion de GitHub Actions genera evidencias utiles para el control de calidad:
-
-| Evidencia | Ubicacion | Uso |
-| --- | --- | --- |
-| Log del workflow | Pestana **Actions** de GitHub | Permite revisar cada comando ejecutado y diagnosticar fallos. |
-| Estado del Pull Request | Seccion de checks del PR | Permite bloquear merges si la suite falla. |
-| `coverage.xml` | Artefacto `server-coverage` | Reporte tecnico de cobertura. |
-| Reporte Codecov | Panel del repositorio en Codecov | Visualizacion historica de cobertura por archivo. |
-
-## 14. Interpretacion de fallos frecuentes
-
-### 14.1 Fallo al crear el sitio
-
-Sintoma comun:
-
-```text
-bench new-site ... failed
-```
-
-Posibles causas:
-
-- MariaDB aun no termino de iniciar.
-- La contrasena root no coincide con `MYSQL_ROOT_PASSWORD`.
-- El contenedor de base de datos no paso el health check.
-
-Acciones sugeridas:
-
-- Revisar los logs del servicio `mariadb`.
-- Confirmar que el workflow mantiene `MYSQL_ROOT_PASSWORD: root`.
-- Mantener el bloque `options` con `mysqladmin ping`.
-
-### 14.2 Fallo al instalar `payments`
-
-Sintoma comun:
-
-```text
-bench get-app https://github.com/frappe/payments failed
-```
-
-Posibles causas:
-
-- Error temporal de red.
-- Cambio en dependencias de la app `payments`.
-- Incompatibilidad entre la version de Frappe instalada y la version de `payments`.
-
-Acciones sugeridas:
-
-- Reintentar la ejecucion.
-- Revisar si el repositorio requiere fijar una rama especifica.
-- Confirmar compatibilidad con la rama de Frappe usada por `bench init`.
-
-### 14.3 Fallo en `bench build`
-
-Sintoma comun:
-
-```text
-bench --site frappe.local build failed
-```
-
-Posibles causas:
-
-- Dependencias Node incompletas.
-- Error en assets del proyecto.
-- Version incompatible de Node.
-
-Acciones sugeridas:
-
-- Revisar el log completo del paso `Build assets`.
-- Confirmar que `setup-node` usa la version requerida por el proyecto.
-- Ejecutar `bench build` localmente para reproducir el error.
-
-### 14.4 Fallo en pruebas unitarias
-
-Sintoma comun:
-
-```text
-FAILED lms/.../test_*.py
-```
-
-Posibles causas:
-
-- Error real en la logica del modulo.
-- Fixture incompleta o mal inicializada.
-- Datos de prueba no aislados.
-- Dependencia externa no simulada.
-- Cambio de esquema en un DocType.
-
-Acciones sugeridas:
-
-- Leer el traceback completo.
-- Identificar el ID del caso de prueba asociado en la especificacion.
-- Ejecutar el test de forma aislada en local.
-- Confirmar que la prueba limpia los datos creados.
-- Verificar que los mocks no oculten comportamiento real importante.
-
-### 14.5 Fallo al subir cobertura a Codecov
-
-Sintoma comun:
-
-```text
-Codecov failed
-```
-
-Posibles causas:
-
-- Falta el secreto `CODECOV_TOKEN`.
-- Token invalido o asociado a otro repositorio.
-- No se genero `coverage.xml`.
-- El artefacto no fue descargado con el nombre correcto.
-
-Acciones sugeridas:
-
-- Verificar el secreto `CODECOV_TOKEN` en GitHub.
-- Revisar que el artefacto se llame `server-coverage`.
-- Confirmar que `coverage.xml` exista en `/home/runner/frappe-bench/sites/coverage.xml`.
-
-## 15. Relacion con los casos de prueba unitarios
-
-Cada prueba automatizada debe poder rastrearse hacia un caso documentado en la especificacion.
-
-Formato recomendado en comentarios o nombres de pruebas:
-
-```python
-def test_course_creation_persists_document(self):
-    """UT-COURSE-0001: validates LMS Course creation and persistence."""
-```
-
-La trazabilidad esperada es:
-
-```text
-Caso documentado en Wiki -> Script test_*.py -> Ejecucion en GitHub Actions -> Resultado del check -> Reporte de cobertura
-```
-Ejemplo:
-
-| Caso Wiki | Archivo de prueba | Comando CI | Evidencia |
-| --- | --- | --- | --- |
-| `UT-COURSE-0001` | `lms/lms/doctype/lms_course/test_lms_course.py` | `bench --site learning.test run-tests --app lms --coverage` | Log del job y `coverage.xml` |
-| `UT-COURSE-0004` | `lms/lms/doctype/course_lesson/test_course_lesson.py` | `bench --site learning.test run-tests --app lms --coverage` | Log del job y `coverage.xml` |
-
-## 16. Politica de calidad para CI
-
-Para mantener la rama `main` estable, el equipo debe aplicar estas reglas:
-
-- No hacer merge hacia `main` si el workflow `CI/CD Pipeline` está fallando.
-- No aprobar Pull Requests sin evidencia de ejecución automatizada.
-- No desactivar pruebas para forzar un merge.
-- Si una prueba falla por un defecto real, registrar el defecto en GitHub Issues.
-- Si una prueba falla por error de ambiente, documentar la causa y reintentar después de corregir la configuración.
-- Mantener las pruebas unitarias cerca del módulo que validan.
-- Actualizar la Wiki cuando se agreguen nuevos casos de prueba relevantes.
+---
+
+## 4. Explicación Técnica de Jobs y Steps
+
+El pipeline de GitHub Actions se organiza en tareas independientes (jobs) interconectadas mediante dependencias (`needs`).
+
+### 4.1. Resumen de Jobs
+
+| Job | Dependencia (`needs`) | Función Principal |
+|:---|:---|:---|
+| `tests-suite` | Ninguno | Inicializa el entorno Frappe LMS, instala dependencias, crea el sitio temporal `frappe.local` y ejecuta las suites de pruebas unitarias y de integración. |
+| `coverage` | `tests-suite` | Descarga el artefacto `server-coverage` y envía el reporte XML a Codecov. |
+| `sonar` | `tests-suite` | Descarga el mapa de cobertura y realiza el análisis estático de calidad y seguridad mediante SonarQube. |
+
+### 4.2. Job de Pruebas: `tests-suite`
+
+*   **`runs-on: ubuntu-latest`:** Ejecuta las tareas sobre un contenedor de Linux administrado por GitHub.
+*   **`fail-fast: false`:** Asegura que si un job dentro de una matriz falla, los demás continúen ejecutándose para recolectar información completa.
+*   **Servicios Auxiliares en Memoria:**
+    *   `redis-cache` (Puerto 13000): Gestión de caché del framework.
+    *   `redis-queue` (Puerto 11000): Gestión de colas de trabajos asíncronos.
+    *   `redis-socketio` (Puerto 12000): Comunicación en tiempo real.
+    *   `mariadb` (Puerto 3306): Motor de base de datos MySQL/MariaDB UTF8MB4 con healthcheck activo (`mysqladmin ping`).
+
+### 4.3. Job de Cobertura: `coverage`
+
+Depende de la finalización exitosa de `tests-suite`. Descarga el artefacto `server-coverage.xml` publicado por el trabajo previo y ejecuta `codecov/codecov-action` utilizando el secreto `CODECOV_TOKEN`.
+
+### 4.4. Job de Análisis Estático: `sonar`
+
+Ejecuta el escaneo de calidad en SonarQube utilizando `SonarSource/sonarqube-scan-action`. Requiere la historia de commits completa (`fetch-depth: 0`) y la presencia del archivo `coverage.xml` en la raíz para asociar la cobertura del código.
+
+### 4.5. Matriz Detallada de Steps
+
+| Step | Job | Función dentro del Pipeline |
+|:---|:---|:---|
+| `Checkout repository` | `tests-suite` | Descarga el código fuente del repositorio en el workspace del runner. |
+| `Setup Python` | `tests-suite` | Instala la versión de Python `3.14` requerida por Frappe y Bench. |
+| `Setup Node` | `tests-suite` | Instala Node.js `24` para la compilación de recursos del front-end. |
+| `Setup cache for Bench` | `tests-suite` | Restaura o almacena la caché de `frappe-bench` para acelerar ejecuciones. |
+| `Install Bench` | `tests-suite` | Instala `frappe-bench` mediante `pip3`. |
+| `Initialize Bench` | `tests-suite` | Inicializa el directorio de trabajo `frappe-bench`. |
+| `Add payments app` | `tests-suite` | Clona e instala la aplicación `payments` requerida por LMS. |
+| `Add LMS app` | `tests-suite` | Vincula el código del repositorio (`$GITHUB_WORKSPACE`) como app `lms`. |
+| `Create Bench site` | `tests-suite` | Crea el sitio virtual de pruebas `frappe.local` en MariaDB. |
+| `Install LMS app` | `tests-suite` | Instala la aplicación `lms` dentro del sitio de pruebas. |
+| `Setup requirements` | `tests-suite` | Instala dependencias de desarrollo de Python y Node. |
+| `Block endpoints` | `tests-suite` | Deshabilita endpoints externos para aislar el entorno de pruebas. |
+| `Allow tests` | `tests-suite` | Habilita el flag `allow_tests` en el sitio. |
+| `Build assets` | `tests-suite` | Compila los recursos estáticos con `bench build`. |
+| `Run unit tests` | `tests-suite` | Ejecuta las pruebas unitarias y genera el reporte `coverage.xml`. |
+| `Run integration tests` | `tests-suite` | Ejecuta la suite del módulo de integración (`lms.lms.tests.integration`). |
+| `Upload coverage artifact` | `tests-suite` | Publica `coverage.xml` como artefacto con el nombre `server-coverage`. |
+| `Download coverage artifact` | `coverage` / `sonar` | Descarga el reporte `server-coverage` para su procesamiento posterior. |
+| `Upload to Codecov` | `coverage` | Transmite las métricas de cobertura a la plataforma Codecov. |
+
+---
+
+## 5. Variables, Secretos y Dependencias del Entorno
+
+La ejecución del pipeline depende de variables automatizadas de GitHub, configuraciones declaradas y secretos protegidos.
+
+### 5.1. Variables de Entorno y Secretos del Repositorio
+
+| Nombre | Tipo | Ubicación / Origen | Uso y Propósito |
+|:---|:---|:---|:---|
+| `GITHUB_WORKSPACE` | Variable Automática | GitHub Actions | Ruta absoluta del directorio donde se clona el proyecto. |
+| `MYSQL_ROOT_PASSWORD` | Variable de Entorno | `.github/workflows/pipeline.yml` | Contraseña asignada al usuario root de MariaDB (`root`). |
+| `CODECOV_TOKEN` | Secreto | `Settings -> Secrets -> Actions` | Token de autenticación para publicar el reporte en Codecov. |
+| `SONAR_TOKEN` | Secreto | `Settings -> Secrets -> Actions` | Token de autenticación del proyecto en el servidor de SonarQube. |
+| `SONAR_HOST_URL` | Secreto | `Settings -> Secrets -> Actions` | URL pública del servidor SonarQube en GCP. |
+| `block_endpoints` | Configuración | Comando `bench set-config` | Configuración que bloquea salidas HTTP externas durante la suite. |
+| `allow_tests` | Configuración | Comando `bench set-config` | Habilita la ejecución de pruebas dentro del sitio `frappe.local`. |
+
+### 5.2. Matriz de Dependencias del Entorno
+
+| Dependencia | Versión / Imagen | Propósito |
+|:---|:---|:---|
+| **Ubuntu Runner** | `ubuntu-latest` | Entorno operativo base para la ejecución de los jobs. |
+| **Python** | `3.14` | Runtime principal de Frappe Framework, Bench y la suite de unittest. |
+| **Node.js** | `24` | Runtime necesario para procesar y compilar assets mediante `bench build`. |
+| **Frappe Bench** | `frappe-bench` (PyPI) | CLI de administración de aplicaciones y sitios Frappe. |
+| **Redis Cache** | `redis:alpine` (13000:6379) | Almacenamiento de caché en memoria. |
+| **Redis Queue** | `redis:alpine` (11000:6379) | Gestión de colas de tareas de fondo. |
+| **Redis SocketIO** | `redis:alpine` (12000:6379) | Manejo de eventos en tiempo real. |
+| **MariaDB** | `anandology/mariadb-utf8mb4:10.3` | Base de datos relacional para el sitio de pruebas. |
+| **Payments App** | `frappe/payments` | Módulo de soporte transaccional requerido por LMS. |
+| **Codecov Action** | `codecov/codecov-action@v6.0.2` | Cliente de envío de cobertura. |
+
+---
+
+## 6. Procedimiento de Uso y Evidencias
+
+### 6.1. Guía de Ejecución Local y Remota
+
+1.  **Creación de Pruebas Unitarias:** Crear archivos de prueba en los directorios de los DocTypes siguiendo la convención de nombres `test_*.py`:
+    ```text
+    lms/lms/doctype/lms_course/test_lms_course.py
+    ```
+2.  **Ejecución Local:** Ejecutar la suite en la máquina de desarrollo previa al push:
+    ```bash
+    bench --site learning.test run-tests --app lms --coverage
+    ```
+3.  **Envío de Cambios:**
+    ```bash
+    git add .
+    git commit -m "test: add unit tests for lms course doctype"
+    git push origin feature/test-course
+    ```
+4.  **Monitoreo en GitHub:** Navegar a la pestaña **Actions** del repositorio para verificar la ejecución automática.
+
+### 6.2. Evidencias y Artefactos Generados
+
+Cada ejecución del workflow produce las siguientes evidencias técnicas:
+*   **Logs Consolidados:** Disponibles en la consola de GitHub Actions para cada step.
+*   **Artefacto `server-coverage`:** Archivo `coverage.xml` disponible para descarga durante 90 días en la plataforma de GitHub.
+*   **Reporte Histórico en Codecov:** Registro visual de tendencias de cobertura.
+
+### 6.3. Trazabilidad con Casos de Prueba Unitarios
+
+Los casos de prueba automatizados se vinculan directamente con la matriz técnica documentada en la Wiki:
+
+| ID de Prueba Wiki | Archivo de Prueba | Comando CI / Local | Evidencia Técnica |
+|:---|:---|:---|:---|
+| `UT-LMS-CRS-001` | `lms/lms/doctype/lms_course/test_lms_course.py` | `bench --site frappe.local run-tests --app lms --coverage` | Log del job y `coverage.xml` |
+| `UT-LMS-ENR-001` | `lms/lms/doctype/lms_enrollment/test_lms_enrollment.py` | `bench --site frappe.local run-tests --app lms --coverage` | Log del job y `coverage.xml` |
+| `UT-LMS-QUIZ-0001` | `lms/lms/doctype/lms_quiz/test_lms_quiz.py` | `bench --site frappe.local run-tests --app lms --coverage` | Log del job y `coverage.xml` |
+
+---
+
+## 7. Diagnóstico e Interpretación de Fallos Frecuentes
+
+### 7.1. Lectura e Interpretación de Logs
+
+Cuando una ejecución finaliza en estado fallido (rojo):
+1. Ingresar al flujo de ejecución en la pestaña **Actions**.
+2. Seleccionar el job `Server Tests Suite` (`tests-suite`).
+3. Identificar el step marcado con error.
+4. Inspeccionar el traceback de Python o la salida de consola de MariaDB/Bench.
+
+### 7.2. Matriz de Diagnóstico y Solución de Errores
+
+| Error / Causa Probable | Mensaje Típico en Log | Acción Correctiva Recomendada |
+|:---|:---|:---|
+| **Fallo de inicialización de MariaDB** | `bench new-site ... failed` | Verificar que el servicio `mariadb` haya superado el healthcheck (`mysqladmin ping`) y que `MYSQL_ROOT_PASSWORD` sea `root`. |
+| **Error de descarga de `payments`** | `bench get-app payments failed` | Verificar conectividad con GitHub y confirmar compatibilidad entre la rama de Frappe y `payments`. |
+| **Fallo en compilación de assets** | `bench --site frappe.local build failed` | Revisar la versión de Node.js en `setup-node` y validar la ausencia de errores sintácticos en componentes Vue/JS. |
+| **Fallo en suite de unittest** | `FAILED lms/.../test_*.py` | Revisar el traceback, identificar el test fallido, reproducir en local con `bench run-tests` y ajustar la lógica del DocType o el mock. |
+| **Error en envío a Codecov** | `Codecov failed` | Verificar la validez del secreto `CODECOV_TOKEN` en las configuraciones del repositorio y la presencia de `server-coverage`. |
+
+---
+
+## 8. Conclusiones y Políticas de Calidad
+
+1.  **Protección de Ramas:** Ningún Pull Request hacia `develop` o `main` debe ser fusionado si la etapa `Server Tests Suite` se encuentra en estado fallido.
+2.  **Mantenimiento de Cobertura:** Cada nueva funcionalidad o corrección integrada al repositorio debe acompañarse de sus correspondientes pruebas unitarias en `test_*.py`.
+3.  **Independencia de Entornos:** Los tests deben ser idempotentes y aislados, utilizando sitios de prueba temporales (`frappe.local`) sin depender de bases de datos persistentes.
+4.  **Trazabilidad:** Se debe mantener la correspondencia entre los códigos de caso documentados en la Wiki (`UT-LMS-*`) y los métodos de prueba implementados en el código.
