@@ -59,14 +59,20 @@ Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las r
    *Guía técnica paso a paso para la configuración del entorno en localhost con Docker y producción en Google Cloud Platform.*
 
 ### HITO 3
+
 1. **[Plan de Pruebas de Sistema](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-de-Sistema)**
-   *Planificación de las pruebas de sistema (estrés y seguridad)*
-2. **[Informe de Pruebas de Aceptación – FRAPPE LMS](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-Pruebas-de-Aceptaci%C3%B3n)**
-   *Resultados y conformidad de la validación del usuario final del sistema sobre la plataforma Frappe LMS.*
+   *Planificación estratégica de las pruebas de sistema a nivel de rendimiento, resiliencia y seguridad.*
+   * **[Informe de Pruebas de Estrés](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-Pruebas-de-estres)**: *Resultados de carga extrema, concurrencia y tiempos de respuesta evaluados con Locust.*
+   * **[Informe de Pruebas de Seguridad](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-Pruebas-de-Seguridad)**: *Auditoría de vulnerabilidades del backend y vectores de ataque basados en el estándar OWASP.*
+
+2. **[Informe de Pruebas de Aceptación – Frappe LMS](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-Pruebas-de-Aceptaci%C3%B3n)**
+   *Resultados y conformidad de la validación del usuario final (UAT y pruebas E2E) sobre la plataforma Frappe LMS.*
+
 3. **[Informe de Análisis Estático con SonarQube](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-An%C3%A1lisis-Est%C3%A1tico-con-SonarQube)**
    *Análisis estático automatizado con SonarQube y CNES Report, evaluación de mantenibilidad, vulnerabilidades, deuda técnica y métricas de calidad de código.*
+
 4. **[Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)**
-   *Detalles de la arquitectura del pipeline automatizado para la entrega continua y puesta en producción.*
+   *Detalles de la arquitectura del pipeline automatizado en GitHub Actions para la integración y entrega continua.*
 
 ### DOCUMENTACIÓN ADICIONAL
 1. **[Estrategia de Ramificación y Pull Requests](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Estrategia-de-Ramificaci%C3%B3n-y-Pull-Requests)**
