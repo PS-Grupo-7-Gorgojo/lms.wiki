@@ -29,8 +29,8 @@ A continuación se presenta el registro de ejecución agrupado por los módulos 
 
 | ID | Escenario Evaluado | Estado | Observaciones / Comportamiento Real | Referencia de Evidencia |
 | :--- | :--- | :--- | :--- | :--- |
-| **UAT-01** | Registro e inicio de sesión exitoso | Aprobado | El usuario procedió abriendo la vista de inicio de sesión, posteriormente ingresó el correo y contraseña válidos, seguidamente con un click en Continuar se le permitió el acceso. | [UAT-01-Resultado.png] |
-| **UAT-02** | Intento de inicio de sesión fallido | Aprobado | El usuario procedió abriendo la vista de inicio de sesión, ingresó el correo y contraseña inválidos, seguidamente con un click en Continuar no se le permitió el acceso dando las advertencia en letra roja: "Invalid credentials, try again." | [UAT-02-Resultado.png] |
+| **UAT-01** | Registro e inicio de sesión exitoso | Aprobado | El usuario procedió abriendo la vista de inicio de sesión, posteriormente ingresó el correo y contraseña válidos, seguidamente con un click en Continuar se le permitió el acceso. | <img width="1598" height="568" alt="image" src="https://github.com/user-attachments/assets/ba72ff66-4aa4-4bff-9f87-24b8ed37be13" />|
+| **UAT-02** | Intento de inicio de sesión fallido | Aprobado | El usuario procedió abriendo la vista de inicio de sesión, ingresó el correo y contraseña inválidos, seguidamente con un click en Continuar no se le permitió el acceso dando las advertencia en letra roja: "Invalid credentials, try again." | <img width="1163" height="585" alt="image" src="https://github.com/user-attachments/assets/4a957dc9-6588-4a8f-a403-fb48fa957cdf" />|
 
 ### 2.2. Módulo de Portabilidad y Respaldo de Cursos
 
