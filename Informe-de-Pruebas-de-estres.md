@@ -269,25 +269,81 @@ El sistema LMS soporta **~150 usuarios concurrentes** antes de que MariaDB se co
 
 ## Anexos
 
-### A. Resultados completos de la ejecución final
+## Anexo A: Resultados Completos por Escenario
+
+### A.1 STRESS-ENROLL-001
 
 ```
-Type     Name                                    # reqs    # fails     Avg     Min     Max    Med   req/s
---------------------------------------------------------------------------------------------------------
-GET      get_certification_details                3,693    0(0.00%)    223      58   1,378    200   30.84
-GET      get_certified_participants               7,607    0(0.00%)    218      54   1,372    190   63.52
-GET      get_chart_details                       11,392    0(0.00%)    233      62   1,413    210   95.13
-POST     login                                     200   49(24.50%) 10,006   7,530  11,905 10,000    1.67
---------------------------------------------------------------------------------------------------------
-         Aggregated                              22,892   49(0.21%)    312      54  11,905    200  191.15
+Type     Name                                    # reqs    # fails    P50    P99   req/s
+─────────────────────────────────────────────────────────────────────────────────────
+GET      get_certification_details                4,534    0(0%)     100    800     38
+GET      get_certified_participants               8,952    0(0%)      97    840     75
+GET      get_chart_details                       13,440    0(0%)     110    860    112
+POST     login                                     200   49(24.5%) 7,600  8,600    1.7
+─────────────────────────────────────────────────────────────────────────────────────
+         Aggregated                              27,126   49(0.18%)  100  1,200    226
 
-Percentiles:
-Type                P50   P66   P75   P80   P90   P95   P98   P99  P99.9  P100
-certification       200   220   240   250   330   400   450   800  1,300  1,400
-participants        190   210   230   240   310   390   490   840  1,400  1,400
-chart_details       210   230   250   260   340   420   590   860  1,400  1,400
-login            10,000 11,000 11,000 11,000 11,000 11,000 11,000 11,000 12,000 12,000
+Error: 49× MySQLdb.OperationalError (1040, 'Too many connections')
+```
 
-Error report:
-49x  POST login: MySQLdb.OperationalError: (1040, 'Too many connections')
+### A.2 STRESS-CERT-002
+
+```
+Type     Name                                    # reqs    # fails    P50    P99   req/s
+─────────────────────────────────────────────────────────────────────────────────────
+POST     create_certificate                      13,845  100%(417)   340    900    115
+GET      get_certification_details                2,803    0(0%)     330    640     23
+GET      get_chart_details                        2,795    0(0%)     340    710     23
+POST     login                                     200   49(24.5%) 8,100  9,600    1.7
+─────────────────────────────────────────────────────────────────────────────────────
+         Aggregated                              19,643   70.7%      340  6,500    163
+
+Error: 13,845× HTTP 417 (race condition) + 49× Too many connections
+```
+
+### A.3 STRESS-QUIZ-003
+
+```
+Type     Name                                    # reqs    # fails    P50    P99   req/s
+─────────────────────────────────────────────────────────────────────────────────────
+POST     submit_quiz                              3,286   0.03%     3,700  9,900     27
+GET      get_chart_details                          694   0.14%     2,500  2,900      6
+POST     login                                     200   24.5%     9,100 19,000    1.7
+─────────────────────────────────────────────────────────────────────────────────────
+         Aggregated                               4,180   1.22%     3,600 18,000     34
+
+Error: 49× Too many connections + 1× 500 (submit_quiz) + 1× 500 (chart_details)
+```
+
+### A.4 STRESS-ACCESS-004
+
+```
+Type     Name                                    # reqs    # fails    P50    P99   req/s
+─────────────────────────────────────────────────────────────────────────────────────
+GET      get_chart_details                       10,783    0(0%)     110    570     90
+GET      get_certified_participants               8,115    0(0%)     100    560     68
+GET      get_certification_details                5,406    0(0%)     110    620     45
+POST     save_progress                            2,803    0(0%)     100    510     23
+POST     login                                     200   24.5%     6,800  7,700    1.7
+─────────────────────────────────────────────────────────────────────────────────────
+         Aggregated                              27,307   0.18%      110  1,200    227
+
+Error: 49× Too many connections
+```
+
+### A.5 STRESS-REDIS-005
+
+```
+Type     Name                                    # reqs    # fails    P50    P99   req/s
+─────────────────────────────────────────────────────────────────────────────────────
+POST     create_certificate                       9,779  100%(417)    82    510     82
+POST     save_progress                            7,621    0(0%)      68    390     64
+GET      get_chart_details                        5,906    0(0%)      78    430     49
+GET      get_certified_participants               3,880    0(0%)      68    480     32
+GET      get_certification_details                1,953    0(0%)      73    410     16
+POST     login                                     200   24.5%     6,500  7,400    1.7
+─────────────────────────────────────────────────────────────────────────────────────
+         Aggregated                              29,339   33.5%       75  7,400    244
+
+Error: 9,779× HTTP 417 (race condition) + 49× Too many connections
 ```
