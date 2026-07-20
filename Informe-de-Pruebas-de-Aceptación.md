@@ -36,7 +36,7 @@ A continuación se presenta el registro de ejecución agrupado por los módulos 
 
 | ID | Escenario Evaluado | Estado | Observaciones / Comportamiento Real | Referencia de Evidencia |
 | :--- | :--- | :--- | :--- | :--- |
-| **UAT-03** | Exportación e importación exitosa de curso completo | Aprobado | El profesor procedió a exportar el curso, obteniendo un archivo .zip. Al importarlo en el entorno de destino, el sistema procesó el archivo en 45 segundos. Se validó que la totalidad de capítulos, cuestionarios, y lecciones de video/texto se replicaron manteniendo el orden y la configuración del original. | [UAT-03-Resultado.png] |
+| **UAT-03** | Exportación e importación exitosa de curso completo | Aprobado | El profesor procedió a exportar el curso, obteniendo un archivo .zip. Al importarlo en el entorno de destino, el sistema procesó el archivo en 45 segundos. Se validó que la totalidad de capítulos, cuestionarios, y lecciones de video/texto se replicaron manteniendo el orden y la configuración del original. | <img width="291" height="146" alt="image" src="https://github.com/user-attachments/assets/08ad4a26-c07e-43e8-9695-efb758de6df5" /> |
 | **UAT-04** | Carga fallida de archivo de curso corrupto o incompatible | Aprobado | El usuario intentó cargar un archivo .zip dañado intencionalmente. El sistema detuvo la operación de importación a los 3 segundos, desplegando un cuadro de alerta sobre incompatibilidad de estructura con el mensaje en rojo "Please upload a valid CSV file", y abortó el proceso sin generar datos parciales o corruptos en el catálogo de cursos. | <img width="291" height="146" alt="image" src="https://github.com/user-attachments/assets/9c325585-874f-4990-8165-364dd2784062" /> |
 
 ---
