@@ -42,12 +42,6 @@ El objetivo de este plan es garantizar que las herramientas de creación de cont
 | **UAT-06** | Portabilidad | Exportación e importación exitosa de curso completo | Validar la portabilidad de los contenidos y temarios creados por el profesor entre plataformas. | El docente tiene perfil de administrador. Se cuenta con un curso estructurado con cuestionarios y lecciones. | 1. Entrar a las opciones del curso, hacer clic en "Exportar Curso" y descargar el archivo comprimido (.zip).<br>2. Entrar a la sección de administración, hacer clic en "Importar Curso" y seleccionar el archivo comprimido descargado. | El sistema procesa el archivo y recrea de manera exacta el curso, listando los capítulos, lecciones de texto/video, cuestionarios y configuraciones de forma idéntica al original. |
 | **UAT-07** | Portabilidad | Carga fallida de archivo de curso corrupto o incompatible | Confirmar que el sistema rechace la carga de archivos no válidos proporcionados por el docente. | El archivo comprimido a subir no cuenta con la estructura interna esperada o está corrupto. | 1. Entrar a la sección de administración de la plataforma.<br>2. Hacer clic en "Importar Curso" y seleccionar el archivo dañado.<br>3. Confirmar la subida del archivo. | El sistema interrumpe la carga de inmediato, aborta la operación y despliega un cuadro de alerta visual notificando un error en la estructura de los datos importados, sin crear registros parciales en el catálogo. |
 
-### 5. Módulo de Asistente de Onboarding Inicial
-
-| ID | Módulo | Escenario | Objetivo | Precondiciones | Pasos | Resultado esperado |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **UAT-08** | Onboarding | Guía interactiva inicial paso a paso para instructores | Validar el guiado del asistente para la creación inicial de contenidos por parte del profesor. | El instructor inicia sesión por primera vez en la plataforma o restablece el asistente. | 1. Iniciar sesión.<br>2. Seguir las indicaciones de los globos de ayuda emergentes que señalan el botón para crear un nuevo curso.<br>3. Completar cada paso guiado (creación de curso, capítulo, lección y cuestionario) o presionar "Omitir todo". | El asistente destaca de forma visual y secuencial cada elemento de la pantalla que el usuario debe interactuar para crear su contenido. Al completar el flujo o presionar "Omitir", los globos de ayuda se ocultan de forma definitiva. |
-
 ---
 
 ## Directrices para la Ejecución del Plan de Pruebas de Aceptación (UAT)
