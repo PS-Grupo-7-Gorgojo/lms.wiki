@@ -61,8 +61,8 @@ Para mantener un proceso estructurado, el Grupo 7 "Gorgojo" ha distribuido las r
 ### HITO 3
 1. **[Plan de Pruebas de Sistema](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Plan-de-Pruebas-de-Sistema)**
    *Planificación de las pruebas de sistema (estrés y seguridad)*
-2. **[Informe de Pruebas de Sistema Y Aceptación – FRAPPE LMS](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-Pruebas-de-Sistema-Y-Aceptaci%C3%B3n-%E2%80%93-FRAPPE-LMS)**
-   *Resultados y conformidad de la validación integral del sistema sobre la plataforma Frappe LMS.*
+2. **[Informe de Pruebas de Aceptación – FRAPPE LMS](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-Pruebas-de-Aceptaci%C3%B3n)**
+   *Resultados y conformidad de la validación del usuario final del sistema sobre la plataforma Frappe LMS.*
 3. **[Informe de Análisis Estático con SonarQube](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Informe-de-An%C3%A1lisis-Est%C3%A1tico-con-SonarQube)**
    *Análisis estático automatizado con SonarQube y CNES Report, evaluación de mantenibilidad, vulnerabilidades, deuda técnica y métricas de calidad de código.*
 4. **[Despliegue CI/CD Automatizado](https://github.com/PS-Grupo-7-Gorgojo/lms/wiki/Despliegue-CI-CD-Automatizado)**
