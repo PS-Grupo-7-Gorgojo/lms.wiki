@@ -1,374 +1,66 @@
-## Índice
+# Plan de Pruebas de Aceptación (UAT)
 
-* [1. Introducción](#1-introducción)
-* [2. Objetivos del Plan](#2-objetivos-del-plan)
-   - [2.1. Objetivos de las Pruebas de Sistema](#21-objetivos-de-las-pruebas-de-sistema)
-   - [2.2. Objetivos de las Pruebas de Aceptación (UAT)](#22-objetivos-de-las-pruebas-de-aceptación-uat)
-* [3. Alcance y Exclusiones](#3-alcance-y-exclusiones)
-   - [3.1. Elementos en Alcance](#31-elementos-en-alcance)
-   - [3.2. Exclusiones](#32-exclusiones)
-* [4. Estrategia de Pruebas de Sistema](#4-estrategia-de-pruebas-de-sistema)
-   - [4.1. Pruebas de Sistema Automatizadas (E2E)](#41-pruebas-de-sistema-automatizadas-e2e)
-   - [4.2. Pruebas de Sistema Manuales](#42-pruebas-de-sistema-manuales)
-* [5. Estrategia de Pruebas de Aceptación](#5-estrategia-de-pruebas-de-aceptación)
-* [6. Ambiente de Pruebas](#6-ambiente-de-pruebas)
-* [7. Roles y Responsabilidades](#7-roles-y-responsabilidades)
-* [8. Criterios de Entrada y Salida](#8-criterios-de-entrada-y-salida)
-   - [8.1. Criterios de Entrada](#81-criterios-de-entrada)
-   - [8.2. Criterios de Salida](#82-criterios-de-salida)
-* [9. Análisis de Riesgos](#9-análisis-de-riesgos)
-* [10. Casos y Escenarios de Prueba de Alto Nivel](#10-casos-y-escenarios-de-prueba-de-alto-nivel)
-    - [10.1. Mapeo de Escenarios de Sistema](#101-mapeo-de-escenarios-de-sistema)
-    - [10.2. Detalle de Escenarios Críticos](#102-detalle-de-escenarios-críticos)
-* [11. Criterios de Aceptación por Escenario](#11-criterios-de-aceptación-por-escenario)
-* [12. Entregables del Proceso de Pruebas](#12-entregables-del-proceso-de-pruebas)
-* [13. Cronograma y Ejecución](#13-cronograma-y-ejecución)
+## Introducción
+
+En el presente plan de Pruebas de Aceptación de Usuario (UAT) para **Frappe LMS**. Este documento está diseñado específicamente para validar los flujos de trabajo correspondientes al **Rol de Profesor**. 
+
+El objetivo de este plan es garantizar que las herramientas de creación de contenido y evaluación funcionen y cumplan con los estándares de calidad requeridos antes de un despliegue en producción. Estas pruebas permiten refinar las mecánicas principales de enseñanza sin desviar esfuerzos hacia características innecesarias.
+
+**¿Cómo utilizar este documento?**
+* **Testers y QA:** Utilicen las tablas a continuación como una lista de verificación (checklist) durante las fases de validación. Sigan los pasos descritos de manera secuencial y registren cualquier anomalía.
+* **Desarrolladores:** Consulten los "Resultados Esperados" para comprender el comportamiento exacto que el sistema debe exhibir en la interfaz de usuario.
+* **Docentes/Stakeholders:** Revisen los escenarios para confirmar que los casos de uso críticos para su labor diaria están correctamente contemplados.
 
 ---
 
-## 1. Introducción
- 
-El presente **Plan de Pruebas de Sistema y Aceptación** se enfoca en asegurar que todos los componentes interactúen correctamente como un todo unificado. Las pruebas de sistema validan el comportamiento integral de la plataforma desde una perspectiva no funcional, asegurando que el sistema mantenga niveles adecuados de rendimiento, estabilidad y resistencia ante diferentes condiciones operativas. Para ello, se consideran pruebas de rendimiento (Performance Testing) y pruebas de esfuerzo (Stress Testing).
+## Estructura de Casos de Prueba por Módulo
+
+### 1. Módulo de Autenticación y Gestión de Sesiones
+
+| ID | Módulo | Escenario | Objetivo | Precondiciones | Pasos | Resultado esperado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **UAT-01** | Autenticación | Registro e inicio de sesión exitoso | Validar que un profesor pueda ingresar al sistema con credenciales correctas. | El profesor cuenta con una cuenta registrada y activa. | 1. Abrir la página de inicio de sesión de la plataforma.<br>2. Escribir el correo electrónico y contraseña registrados.<br>3. Hacer clic en "Iniciar Sesión". | El sistema otorga acceso y redirige al panel de control principal, mostrando el nombre de usuario y su fotografía en la barra de navegación. |
+| **UAT-02** | Autenticación | Intento de inicio de sesión fallido | Confirmar que el sistema deniega el acceso ante credenciales incorrectas. | El profesor cuenta con una cuenta registrada y activa. | 1. Abrir la página de inicio de sesión de la plataforma.<br>2. Ingresar el correo registrado y una contraseña incorrecta.<br>3. Hacer clic en "Iniciar Sesión". | El acceso es denegado, se recarga la vista del formulario y se despliega una alerta visual en color rojo indicando credenciales incorrectas. |
+
+### 2. Módulo de Evaluaciones
+
+| ID | Módulo | Escenario | Objetivo | Precondiciones | Pasos | Resultado esperado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **UAT-03** | Evaluaciones | Calificación exitosa de tarea manual | Validar el ciclo de revisión de archivos de proyectos y su calificación por tutores. | Un estudiante inscrito en la cohorte ha enviado una tarea pendiente de revisión. | 1. Iniciar sesión como evaluador y entrar al panel de entregas.<br>2. Abrir el archivo enviado del alumno.<br>3. Registrar una calificación de aprobado con comentarios y publicar. | El sistema actualiza el estatus de la tarea a "Aprobado" y guarda la nota asignada junto con el texto de los comentarios del evaluador de forma legible. |
+| **UAT-04** | Evaluaciones | Tarea manual reprobada y flujo de retroalimentación | Validar que el profesor pueda reprobar una tarea manual y solicitar correcciones. | Un estudiante ha enviado una tarea y el evaluador está listo para calificarla. | 1. Abrir la tarea del alumno en el panel de control.<br>2. Calificarla como reprobada.<br>3. Añadir comentarios de corrección obligatoria y guardar. | El sistema registra el estatus de la tarea en color rojo como "Reprobado" junto con la retroalimentación del evaluador, habilitando al alumno para un reenvío. |
+
+### 3. Módulo de Certificaciones e Insignias
+
+| ID | Módulo | Escenario | Objetivo | Precondiciones | Pasos | Resultado esperado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **UAT-05** | Medallas | Asignación manual de medalla por profesor | Validar que un profesor pueda asignar insignias personalizadas a los estudiantes. | El profesor ha iniciado sesión y se encuentra en el panel de gestión de gamificación. | 1. Seleccionar la insignia especial a entregar.<br>2. Buscar el nombre o correo del estudiante y confirmar la asignación manual. | El sistema procesa la entrega de la alerta de medalla otorgada por el personal docente, para que la insignia se visualice de inmediato en la vitrina de logros del perfil del alumno. |
+
+### 4. Módulo de Portabilidad y Respaldo de Cursos
+
+| ID | Módulo | Escenario | Objetivo | Precondiciones | Pasos | Resultado esperado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **UAT-06** | Portabilidad | Exportación e importación exitosa de curso completo | Validar la portabilidad de los contenidos y temarios creados por el profesor entre plataformas. | El docente tiene perfil de administrador. Se cuenta con un curso estructurado con cuestionarios y lecciones. | 1. Entrar a las opciones del curso, hacer clic en "Exportar Curso" y descargar el archivo comprimido (.zip).<br>2. Entrar a la sección de administración, hacer clic en "Importar Curso" y seleccionar el archivo comprimido descargado. | El sistema procesa el archivo y recrea de manera exacta el curso, listando los capítulos, lecciones de texto/video, cuestionarios y configuraciones de forma idéntica al original. |
+| **UAT-07** | Portabilidad | Carga fallida de archivo de curso corrupto o incompatible | Confirmar que el sistema rechace la carga de archivos no válidos proporcionados por el docente. | El archivo comprimido a subir no cuenta con la estructura interna esperada o está corrupto. | 1. Entrar a la sección de administración de la plataforma.<br>2. Hacer clic en "Importar Curso" y seleccionar el archivo dañado.<br>3. Confirmar la subida del archivo. | El sistema interrumpe la carga de inmediato, aborta la operación y despliega un cuadro de alerta visual notificando un error en la estructura de los datos importados, sin crear registros parciales en el catálogo. |
+
+### 5. Módulo de Asistente de Onboarding Inicial
+
+| ID | Módulo | Escenario | Objetivo | Precondiciones | Pasos | Resultado esperado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **UAT-08** | Onboarding | Guía interactiva inicial paso a paso para instructores | Validar el guiado del asistente para la creación inicial de contenidos por parte del profesor. | El instructor inicia sesión por primera vez en la plataforma o restablece el asistente. | 1. Iniciar sesión.<br>2. Seguir las indicaciones de los globos de ayuda emergentes que señalan el botón para crear un nuevo curso.<br>3. Completar cada paso guiado (creación de curso, capítulo, lección y cuestionario) o presionar "Omitir todo". | El asistente destaca de forma visual y secuencial cada elemento de la pantalla que el usuario debe interactuar para crear su contenido. Al completar el flujo o presionar "Omitir", los globos de ayuda se ocultan de forma definitiva. |
 
 ---
 
-## 2. Objetivos del Plan
+## Directrices para la Ejecución del Plan de Pruebas de Aceptación (UAT)
 
-### 2.1. Objetivos de las Pruebas de Sistema
-* **Evaluar el Rendimiento del Sistema:** Medir los tiempos de respuesta, la capacidad de procesamiento y el comportamiento general de la plataforma bajo condiciones normales de operación.
-* **Validar la Estabilidad Bajo Carga:** Verificar que el sistema mantenga un funcionamiento adecuado ante múltiples usuarios concurrentes y operaciones simultáneas.
-* **Realizar Pruebas de Estrés:** Someter la plataforma a condiciones extremas de carga, ráfagas de solicitudes o volúmenes de transacciones superiores a los esperados para identificar puntos de fallo y límites operativos.
-* **Verificar el Comportamiento de Procesos Asíncronos:** Evaluar el desempeño de Redis, las colas de tareas (RQ), la generación de documentos y los servicios en segundo plano bajo distintos niveles de carga.
-* **Garantizar la Disponibilidad del Sistema:** Comprobar que la aplicación pueda recuperarse adecuadamente después de periodos de alta demanda o situaciones de sobrecarga.
+Para asegurar la correcta ejecución y registro de los resultados de este plan en esta Wiki de GitHub, los evaluadores funcionales deben seguir los siguientes lineamientos:
 
-### 2.2. Objetivos de las Pruebas de Aceptación (UAT)
-*   **Validar Roles y Permisos de Negocio:** Asegurar que los perfiles `LMS Student`, `Course Creator`, `Batch Evaluator` y `Moderator` solo puedan realizar operaciones que les correspondan en el flujo académico.
-*   **Verificar la Usabilidad de los Flujos de Aprendizaje:** Confirmar que los estudiantes completen lecciones, cuestionarios, retos de código, y adquieran certificados de manera fluida y comprensible.
-*   **Asegurar la Transaccionalidad:** Confirmar que la lógica de pagos con pasarela y redención de cupones registre de forma precisa los comprobantes de cobro y active inmediatamente las inscripciones.
+1. **Configuración del Entorno de Validación:**
+   * Asegurar que se utilicen cuentas de prueba preconfiguradas que representen fielmente al rol docente.
 
----
+2. **Registro de Evidencia Funcional:**
+   * Para cada caso de prueba ejecutado, el tester funcional debe capturar una imagen de pantalla del **resultado final observable**.
+   * Las capturas deben nombrarse bajo la nomenclatura `UAT-[ID]-Resultado.png` y adjuntarse en la carpeta de documentación designada del release o enlazarse en el reporte correspondiente.
 
-## 3. Alcance y Exclusiones
-
-### 3.1. Elementos en Alcance
-El alcance cubre los flujos de extremo a extremo correspondientes a las siguientes funcionalidades reales del proyecto:
-1.  **Inscripciones y Pagos:** Registro de dirección de facturación, verificación de impuestos (GSTIN/PAN), validación de cupones (`LMS Coupon`), redirección y finalización de cobros (`LMS Payment`), e inscripción automática (`LMS Enrollment` y `LMS Batch Enrollment`).
-2.  **Visualización de Contenido y Progreso:** Consumo de lecciones de tipo texto, video obligatorio con prevención de omisión, y control del tiempo mínimo de lectura (*dwell timer*).
-3.  **Evaluaciones Académicas:** Cuestionarios (`LMS Quiz`), límite de intentos, calificaciones y tareas manuales (`LMS Assignment`) con flujo de revisión por un evaluador.
-4.  **Retos de Programación (Coding Challenges):** Ejecución interactiva del editor de código, validación contra casos de prueba (`LMS Test Case`) y retroalimentación interactiva del estudiante.
-5.  **Certificaciones e Insignias:** Generación de certificados en PDF/HTML (`LMS Certificate`) basados en plantillas de impresión, y asignación de insignias automáticas (`LMS Badge`) mediante reglas de hooks de base de datos.
-6.  **Cohortes e Integración Síncrona:** Creación de cohortes (`LMS Batch`), horarios, asignación de evaluadores, e integración de sesiones con Zoom y Google Meet.
-7.  **Portabilidad del Contenido:** Exportación e importación de cursos mediante compresión ZIP de estructuras JSON.
-
-### 3.2. Exclusiones
-*   **Pruebas de Caja Negra Internas:** La validación interna de métodos Python o el montaje de componentes individuales de Vue 3 son responsabilidad de los planes de pruebas unitarias.
-*   **Pruebas de Seguridad Especializadas:** Auditorías de penetración, análisis de vulnerabilidades y pruebas de seguridad avanzadas quedan fuera del alcance del presente documento.
-*   **Pruebas de Seguridad en Sandbox de Programación:** Auditorías de seguridad sobre el entorno de ejecución de código enviado por estudiantes quedan fuera de este alcance funcional.
-
----
-
-## 4. Estrategia de Pruebas de Sistema
-
-La estrategia de pruebas de sistema se dividirá en validaciones automáticas utilizando Cypress (configurado en el repositorio para interactuar con la SPA y el backend) y pruebas manuales para casos complejos.
-
-### 4.1. Performance Testing (Pruebas de Rendimiento)
-Las pruebas de rendimiento tienen como objetivo medir el comportamiento del sistema bajo condiciones normales de operación, verificando que los tiempos de respuesta y la capacidad de procesamiento cumplan con los requerimientos establecidos.
-
-### Aspectos evaluados:
-
-* Tiempo promedio de respuesta de las páginas principales del LMS.
-* Tiempo de ejecución de operaciones críticas:
-  * Inscripción a cursos.
-  * Generación de certificados.
-  * Registro de pagos.
-  * Carga de lecciones y contenidos.
-* Tiempo de respuesta de APIs REST y endpoints de Frappe.
-* Rendimiento de consultas sobre MariaDB/PostgreSQL.
-* Desempeño de procesos asíncronos gestionados mediante Redis Queue (RQ).
-
-### Métricas principales:
-
-| Métrica | Valor de Referencia |
-|----------|---------------------|
-| Tiempo de respuesta promedio | < 3 segundos |
-| Tiempo máximo aceptable | < 5 segundos |
-| Uso de CPU | < 80% |
-| Uso de memoria | < 85% |
-| Errores HTTP | < 1% |
-
-### Escenarios evaluados:
-
-* Acceso simultáneo de múltiples estudiantes.
-* Navegación concurrente en cursos.
-* Inscripciones simultáneas.
-* Generación concurrente de certificados.
-* Ejecución paralela de tareas en Redis.
-
----
-
-## 4.2. Stress Testing (Pruebas de Estrés)
-
-Las pruebas de estrés buscan determinar los límites operativos del sistema sometiéndolo a condiciones extremas o poco frecuentes.
-
-### Objetivos:
-
-* Identificar el punto de degradación del sistema.
-* Detectar cuellos de botella.
-* Evaluar el comportamiento de Redis y las colas RQ bajo saturación.
-* Analizar el comportamiento de la base de datos ante altas tasas de transacciones.
-* Comprobar la recuperación del sistema tras situaciones de sobrecarga.
-
-### Escenarios de estrés:
-
-* Ráfagas masivas de inscripciones concurrentes.
-* Múltiples solicitudes simultáneas de certificados.
-* Generación intensiva de correos electrónicos.
-* Acceso concurrente a cursos y evaluaciones.
-* Saturación intencional de colas Redis.
-
-### Indicadores de aceptación:
-
-* El sistema continúa operativo sin pérdida de datos.
-* Las transacciones críticas mantienen integridad.
-* Redis y los workers recuperan el procesamiento normal tras la carga.
-* No se presentan errores críticos ni corrupción de datos.
-
----
-
-## 5. Estrategia de Pruebas de Aceptación
-
-Las pruebas de aceptación (UAT) se centran en verificar los casos de uso desde la perspectiva de los diferentes usuarios objetivos del LMS, asegurando que las funcionalidades implementadas cumplan plenamente con las reglas del negocio educativo.
-
-*   **Quién ejecuta la aceptación:** Las pruebas de aceptación serán ejecutadas de forma conjunta por el Product Owner (PO), coordinadores académicos del LMS, instructores del curso asignados como evaluadores (`Course Evaluator`) y un grupo selecto de estudiantes de prueba representativos del usuario final.
-*   **Cómo se valida cada flujo:** Cada flujo de aceptación se ejecuta siguiendo un libreto estructurado de UAT donde el usuario asume un rol específico (`LMS Student`, `Course Creator`, `Batch Evaluator` o `Moderator`). Se evalúa tanto la interfaz de usuario en la Single Page Application (facilidad de uso, consistencia visual y mensajes de error comprensibles) como la persistencia de reglas de negocio en el backend (por ejemplo, validación de que el progreso de un estudiante en un curso sea exactamente del 100% antes de habilitar la opción de generación de certificado).
-*   **Evidencia esperada:** Como constancia de la correcta ejecución de cada flujo de aceptación, se deben recopilar los siguientes artefactos de verificación:
-    1.  Capturas de pantalla de la interfaz de usuario en momentos clave (ej. pantalla de éxito de compra, pantalla del editor de retos con test cases aprobados en verde, y visualización del certificado en la interfaz).
-    2.  Registros de base de datos creados en los DocTypes correspondientes (verificación de registros con `payment_received = 1` en `LMS Payment`, inscripción activa en `LMS Enrollment`, asignación correcta de badge en `LMS Badge Assignment`, y documento de certificado firmado en `LMS Certificate`).
-    3.  Log de correos electrónicos encolados por la plataforma en `/app/email-queue`.
-*   **Proceso de aprobación:** Tras completar el libreto de pruebas UAT, el Product Owner firmará un acta de conformidad del release. Los escenarios evaluados se clasificarán como:
-    *   *Aprobado:* Cumple con todos los criterios de aceptación técnicos y de negocio.
-    *   *Aprobado con Observaciones:* Existen detalles estéticos o de usabilidad menores que no bloquean la operación principal y que se documentan para su resolución en el siguiente sprint.
-    *   *Rechazado:* Se identifican fallas críticas o bloqueos de negocio que impiden el despliegue del release.
-*   **Tratamiento de observaciones (Errores):** Cualquier comportamiento inesperado se registrará en el gestor de issues del proyecto bajo la etiqueta `type:UAT-Observation`, detallando el rol utilizado, pasos de reproducción, capturas de pantalla, datos ingresados y el comportamiento esperado.
-*   **Repetición de pruebas:** Una vez que el equipo de desarrollo solucione una observación reportada, el responsable del reporte ejecutará nuevamente el caso de prueba completo y realizará pruebas de regresión en las vistas adyacentes para verificar que no se hayan introducido nuevos fallos.
-*   **Aceptación parcial:** En casos de lanzamientos con cronograma crítico, el Product Owner podrá autorizar una aceptación parcial si los fallos pendientes son cosméticos o de bajo impacto operacional, acordando un plan de parches ("hotfixes") de corto plazo.
-*   **Aceptación final:** Se otorgará una vez que el 100% de los escenarios críticos de UAT estén en estado "Aprobado", las observaciones prioritarias estén resueltas y cerradas en el gestor de tareas, y todas las suites automáticas de Cypress se ejecuten en verde en la plataforma de CI.
-
----
-
-## 6. Ambiente de Pruebas
-
-Para asegurar la repetibilidad y consistencia tanto de las pruebas de sistema automáticas como de la aceptación de usuario, el entorno de pruebas debe estar configurado de acuerdo con las siguientes especificaciones técnicas de Frappe LMS.
-
-### Plataformas y Dependencias
-*   **Frappe Bench:** Instalación limpia de Frappe Framework (v14/v15/v16) operando en modo desarrollo (`developer_mode: 1` configurado en `site_config.json` para permitir la recarga dinámica de esquemas de DocTypes y la ejecución de APIs de depuración).
-*   **Bases de Datos Soportadas:** MariaDB 10.6+ o PostgreSQL 14+, configurado con el set de caracteres `utf8mb4` para admitir emojis y caracteres especiales en los contenidos académicos de las lecciones.
-*   **Caché y Mensajería:** Redis (Redis Cache para almacenamiento rápido de sesiones y estados de la SPA; Redis Queue para encolar tareas de envío de correos y generación de PDFs).
-*   **Frontend SPA Stack:** Node.js (v18+), Yarn (1.22+) y Vite para compilar los recursos estáticos de Vue 3, Frappe UI y TailwindCSS.
-*   **Generación de Documentos:** Librería `cairocffi` con soporte nativo para Cairo, configurada correctamente en el sistema operativo del servidor headless para la generación del formato PDF de `LMS Certificate`.
-
-### Parámetros para Pruebas de Rendimiento y Estrés
-
-* Número de usuarios concurrentes:
-  * Operación normal: 20–50 usuarios.
-  * Estrés: 100–300 usuarios.
-* Duración de pruebas:
-  * Rendimiento: 10–30 minutos.
-  * Estrés: 5–15 minutos.
-* Métricas monitoreadas:
-  * Uso de CPU.
-  * Uso de memoria.
-  * Consumo de Redis.
-  * Número de conexiones a la base de datos.
-  * Tiempo de respuesta de APIs.
-  * Cantidad de tareas pendientes en RQ.
-
-### Datos Semilla (Seed Data) y Cuentas de Prueba
-Para iniciar los ciclos de pruebas se requiere la inyección de los siguientes datos semilla en el sitio local de bench:
-1.  **Cursos e Instructores base:** Estructura de cursos mock importada mediante la subida de un paquete comprimido (`.zip`) utilizando la API de `import_course_from_zip`. Este paquete inyecta las categorías, capítulos, lecciones de texto/video, quizzes y retos de programación definidos en los fixtures de prueba.
-2.  **Configuración de LMS Settings:** Definición del formato de impresión por defecto de los certificados y activación de pasarela en modo Sandbox.
-3.  **Usuarios de prueba pre-configurados:**
-    *   *Moderador / Administrador:* `Administrator` (password: `admin`). Permisos globales.
-    *   *Creador de Cursos (Instructor):* `instructor@example.com` (password: `admin`). Creador asignado del curso semilla.
-    *   *Evaluador de Cohorte (Tutor):* `evaluator@example.com` (password: `admin`). Asignado como tutor en `Course Evaluator`.
-    *   *Estudiante de LMS:* `student@example.com` o el usuario dinámico de Cypress `testUser` (`frappe@example.com`), simulando la navegación de aprendizaje del alumno.
-
----
-
-## 7. Roles y Responsabilidades
-
-El framework Frappe utiliza el sistema de Roles y Permisos en cascada. Las pruebas involucran las siguientes identidades:
-
-*   **Moderator / Administrator:**
-    *   *Responsabilidad:* Configurar los parámetros globales del LMS (`LMS Settings`), definir plantillas de certificados y gestionar pasarelas de pago. Tiene permisos de lectura y escritura totales.
-*   **Course Creator (Instructor):**
-    *   *Responsabilidad:* Diseñar la estructura del curso (`LMS Course`, `Course Chapter`, `Course Lesson`), configurar quizzes, programar retos, exportar materiales e importar nuevos cursos.
-*   **Batch Evaluator (Tutor):**
-    *   *Responsabilidad:* Supervisar cohortes (`LMS Batch`), asignar calificaciones a las entregas de proyectos (`LMS Assignment Submission`) y firmar/aprobar evaluaciones de alumnos.
-*   **LMS Student (Estudiante):**
-    *   *Responsabilidad:* Buscar cursos, registrarse en clases, realizar pagos, resolver retos de programación, enviar quizzes y descargar certificados.
-
----
-
-## 8. Criterios de Entrada y Salida
-
-### 8.1. Criterios de Entrada
-*   Las pruebas unitarias del backend (Python) y del frontend (Vitest) deben estar ejecutadas al 100% con un porcentaje de aprobación de éxito del 100%.
-*   El sitio de pruebas en Frappe debe estar inicializado con los fixtures y datos de prueba base (`test_helpers.py` y semillas de base de datos cargadas).
-*   Las herramientas de monitoreo y recopilación de métricas del servidor deben encontrarse operativas antes del inicio de las pruebas de rendimiento y estrés.
-
-### 8.2. Criterios de Salida
-*   Los indicadores de rendimiento definidos deben encontrarse dentro de los umbrales aceptables.
-*   El sistema debe mantener estabilidad operativa durante las pruebas de estrés sin pérdida de datos ni fallos críticos.
-*   Todos los flujos de aceptación críticos descritos en este documento deben haber sido ejecutados exitosamente, registrando el comportamiento esperado en la interfaz y en la base de datos.
-*   No deben existir defectos reportados de prioridad "Bloqueante" o "Crítica" sin resolver.
-
----
-
-## 9. Análisis de Riesgos
-
-A continuación, se detalla la matriz de riesgos específicos del proyecto Frappe LMS, enfocada en la interacción de sus componentes backend/frontend, colas asíncronas y dependencias con APIs externas.
-
-| Riesgo Detectado | Descripción Técnica | Impacto | Probabilidad | Estrategia de Mitigación |
-| :--- | :--- | :--- | :--- | :--- |
-| **Latencia o Fallo en Cola de Redis (RQ)** | Procesos asíncronos como la emisión de certificados PDF (`LMS Certificate`) o el envío de correos de felicitación quedan encolados indefinidamente si el worker de Redis se congela o experimenta saturación de memoria. | Alto | Media | Configurar en el ambiente de pruebas monitores de estado para el servicio Redis (`bench worker` y `redis-server`). En las pruebas de sistema, realizar aserciones con tiempos de espera tolerantes o verificar logs locales del worker. |
-| **Dependencia en Librería Externa de PDF (`cairocffi`)** | La generación del documento PDF del certificado falla en servidores headless de integración continua por ausencia de dependencias nativas del sistema operativo (bibliotecas del sistema de Cairo). | Alto | Media | Verificar en la receta del Dockerfile / flujo de GitHub Actions de CI la instalación de los paquetes `libcairo2` y `libpango-1.0`. Implementar pruebas de regresión manual de descarga de certificados. |
-| **Pérdida de Conectividad con Razorpay Sandbox** | El flujo de compra y registro de inscripciones queda bloqueado en las UAT por caídas en el endpoint del entorno de pruebas (Sandbox) de Razorpay o por cambios no declarados en el esquema de la API del proveedor de pagos. | Alto | Baja | Diseñar e implementar un bypass de pago condicionado en el backend (`payments.py`): si la variable de entorno del sitio define que está bajo tests y el monto del pago tras aplicar cupones se reduce a cero, la inscripción debe completarse de forma automática sin redirección externa (`complete_enrollment`). |
-| **Desincronización en la Navegación SPA (Vue Router)** | Durante las pruebas automatizadas de Cypress, el router del SPA cambia la URL rápidamente, pero los componentes reactivos de Vue 3 tardan en hidratar el DOM, generando falsos negativos en aserciones sobre inputs y botones. | Medio | Alta | Incrementar el timeout de Cypress en búsquedas clave utilizando comandos encadenados (como `cy.get('[data-slot="input"]').should('be.visible')`) en lugar de esperas fijas de tiempo (`cy.wait`), permitiendo que el framework Cypress resuelva las promesas reactivas de Vue 3 de forma dinámica. |
-| **Bypass de Permisos en Documentos Críticos (Frappe Roles)** | Vulnerabilidades de seguridad en el backend donde endpoints expuestos mediante `@frappe.whitelist()` permitan a usuarios con rol `LMS Student` modificar configuraciones de cursos, registrar asistencias a clases en vivo de terceros o auto-emitirse insignias sin cumplir los requisitos de evaluación. | Crítico | Baja | Validar en los tests del sistema que las peticiones hechas por un estudiante (`student@example.com`) a funciones restrictivas como `assign_badge` o `create_certificate` sin cumplir los prerrequisitos devuelvan de forma inmediata excepciones del tipo `frappe.PermissionError` o `frappe.ValidationError`. |
-| **Corrupción de Integridad de Datos en la Importación de ZIP** | El proceso de carga de un curso en formato ZIP (`import_course_from_zip`) falla o crea registros corruptos en MariaDB por diferencias en el esquema de base de datos local frente a la estructura JSON empaquetada. | Alto | Baja | Sanitizar y validar los archivos JSON internos (`course.json`, `chapters/`, `lessons/`) antes de su inserción. Las pruebas de Cypress deben verificar que el proceso de importación no genere llaves duplicadas ni rompa las llaves foráneas en `Course Chapter` y `Course Lesson`. |
-| **Fallas en la Configuración del Servidor de Correo local (SMTP)** | Los correos electrónicos enviados a través de `frappe.sendmail` tras hitos como inscripciones exitosas o aprobaciones de evaluaciones fallan en local debido a configuraciones erróneas del DocType `Email Account`. | Medio | Alta | Forzar en el entorno de pruebas local el uso de una herramienta de captura de SMTP (como Mailhog) y configurar el bench para que la cuenta de correo por defecto de salida tenga habilitada la opción de bypass sin requerir TLS/SSL reales. |
-| **Desconexión de WebSockets (Socket.io) en Clases en Vivo** | La interacción en tiempo real del registro de asistencia a las sesiones en vivo (`LMS Live Class Participant`) se pierde por desconexión del cliente Socket.io, impidiendo la actualización del listado en el backend de forma síncrona. | Medio | Baja | Diseñar pruebas de recuperación en el frontend Vue para que, ante una desconexión de sockets, se realice una petición HTTP de respaldo (fallback) al backend para persistir la asistencia en MariaDB. |
-| **Expiración de Tokens de APIs de Videoconferencia (Zoom/Google Meet)** | Las pruebas de programación y calendarización de clases en vivo fallan debido a la expiración de las credenciales OAuth en `LMS Zoom Settings` o `LMS Google Meet Settings`. | Alto | Media | Marcar el flujo OAuth dinámico como pendiente de validación, simulando en el ambiente de pruebas la inserción manual de enlaces estáticos para verificar el registro de asistencia sin interactuar con los servidores de autenticación externos. |
-
----
-
-## 10. Casos y Escenarios de Prueba de Alto Nivel
-
-### 10.1. Mapeo de Escenarios de Sistema
-Los siguientes escenarios cubren los flujos de negocio reales de Frappe LMS.
-
-| ID | Escenario de Sistema / Flujo Completo | Rol Principal | Componentes y DocTypes Involucrados |
-| :--- | :--- | :--- | :--- |
-| **SYS-01** | Creación de curso con capítulos y lecciones | `Course Creator` | `LMS Course`, `Course Chapter`, `Course Lesson` |
-| **SYS-02** | Inscripción de estudiante a un curso publicado | `LMS Student` | `LMS Enrollment`, `LMS Course` |
-| **SYS-03** | Acceso a contenido del curso tras inscripción | `LMS Student` | `Course Lesson`, `LMS Course Progress`, `Course Chapter` |
-| **SYS-04** | Creación de cohorte (batch) con miembros y evaluadores | `Course Creator` | `LMS Batch`, `LMS Batch Enrollment`, `Course Evaluator` |
-| **SYS-05** | Acceso a página de certificación de curso | `LMS Student` | `LMS Certificate`, `LMS Enrollment`, `LMS Course` |
-
----
-
-### 10.2. Detalle de Escenarios Automatizados
-
-#### SYS-01: Creación de curso con capítulos y lecciones
-*   **Actor Principal:** `Course Creator` (Instructor).
-*   **Tipo de Prueba:** Sistema (Cypress E2E).
-*   **Prioridad:** Alta.
-*   **Spec:** `cypress/e2e/course_creation.cy.js`
-*   **Precondiciones:** El instructor está autenticado como `frappe@example.com`. El bench de pruebas está inicializado.
-*   **Flujo Principal:**
-    1. El instructor accede a `/lms/courses` y abre el modal "New Course".
-    2. Completa los campos obligatorios: título, instructor, introducción corta y descripción.
-    3. Guarda el curso y es redirigido a la vista de configuración del curso.
-    4. Publica el curso desde el header.
-    5. Agrega un capítulo ("Create chapter") y una lección ("Add Lesson").
-    6. Navega al listado de cursos y verifica que el curso aparece con sus metadatos.
-    7. Elimina el curso desde el menú de Settings.
-*   **Resultado Esperado:** 
-    *   El curso se crea, publica y es visible en el portal público.
-    *   El capítulo y la lección se reflejan en el outline del curso.
-    *   La eliminación del curso es exitosa y desaparece del listado.
-
-#### SYS-02: Inscripción de estudiante a un curso publicado
-*   **Actor Principal:** `LMS Student` (Estudiante).
-*   **Tipo de Prueba:** Sistema (Cypress E2E).
-*   **Prioridad:** Alta.
-*   **Spec:** `cypress/e2e/course_enrollment.cy.js`
-*   **Precondiciones:** Existe un curso publicado creado en el bloque `before()` por el administrador. El estudiante `frappe@example.com` está registrado.
-*   **Flujo Principal:**
-    1. El administrador crea y publica un curso vía UI en el bloque `before()`.
-    2. El estudiante inicia sesión y navega a `/lms/courses`.
-    3. Encuentra el curso por título y accede a su detalle.
-    4. Hace clic en el botón "Enroll".
-    5. Verifica que aparece el texto de confirmación de inscripción.
-    6. Navega al dashboard y confirma que el curso aparece en su lista.
-*   **Resultado Esperado:** 
-    *   El estudiante puede inscribirse sin errores.
-    *   El curso inscrito aparece en el dashboard del estudiante.
-    *   Los datos se limpian al finalizar mediante eliminación vía UI.
-
-#### SYS-03: Acceso a contenido del curso tras inscripción
-*   **Actor Principal:** `LMS Student` (Estudiante).
-*   **Tipo de Prueba:** Sistema (Cypress E2E).
-*   **Prioridad:** Alta.
-*   **Spec:** `cypress/e2e/quiz_submission.cy.js`
-*   **Precondiciones:** El administrador crea un curso con capítulo y lección en el bloque `before()`. El estudiante está registrado.
-*   **Flujo Principal:**
-    1. El administrador crea y publica un curso con capítulo y lección vía UI en `before()`.
-    2. El estudiante inicia sesión y busca el curso en `/lms/courses`.
-    3. Accede al detalle del curso y hace clic en "Enroll".
-    4. Verifica que el contenido del curso (capítulos/lecciones) es visible tras la inscripción.
-*   **Resultado Esperado:** 
-    *   El estudiante puede inscribirse exitosamente.
-    *   El contenido del curso (capítulos y lecciones) está disponible en la interfaz.
-
-#### SYS-04: Creación de cohorte (batch) con miembros y evaluadores
-*   **Actor Principal:** `Course Creator` (Instructor).
-*   **Tipo de Prueba:** Sistema (Cypress E2E).
-*   **Prioridad:** Media.
-*   **Spec:** `cypress/e2e/batch_creation.cy.js`
-*   **Precondiciones:** El instructor está autenticado. Existen miembros y evaluadores registrados en el sistema.
-*   **Flujo Principal:**
-    1. El instructor agrega un nuevo miembro y un nuevo evaluador desde Settings.
-    2. Navega a `/lms/batches` y crea un nuevo batch con título, fechas, horario, zona horaria, asientos y descripción.
-    3. Asigna un instructor al batch y guarda.
-    4. Publica el batch y verifica el estado "Published".
-    5. Navega al listado público de batches, filtra por "Upcoming" y verifica que el batch aparece con todos sus metadatos.
-    6. Inscribe a un estudiante en el batch y verifica que el conteo de asientos se actualiza.
-*   **Resultado Esperado:** 
-    *   El batch se crea con todos los campos correctamente persistidos.
-    *   El batch es visible en el portal público con fechas, horario y asientos.
-    *   La inscripción de un estudiante descuenta correctamente los asientos disponibles.
-
-#### SYS-05: Acceso a página de certificación de curso
-*   **Actor Principal:** `LMS Student` (Estudiante).
-*   **Tipo de Prueba:** Sistema (Cypress E2E).
-*   **Prioridad:** Alta.
-*   **Spec:** `cypress/e2e/certificate_generation.cy.js`
-*   **Precondiciones:** El administrador crea y publica un curso en el bloque `before()`. El curso tiene `enable_certification` habilitado.
-*   **Flujo Principal:**
-    1. El administrador crea y publica un curso vía UI en `before()`.
-    2. El estudiante inicia sesión y navega a `/lms/courses`.
-    3. Verifica que el curso publicado es visible en el listado.
-    4. Accede a la página de detalle del curso y verifica que el contenido es visible.
-*   **Resultado Esperado:** 
-    *   El curso publicado es visible para el estudiante en el listado de cursos.
-    *   La página de detalle del curso carga correctamente con el título visible.
-
----
-
-## 11. Criterios de Aceptación por Escenario
-
-Para declarar un escenario como aprobado, se deben cumplir las siguientes condiciones:
-
-| Funcionalidad / Escenario | Criterio Funcional | Criterio Técnico | Evidencia Requerida | Condición para Aprobar | Estado |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **SYS-01: Creación de Curso** | El instructor debe poder crear un curso con capítulos y lecciones, publicarlo y visualizarlo en el portal. | Inserción en `LMS Course`, `Course Chapter`, `Course Lesson` vía UI, y eliminación exitosa. | Captura del spec en verde en CI (`course_creation.cy.js`). | El curso aparece en el listado público y puede ser eliminado. | ✅ PASS |
-| **SYS-02: Inscripción de Estudiante** | El estudiante debe poder inscribirse a un curso publicado desde el portal. | Inserción en `LMS Enrollment` al hacer clic en "Enroll", persistencia del progreso inicial. | Captura del spec en verde en CI (`course_enrollment.cy.js`). | El curso aparece en el dashboard del estudiante tras la inscripción. | ✅ PASS |
-| **SYS-03: Acceso a Contenido** | El estudiante inscrito debe poder visualizar capítulos y lecciones del curso. | Renderizado del outline del curso (`Course Chapter`, `Course Lesson`) en la SPA tras inscripción. | Captura del spec en verde en CI (`quiz_submission.cy.js`). | El contenido del curso es visible en la interfaz del estudiante. | ✅ PASS |
-| **SYS-04: Cohortes (Batches)** | El instructor debe poder crear una cohorte con fechas, horario y capacidad, publicarla e inscribir estudiantes. | Inserción en `LMS Batch`, `LMS Batch Enrollment`, validación de conteo de asientos. | Captura del spec en verde en CI (`batch_creation.cy.js`). | El batch es visible en el portal y los asientos se actualizan al inscribir. | ✅ PASS |
-| **SYS-05: Página de Certificación** | El estudiante debe poder visualizar la página de certificación de un curso publicado. | Navegación SPA a `/lms/courses/:slug/certification`, renderizado del componente de certificación. | Captura del spec en verde en CI (`certificate_generation.cy.js`). | La página de certificación carga sin errores y muestra contenido relevante. | ✅ PASS |
-
----
-
-## 12. Entregables del Proceso de Pruebas
-
-Al finalizar los ciclos de pruebas del sistema y aceptación, se deben entregar los siguientes insumos en el repositorio de documentación del proyecto:
-
-1.  **Informe de Ejecución de Pruebas de Sistema:** Registro con el estado (Pasó/Falló) de cada escenario de Cypress y manual, incluyendo marcas de tiempo y el build de compilación probado.
-2.  **Reporte Headless de Cypress:** Archivos de reporte generados de forma automática durante la ejecución en consola (capturas de pantalla de aserciones fallidas).
-3.  **Matriz de Validación de Roles (UAT):** Tabla firmada y validada por los dueños de producto simulando los flujos de estudiante, instructor, tutor y administrador.
-4.  **Informe de Errores e Incidencias (Bug Log):** Registro en el gestor de issues del proyecto que clasifique las fallas de integración encontradas por nivel de severidad y prioridad de atención.
-
----
-
+3. **Criterios de Aprobación de la Suite:**
+   * **Aprobado:** El caso de prueba se ejecutó paso a paso y el comportamiento del sistema coincidió al 100% con la columna "Resultado esperado".
+   * **Fallido:** Se detectaron discrepancias visuales, bloqueos del flujo, o mensajes de validación poco claros o erróneos. En este escenario, el tester debe detallar los pasos exactos realizados, los datos introducidos, y etiquetarlo adecuadamente para su próxima documentación.
